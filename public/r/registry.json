@@ -3310,6 +3310,263 @@
           "target": "components/blocks/landing-footer.tsx"
         }
       ]
+    },
+    {
+      "name": "slide-deck",
+      "type": "registry:block",
+      "title": "Slide Deck",
+      "description": "Presenter for Pane slides: fit-to-stage, keyboard, overview grid, speaker notes, timer, fullscreen and live announcements.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-deck.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-deck.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-cover",
+      "type": "registry:block",
+      "title": "Slide Cover",
+      "description": "The first page of a deck: a kicker, a three-line title ending in the accent, two plain chips and a ringed graphic of rising bars that draws once.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-cover.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-cover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-agenda",
+      "type": "registry:block",
+      "title": "Slide Agenda",
+      "description": "The contents page as a lettered timeline of sections ending in Q&A; set one section active and the same page becomes its divider.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-agenda.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-agenda.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-exec-summary",
+      "type": "registry:block",
+      "title": "Slide Executive Summary",
+      "description": "The page a senior reader keeps: the governing thought in a dark banner, situation, complication and question, three big numbers and key lines.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-exec-summary.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-exec-summary.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-chart",
+      "type": "registry:block",
+      "title": "Slide Chart",
+      "description": "A data page: column or bar chart drawn to scale with one highlighted bar, direct labels and one callout, beside tiles or one big stat.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-chart.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-waterfall",
+      "type": "registry:block",
+      "title": "Slide Waterfall",
+      "description": "Consulting deck page: a revenue bridge through four levers with the biggest highlighted, plus a current-path/target/upside scenario chart.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-waterfall.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-waterfall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-matrix",
+      "type": "registry:block",
+      "title": "Slide Matrix",
+      "description": "A 2×2 page: labelled axes, four named quadrants with one highlighted, dots placed by score with labels that avoid each other, and takeaways.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-matrix.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-matrix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-table",
+      "type": "registry:block",
+      "title": "Slide Table",
+      "description": "A designed comparison table: options as rows, text and 0–4 rating dots as columns, one highlighted row and an optional strip of guardrails.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-table.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-roadmap",
+      "type": "registry:block",
+      "title": "Slide Roadmap",
+      "description": "Three or four phases on a timeline that draws once, an investment card that splits the total in a thin bar, and the decisions needed now.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-roadmap.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-roadmap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-closing",
+      "type": "registry:block",
+      "title": "Slide Closing",
+      "description": "The last page: Thank you and Questions in large type, a contact line, and the cover's ringed graphic cropped at the edge, so the talk ends where it began.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-closing.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-closing.tsx"
+        }
+      ]
+    },
+    {
+      "name": "report-tiles",
+      "type": "registry:ui",
+      "title": "Report Tiles",
+      "description": "One tile per area of a change with a before → after strip; a tile opens a small dialog with the problem, cause, fix, checks and a Learn note.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/report-tiles.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/report-tiles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "check-grid",
+      "type": "registry:ui",
+      "title": "Check Grid",
+      "description": "One square per check in labelled rows, with a sentence and summary bar for the result; state is shape, not colour, and a square opens how it was checked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/check-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/check-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-diagram",
+      "type": "registry:ui",
+      "title": "Step Diagram",
+      "description": "An architecture explainer that steps through one stage at a time: boxes and arrows from data, the active stage in the accent and its caption below.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/step-diagram.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/step-diagram.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glossary-term",
+      "type": "registry:ui",
+      "title": "Glossary Term",
+      "description": "The Learn layer of a report: dotted terms in running text open a plain definition, where it appears and why it matters, plus the whole glossary as a list.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/glossary-term.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/glossary-term.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ui-sounds",
+      "type": "registry:ui",
+      "title": "UI Sounds",
+      "description": "A sound kit synthesised in the browser: sounds by family with their waveform, master volume, mute, a short UI story and a WAV download per sound.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/ui-sounds.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ui-sounds.tsx"
+        }
+      ]
     }
   ]
 }

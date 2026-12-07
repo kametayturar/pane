@@ -121,6 +121,11 @@
       "meaning": "Audio, video, image and player UI (Now Playing, Voice Recorder, Cover Flow, Dither Image)"
     },
     {
+      "tag": "sound",
+      "facet": "job",
+      "meaning": "Audio feedback and sound design: synthesised UI sounds, earcons, loudness and film sound beds (UI Sounds)"
+    },
+    {
       "tag": "board",
       "facet": "job",
       "meaning": "Kanban or lane layout of items by status or owner (Agent Inbox, Agent Lanes, Task Tracker)"
@@ -344,6 +349,16 @@
       "tag": "screen",
       "facet": "page",
       "meaning": "A whole composed product screen rather than one component (the Screens group)"
+    },
+    {
+      "tag": "presentation",
+      "facet": "page",
+      "meaning": "Slides and decks on a fixed 16:9 canvas: cover, agenda, data pages, roadmap and the presenter that plays them (Slide Deck, Slide Waterfall)"
+    },
+    {
+      "tag": "docs",
+      "facet": "page",
+      "meaning": "Explainers, glossaries and reports that teach a change: tiles, check grids, stepped diagrams (Report Tiles, Check Grid, Glossary Term)"
     },
     {
       "tag": "kpi",
@@ -616,7 +631,8 @@
     ],
     "audio": [
       "media",
-      "voice"
+      "voice",
+      "sound"
     ],
     "player": [
       "media"
@@ -1085,6 +1101,30 @@
     ],
     "what-if": [
       "forecast"
+    ],
+    "deck": [
+      "presentation"
+    ],
+    "slides": [
+      "presentation"
+    ],
+    "slide": [
+      "presentation"
+    ],
+    "keynote": [
+      "presentation"
+    ],
+    "powerpoint": [
+      "presentation"
+    ],
+    "pitch": [
+      "presentation"
+    ],
+    "sfx": [
+      "sound"
+    ],
+    "earcon": [
+      "sound"
     ]
   },
   "entries": {
@@ -4425,6 +4465,249 @@
         "social links",
         "copyright",
         "link columns"
+      ]
+    },
+    "slide-deck": {
+      "tags": [
+        "presentation",
+        "keyboard",
+        "navigation",
+        "progress",
+        "media"
+      ],
+      "keywords": [
+        "slides",
+        "deck",
+        "presenter",
+        "speaker notes",
+        "overview grid",
+        "fullscreen",
+        "timer",
+        "keynote",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-cover": {
+      "tags": [
+        "presentation",
+        "hero",
+        "marketing"
+      ],
+      "keywords": [
+        "title slide",
+        "cover page",
+        "deck cover",
+        "consulting deck",
+        "kicker",
+        "original"
+      ]
+    },
+    "slide-agenda": {
+      "tags": [
+        "presentation",
+        "navigation",
+        "timeline"
+      ],
+      "keywords": [
+        "agenda",
+        "contents",
+        "section divider",
+        "deck outline",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-exec-summary": {
+      "tags": [
+        "presentation",
+        "kpi",
+        "card"
+      ],
+      "keywords": [
+        "executive summary",
+        "governing thought",
+        "situation complication question",
+        "scq",
+        "key messages",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-chart": {
+      "tags": [
+        "presentation",
+        "chart",
+        "ranking"
+      ],
+      "keywords": [
+        "bar chart slide",
+        "column chart",
+        "callout",
+        "data slide",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-waterfall": {
+      "tags": [
+        "presentation",
+        "chart",
+        "finance",
+        "forecast"
+      ],
+      "keywords": [
+        "waterfall",
+        "bridge chart",
+        "levers",
+        "revenue bridge",
+        "scenarios",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-matrix": {
+      "tags": [
+        "presentation",
+        "chart",
+        "diagram"
+      ],
+      "keywords": [
+        "2x2 matrix",
+        "quadrant",
+        "prioritisation",
+        "scatter",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-table": {
+      "tags": [
+        "presentation",
+        "table",
+        "ranking"
+      ],
+      "keywords": [
+        "comparison table",
+        "rating dots",
+        "harvey balls",
+        "options",
+        "guardrails",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-roadmap": {
+      "tags": [
+        "presentation",
+        "timeline",
+        "progress",
+        "finance"
+      ],
+      "keywords": [
+        "roadmap",
+        "phases",
+        "investment",
+        "decisions",
+        "next steps",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-closing": {
+      "tags": [
+        "presentation",
+        "marketing"
+      ],
+      "keywords": [
+        "thank you slide",
+        "questions",
+        "closing slide",
+        "q&a",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "report-tiles": {
+      "tags": [
+        "docs",
+        "card",
+        "dialog",
+        "agent"
+      ],
+      "keywords": [
+        "report",
+        "handoff",
+        "before after",
+        "change summary",
+        "pull request report",
+        "learn",
+        "original"
+      ]
+    },
+    "check-grid": {
+      "tags": [
+        "docs",
+        "evals",
+        "progress",
+        "dialog",
+        "keyboard"
+      ],
+      "keywords": [
+        "test report",
+        "verification",
+        "checks",
+        "qa matrix",
+        "pass fail",
+        "original"
+      ]
+    },
+    "step-diagram": {
+      "tags": [
+        "docs",
+        "diagram",
+        "graph",
+        "flow"
+      ],
+      "keywords": [
+        "architecture diagram",
+        "step through",
+        "explainer",
+        "pipeline",
+        "sequence",
+        "original"
+      ]
+    },
+    "glossary-term": {
+      "tags": [
+        "docs",
+        "dialog",
+        "onboarding"
+      ],
+      "keywords": [
+        "glossary",
+        "definition",
+        "learn layer",
+        "terms",
+        "tooltip definition",
+        "original"
+      ]
+    },
+    "ui-sounds": {
+      "tags": [
+        "sound",
+        "media",
+        "feedback",
+        "button"
+      ],
+      "keywords": [
+        "ui sounds",
+        "sound effects",
+        "web audio",
+        "earcons",
+        "click sound",
+        "wav export",
+        "original"
       ]
     }
   }

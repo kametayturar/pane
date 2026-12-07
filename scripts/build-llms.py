@@ -25,6 +25,21 @@ for g in re.finditer(r'label: "([^"]+)",\s*entries: \[(.*?)\n    \],', block, re
     if rows:
         groups.append((label, rows))
 
+# The playbook topics (skills/pane/references/<topic>.md), listed in llms.txt; the MCP server serves the same files.
+PLAYBOOK = [
+    ("playbook", "the index: every guide in one line"),
+    ("look", "tokens, type, one easing, motion with a job, art"),
+    ("build", "how a piece is made and the done-checklist"),
+    ("glass", "the Liquid Glass recipe"),
+    ("instrument", "the Instrument kit look"),
+    ("hand-drawn", "canvas art drawn with pastel, crayon and pencil, and the emotion-brief prompt"),
+    ("landing", "a product landing page from the landing sections, copy rules, the slop list"),
+    ("presentations", "decks: the page system, one message per slide, the slide pieces"),
+    ("explainers", "reports, handoffs and explainer pages: visual first, details on click, the Learn layer"),
+    ("sound", "UI sounds and film sound: cues, layering, loudness"),
+    ("video", "product and explainer films in Remotion: beat grid, cursor and callouts, render and measure"),
+]
+
 registry = {i["name"] for i in json.loads(Path("registry.json").read_text())["items"]}
 count = 0
 lines = [
@@ -70,6 +85,13 @@ lines = [
     "  into view (an IntersectionObserver gate) so people see the motion. Illustrations and motion pieces already wait until visible.",
     f"- Live preview of every piece: {SITE}/#/<slug>",
     f"- Skill (house style, build method, glass recipe – follow it when you compose pages): {SITE}/skills/pane.md",
+    "",
+    "## The playbook (read before designing anything)",
+    "",
+    "Pane is also the owner's playbook for agentic work: one markdown guide per craft. Start with the index, then read the guide",
+    f"for the job in front of you. Over MCP: `get_guide` with the topic. Over HTTP: {SITE}/skills/pane/<topic>.md. On the site: {SITE}/#/playbook.",
+    "",
+    *[f"- `{t}` – {d}: {SITE}/skills/pane/{t}.md" for t, d in PLAYBOOK],
     "",
     "## Recipes (which pieces fit which page)",
     "",

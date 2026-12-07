@@ -47,7 +47,7 @@ const TOOLS: { name: string; does: string; args: string }[] = [
   { name: "get_piece", does: "One piece in full: description, tags, install commands and the .tsx source.", args: "slug, source" },
   { name: "list_pieces", does: "Every piece, grouped the way the site groups them.", args: "group, kind" },
   { name: "list_tags", does: "The tag vocabulary with what each tag means and how many pieces carry it.", args: "none" },
-  { name: "get_guide", does: "Pane's house style: tokens, type, motion, the Glass recipe, how a piece is built, hand-drawn canvas art, landing pages.", args: "topic" },
+  { name: "get_guide", does: "The playbook, one guide per craft. Start with playbook (the index), then landing, presentations, explainers, sound, video, look, build, glass, instrument, hand-drawn, skill or catalog.", args: "topic" },
   { name: "search_skills", does: "Search the curated agent skills for UI work, with install commands.", args: "query, category, limit" },
 ]
 
@@ -56,6 +56,8 @@ const PROMPTS = [
   "Search Pane for a streaming answer component and add it to this project.",
   "Find a bottom sheet in Pane that drags with velocity, then wire it to our settings screen.",
   "Read Pane's house style, then restyle this card to match.",
+  "Read the Pane playbook guide for presentations, then build our quarterly review deck.",
+  "Follow Pane's video guide and script a 30-second launch film for this product.",
   "Which Pane pieces would make a good agent run timeline? Show me two and pick one.",
 ]
 
@@ -227,7 +229,11 @@ export default function McpPage() {
           you have open.
         </p>
         <p className="mt-3 max-w-xl text-[13px] leading-5 text-neutral-500 dark:text-neutral-400">
-          Prefer plain files? Everything here is also on the{" "}
+          Prefer plain files? Every guide is readable in the{" "}
+          <a href="#/playbook" className="underline decoration-neutral-300 underline-offset-2 hover:text-neutral-900 dark:decoration-neutral-600 dark:hover:text-white">
+            Playbook
+          </a>
+          , and the agent skills are on the{" "}
           <a href="#/skills" className="underline decoration-neutral-300 underline-offset-2 hover:text-neutral-900 dark:decoration-neutral-600 dark:hover:text-white">
             Skills page
           </a>

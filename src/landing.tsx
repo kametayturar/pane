@@ -237,6 +237,7 @@ const NAV = [
   ["Motion", "#/browse/Motion"],
   ["Studio", "#/studio"],
   ["Builder", "#/landing-builder"],
+  ["Playbook", "#/playbook"],
   ["Skills", "#/skills"],
   ["MCP", "#/mcp"],
 ] as const
@@ -258,17 +259,17 @@ function Nav({ dark, toggleDark }: Pick<LandingProps, "dark" | "toggleDark">) {
           <PaneMark className="size-7" />
           Pane
         </a>
-        <div className="mx-auto hidden items-center gap-0.5 md:flex">
+        <div className="mx-auto hidden items-center gap-0.5 lg:flex">
           {NAV.map(([label, href]) => (
             <a key={label} href={href} className={linkCls}>
               {label}
             </a>
           ))}
         </div>
-        <div className="ml-auto flex items-center gap-1 md:ml-0">
-          <a href={GITHUB} target="_blank" rel="noreferrer" className={cn(linkCls, "flex items-center gap-1.5")}>
+        <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub" className={cn(linkCls, "flex items-center gap-1.5")}>
             <GithubMark className="size-4" />
-            <span className="hidden sm:inline">GitHub</span>
+            <span className="hidden sm:inline lg:hidden xl:inline">GitHub</span>
           </a>
           <button
             type="button"
@@ -278,7 +279,7 @@ function Nav({ dark, toggleDark }: Pick<LandingProps, "dark" | "toggleDark">) {
           >
             {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
-          <a href="#/browse" className="ml-1 hidden h-9 items-center rounded-lg bg-neutral-900 px-3.5 text-[13.5px] font-medium text-white transition-colors hover:bg-neutral-800 sm:inline-flex dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200">
+          <a href="#/browse" className="ml-1 hidden h-9 items-center whitespace-nowrap rounded-lg bg-neutral-900 px-3.5 text-[13.5px] font-medium text-white transition-colors hover:bg-neutral-800 sm:inline-flex dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200">
             Browse library
           </a>
           <button
@@ -286,14 +287,14 @@ function Nav({ dark, toggleDark }: Pick<LandingProps, "dark" | "toggleDark">) {
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="grid size-9 place-items-center rounded-lg text-neutral-500 transition-colors hover:bg-black/[0.04] md:hidden dark:text-neutral-400 dark:hover:bg-white/[0.06]"
+            className="grid size-9 place-items-center rounded-lg text-neutral-500 transition-colors hover:bg-black/[0.04] lg:hidden dark:text-neutral-400 dark:hover:bg-white/[0.06]"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>
       {open && (
-        <div className="border-t border-black/[0.06] bg-white/95 px-4 py-3 backdrop-blur-xl md:hidden dark:border-white/[0.08] dark:bg-neutral-950/95">
+        <div className="border-t border-black/[0.06] bg-white/95 px-4 py-3 backdrop-blur-xl lg:hidden dark:border-white/[0.08] dark:bg-neutral-950/95">
           <div className="mx-auto flex max-w-[1240px] flex-col">
             {NAV.map(([label, href]) => (
               <a key={label} href={href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-[15px] text-neutral-700 hover:bg-black/[0.04] dark:text-neutral-200 dark:hover:bg-white/[0.06]">
@@ -535,6 +536,18 @@ const CATEGORIES: Category[] = [
       { slug: "landing-faq", width: 1100, align: "top" },
       { slug: "landing-pricing", width: 1200, align: "top" },
       { slug: "landing-cta", width: 1200, align: "top" },
+    ],
+  },
+  {
+    group: "Slides",
+    label: "Slides",
+    blurb: "Consulting deck pages on one 16:9 system, from cover to roadmap, and a presenter that plays them as a talk.",
+    picks: [
+      { slug: "slide-cover", width: 1200, align: "top" },
+      { slug: "slide-waterfall", width: 1200, align: "top" },
+      { slug: "slide-matrix", width: 1200, align: "top" },
+      { slug: "slide-exec-summary", width: 1700, align: "top" },
+      { slug: "slide-roadmap", width: 1700, align: "top" },
     ],
   },
   {
@@ -913,6 +926,23 @@ function HowBuilt({ find, dark, toggleDark, style, setStyle, styles }: { find: (
               ))}
             </ul>
             <CardLink href="#/landing-builder">Open the Landing Builder</CardLink>
+          </div>
+        </Card>
+
+        {/* Playbook */}
+        <Card className="flex flex-col gap-6 lg:col-span-12 lg:flex-row lg:items-center lg:justify-between" delay={80}>
+          <div>
+            <CardTitle title="Hand your agent the playbook">One guide per craft, from landing pages and slides to reports, sound and video, for you or your agent to follow.</CardTitle>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <ul className="flex flex-wrap gap-1.5">
+              {["Guides", "Agent prompt", "MCP get_guide"].map((t) => (
+                <li key={t} className="rounded-full bg-neutral-100 px-3 py-1 text-[12px] text-neutral-600 dark:bg-white/[0.06] dark:text-neutral-300">
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <CardLink href="#/playbook">Open the Playbook</CardLink>
           </div>
         </Card>
       </div>

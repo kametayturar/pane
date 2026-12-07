@@ -109,6 +109,7 @@ import {
   Waves,
   Funnel,
   Radar,
+  BookOpen,
   type LucideIcon,
   CreditCard as PayFlowIcon,
   Globe as FailoverGlobeIcon,
@@ -136,6 +137,7 @@ import {
   BookOpenText,
   LayoutDashboard,
   Landmark,
+  AudioLines,
   Timer,
   TextQuote,
   ArrowRightLeft,
@@ -161,6 +163,13 @@ import {
   CalendarCheck,
   ChartBarStacked,
   GitCompare,
+  Presentation,
+  FileText,
+  ChartBar,
+  ChartColumnBig,
+  Milestone,
+  MessageCircleQuestion,
+  SquareCheck,
 } from "lucide-react"
 
 import { Backdrop, BACKDROP_VARIANTS, type BackdropVariant, type StudioProps } from "@/components/motion/backdrop"
@@ -186,6 +195,7 @@ import { PromptBuilder } from "@/prompt-builder"
 import { SKILLS, SkillsPage } from "@/skills-page"
 const StudioApp = React.lazy(() => import("@/studio/studio-page"))
 const McpPage = React.lazy(() => import("@/mcp-page"))
+const PlaybookPage = React.lazy(() => import("@/playbook-page"))
 const LandingBuilderPage = React.lazy(() => import("@/landing-builder/landing-builder-page"))
 const AgentPage = React.lazy(() => import("@/agent-page"))
 // Landing drafts under review: src/landings/<id>.tsx, shown at #/draft/<id>. Not linked from anywhere.
@@ -306,6 +316,36 @@ const RAW_GROUPS: { label: string; entries: Entry[] }[] = [
       bl({ slug: "landing-faq", name: "Landing FAQ", exportName: "LandingFaq", icon: CircleHelp, isNew: true, previewWidth: 1200, description: "Heading on the left, questions on the right as an accordion that opens with one eased height change and arrow-key focus." }),
       bl({ slug: "landing-cta", name: "Landing CTA", exportName: "LandingCta", icon: MousePointerClick, isNew: true, previewWidth: 1200, description: "The closing band: a dotted panel with a two-tone headline and two buttons, beside a setup checklist that ticks itself off." }),
       bl({ slug: "landing-footer", name: "Landing Footer", exportName: "LandingFooter", icon: PanelBottom, isNew: true, previewWidth: 1200, description: "The quiet foot of the page: brand line, social icons as plain glyphs, titled link columns and a copyright line." }),
+    ],
+  },
+  {
+    label: "Slides",
+    entries: [
+      bl({ slug: "slide-deck", name: "Slide Deck", exportName: "SlideDeck", icon: Presentation, isNew: true, previewWidth: 1440, description: "Presenter for Pane slides: fit-to-stage, keyboard, overview grid, speaker notes, timer, fullscreen and live announcements." }),
+      bl({ slug: "slide-cover", name: "Slide Cover", exportName: "SlideCover", icon: Presentation, isNew: true, previewWidth: 1440, description: "The first page of a deck: a kicker, a three-line title ending in the accent, two plain chips and a ringed graphic of rising bars that draws once." }),
+      bl({ slug: "slide-agenda", name: "Slide Agenda", exportName: "SlideAgenda", icon: ListOrdered, isNew: true, previewWidth: 1440, description: "The contents page as a lettered timeline of sections ending in Q&A; set one section active and the same page becomes its divider." }),
+      bl({ slug: "slide-exec-summary", name: "Slide Executive Summary", exportName: "SlideExecSummary", icon: FileText, isNew: true, previewWidth: 1440, description: "The page a senior reader keeps: the governing thought in a dark banner, situation, complication and question, three big numbers and key lines." }),
+      bl({ slug: "slide-chart", name: "Slide Chart", exportName: "SlideChart", icon: ChartBar, isNew: true, previewWidth: 1440, description: "A data page: column or bar chart drawn to scale with one highlighted bar, direct labels and one callout, beside tiles or one big stat." }),
+      bl({ slug: "slide-waterfall", name: "Slide Waterfall", exportName: "SlideWaterfall", icon: ChartColumnBig, isNew: true, previewWidth: 1440, description: "Consulting deck page: a revenue bridge through four levers with the biggest highlighted, plus a current-path/target/upside scenario chart." }),
+      bl({ slug: "slide-matrix", name: "Slide Matrix", exportName: "SlideMatrix", icon: Grid2x2, isNew: true, previewWidth: 1440, description: "A 2×2 page: labelled axes, four named quadrants with one highlighted, dots placed by score with labels that avoid each other, and takeaways." }),
+      bl({ slug: "slide-table", name: "Slide Table", exportName: "SlideTable", icon: Table2, isNew: true, previewWidth: 1440, description: "A designed comparison table: options as rows, text and 0–4 rating dots as columns, one highlighted row and an optional strip of guardrails." }),
+      bl({ slug: "slide-roadmap", name: "Slide Roadmap", exportName: "SlideRoadmap", icon: Milestone, isNew: true, previewWidth: 1440, description: "Three or four phases on a timeline that draws once, an investment card that splits the total in a thin bar, and the decisions needed now." }),
+      bl({ slug: "slide-closing", name: "Slide Closing", exportName: "SlideClosing", icon: MessageCircleQuestion, isNew: true, previewWidth: 1440, description: "The last page: Thank you and Questions in large type, a contact line, and the cover's ringed graphic cropped at the edge, so the talk ends where it began." }),
+    ],
+  },
+  {
+    label: "Explainers",
+    entries: [
+      ui({ slug: "report-tiles", name: "Report Tiles", exportName: "ReportTiles", icon: LayoutGrid, isNew: true, description: "One tile per area of a change with a before → after strip; a tile opens a small dialog with the problem, cause, fix, checks and a Learn note." }),
+      ui({ slug: "check-grid", name: "Check Grid", exportName: "CheckGrid", icon: SquareCheck, isNew: true, description: "One square per check in labelled rows, with a sentence and summary bar for the result; state is shape, not colour, and a square opens how it was checked." }),
+      ui({ slug: "step-diagram", name: "Step Diagram", exportName: "StepDiagram", icon: Workflow, isNew: true, description: "An architecture explainer that steps through one stage at a time: boxes and arrows from data, the active stage in the accent and its caption below." }),
+      ui({ slug: "glossary-term", name: "Glossary Term", exportName: "GlossaryTerm", icon: BookOpen, isNew: true, description: "The Learn layer of a report: dotted terms in running text open a plain definition, where it appears and why it matters, plus the whole glossary as a list." }),
+    ],
+  },
+  {
+    label: "Sound",
+    entries: [
+      ui({ slug: "ui-sounds", name: "UI Sounds", exportName: "UiSounds", icon: AudioLines, isNew: true, description: "A sound kit synthesised in the browser: sounds by family with their waveform, master volume, mute, a short UI story and a WAV download per sound." }),
     ],
   },
   {
@@ -571,6 +611,7 @@ const DOCS: SearchDoc[] = [
   })),
   { id: "page:studio", href: "#/studio", title: "Studio", kind: "page", group: "Pages", description: "Tune any piece and export PNG, SVG, video or GIF.", tags: [], keywords: ["export", "png", "svg", "gif", "webm", "video", "gradient", "editor", "make"], icon: Clapperboard },
   { id: "page:landing-builder", href: "#/landing-builder", title: "Landing Builder", kind: "page", group: "Pages", description: "Assemble a landing page from Pane's sections, edit the words, export it.", tags: [], keywords: ["landing", "page", "builder", "hero", "pricing", "faq", "template", "preset", "export"], icon: LayoutTemplate },
+  { id: "page:playbook", href: "#/playbook", title: "Playbook", kind: "page", group: "Pages", description: "The owner's way of working, one guide per craft, for you and your agent.", tags: [], keywords: ["guide", "playbook", "style", "presentation", "deck", "slides", "report", "explainer", "sound", "video", "film", "landing", "agent", "rules"], icon: BookOpenText },
   { id: "page:mcp", href: "#/mcp", title: "MCP", kind: "page", group: "Pages", description: "Connect Pane to your coding agent over MCP.", tags: [], keywords: ["model context protocol", "agent", "claude", "cursor", "server", "install"], icon: Plug },
   { id: "page:agent-operable", href: "#/agent-operable", title: "Agent-operable", kind: "page", group: "Pages", description: "Let an agent read Pane pieces and operate them through their own handlers, behind your approval.", tags: [], keywords: ["agent", "snapshot", "act", "bridge", "approval", "webmcp", "operate", "tools"], icon: Bot },
 ]
@@ -863,6 +904,10 @@ function Sidebar({ slug, dark, toggleDark, style, setStyle, onPick, onSearch }: 
               <Wand2 className="size-4 text-neutral-400" />
               Skills
               <span className="ml-auto text-[12px] text-neutral-400 tabular-nums">{SKILLS.length}</span>
+            </a>
+            <a href="#/playbook" onClick={onPick} aria-current={slug === "playbook" || slug.startsWith("playbook/") ? "page" : undefined} className={cn(navItem, (slug === "playbook" || slug.startsWith("playbook/")) && navActive)}>
+              <BookOpenText className="size-4 text-neutral-400" />
+              Playbook
             </a>
             <a href="#/mcp" onClick={onPick} aria-current={slug === "mcp" ? "page" : undefined} className={cn(navItem, slug === "mcp" && navActive)}>
               <Plug className="size-4 text-neutral-400" />
@@ -1443,7 +1488,7 @@ function ComponentPage({ entry }: { entry: Entry }) {
 
       <div className="mt-3">
         {tab === "preview" ? (
-          <div className={cn("demo-stage relative flex min-h-[320px] justify-center overflow-hidden rounded-2xl sm:min-h-[380px]", entry.previewWidth ? "px-0 py-12" : "px-4 py-10 sm:px-10")}>
+          <div className={cn("demo-stage relative flex min-h-[320px] justify-center overflow-hidden rounded-2xl sm:min-h-[380px]", entry.previewWidth && entry.slug.startsWith("landing-") ? "px-0 py-12" : "px-4 py-10 sm:px-10")}>
             <IconButton label="Replay demo" onClick={() => setRun((r) => r + 1)} className="absolute top-3 right-3 bg-white/70 backdrop-blur dark:bg-white/5">
               <RotateCw className="size-4" />
             </IconButton>
@@ -1751,7 +1796,7 @@ export default function App() {
 
       <main id="main" tabIndex={-1} className="min-w-0 outline-none flex-1 px-4 py-8 sm:px-8 md:px-12 md:py-12">
         {palette}
-        <div className={cn("mx-auto", isStudioSlug(slug) ? "max-w-none" : entry?.previewWidth ? "max-w-[1296px]" : "max-w-5xl")}>{isStudioSlug(slug) ? <React.Suspense fallback={<div className="text-sm text-neutral-400">Loading…</div>}><StudioApp /></React.Suspense> : slug === "landing-builder" ? <React.Suspense fallback={<div className="text-sm text-neutral-400">Loading…</div>}><LandingBuilderPage /></React.Suspense> : slug === "mcp" ? <React.Suspense fallback={<div className="text-sm text-neutral-400">Loading…</div>}><McpPage /></React.Suspense> : slug === "agent-operable" ? <React.Suspense fallback={<div className="text-sm text-neutral-400">Loading…</div>}><AgentPage /></React.Suspense> : slug === "skills" || slug.startsWith("skills/") ? <SkillsPage initialId={slug.startsWith("skills/") ? decodeURIComponent(slug.slice(7)) : undefined} /> : slug.startsWith("tag/") ? <TagPage tag={decodeURIComponent(slug.slice(4))} /> : entry?.demo ? entry.kind === "ui" || entry.kind === "blocks" ? <ComponentPage key={entry.slug} entry={entry} /> : <StudioPage key={entry.slug} entry={entry} /> : slug && slug !== "browse" && !slug.startsWith("browse/") ? <NotFound slug={slug} /> : <Home group={slug.startsWith("browse/") ? decodeURIComponent(slug.slice(7)) : undefined} />}</div>
+        <div className={cn("mx-auto", isStudioSlug(slug) ? "max-w-none" : entry?.previewWidth ? "max-w-[1296px]" : "max-w-5xl")}>{isStudioSlug(slug) ? <React.Suspense fallback={<div className="text-sm text-neutral-400">Loading…</div>}><StudioApp /></React.Suspense> : slug === "landing-builder" ? <React.Suspense fallback={<div className="text-sm text-neutral-400">Loading…</div>}><LandingBuilderPage /></React.Suspense> : slug === "mcp" ? <React.Suspense fallback={<div className="text-sm text-neutral-400">Loading…</div>}><McpPage /></React.Suspense> : slug === "playbook" || slug.startsWith("playbook/") ? <React.Suspense fallback={<div className="text-sm text-neutral-400">Loading…</div>}><PlaybookPage topic={slug.startsWith("playbook/") ? decodeURIComponent(slug.slice(9)) : undefined} /></React.Suspense> : slug === "agent-operable" ? <React.Suspense fallback={<div className="text-sm text-neutral-400">Loading…</div>}><AgentPage /></React.Suspense> : slug === "skills" || slug.startsWith("skills/") ? <SkillsPage initialId={slug.startsWith("skills/") ? decodeURIComponent(slug.slice(7)) : undefined} /> : slug.startsWith("tag/") ? <TagPage tag={decodeURIComponent(slug.slice(4))} /> : entry?.demo ? entry.kind === "ui" || entry.kind === "blocks" ? <ComponentPage key={entry.slug} entry={entry} /> : <StudioPage key={entry.slug} entry={entry} /> : slug && slug !== "browse" && !slug.startsWith("browse/") ? <NotFound slug={slug} /> : <Home group={slug.startsWith("browse/") ? decodeURIComponent(slug.slice(7)) : undefined} />}</div>
       </main>
     </div>
   )

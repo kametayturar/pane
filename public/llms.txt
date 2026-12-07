@@ -41,6 +41,23 @@
 - Live preview of every piece: https://paneui.vercel.app/#/<slug>
 - Skill (house style, build method, glass recipe – follow it when you compose pages): https://paneui.vercel.app/skills/pane.md
 
+## The playbook (read before designing anything)
+
+Pane is also the owner's playbook for agentic work: one markdown guide per craft. Start with the index, then read the guide
+for the job in front of you. Over MCP: `get_guide` with the topic. Over HTTP: https://paneui.vercel.app/skills/pane/<topic>.md. On the site: https://paneui.vercel.app/#/playbook.
+
+- `playbook` – the index: every guide in one line: https://paneui.vercel.app/skills/pane/playbook.md
+- `look` – tokens, type, one easing, motion with a job, art: https://paneui.vercel.app/skills/pane/look.md
+- `build` – how a piece is made and the done-checklist: https://paneui.vercel.app/skills/pane/build.md
+- `glass` – the Liquid Glass recipe: https://paneui.vercel.app/skills/pane/glass.md
+- `instrument` – the Instrument kit look: https://paneui.vercel.app/skills/pane/instrument.md
+- `hand-drawn` – canvas art drawn with pastel, crayon and pencil, and the emotion-brief prompt: https://paneui.vercel.app/skills/pane/hand-drawn.md
+- `landing` – a product landing page from the landing sections, copy rules, the slop list: https://paneui.vercel.app/skills/pane/landing.md
+- `presentations` – decks: the page system, one message per slide, the slide pieces: https://paneui.vercel.app/skills/pane/presentations.md
+- `explainers` – reports, handoffs and explainer pages: visual first, details on click, the Learn layer: https://paneui.vercel.app/skills/pane/explainers.md
+- `sound` – UI sounds and film sound: cues, layering, loudness: https://paneui.vercel.app/skills/pane/sound.md
+- `video` – product and explainer films in Remotion: beat grid, cursor and callouts, render and measure: https://paneui.vercel.app/skills/pane/video.md
+
 ## Recipes (which pieces fit which page)
 
 - **A whole product:** start from a Meridian screen that matches the job – `mission-control` (multi-agent ops),
@@ -120,6 +137,30 @@
 - **Landing FAQ** (`landing-faq`, block) – Heading on the left, questions on the right as an accordion that opens with one eased height change and arrow-key focus. Tags: keyboard, landing, marketing. File: `components/blocks/landing-faq.tsx`. Install: `node add.mjs landing-faq`
 - **Landing CTA** (`landing-cta`, block) – The closing band: a dotted panel with a two-tone headline and two buttons, beside a setup checklist that ticks itself off. Tags: landing, marketing, onboarding. File: `components/blocks/landing-cta.tsx`. Install: `node add.mjs landing-cta`
 - **Landing Footer** (`landing-footer`, block) – The quiet foot of the page: brand line, social icons as plain glyphs, titled link columns and a copyright line. Tags: landing, marketing, navigation. File: `components/blocks/landing-footer.tsx`. Install: `node add.mjs landing-footer`
+
+## Slides
+
+- **Slide Deck** (`slide-deck`, block) – Presenter for Pane slides: fit-to-stage, keyboard, overview grid, speaker notes, timer, fullscreen and live announcements. Tags: presentation, keyboard, navigation, progress, media. File: `components/blocks/slide-deck.tsx`. Install: `node add.mjs slide-deck`
+- **Slide Cover** (`slide-cover`, block) – The first page of a deck: a kicker, a three-line title ending in the accent, two plain chips and a ringed graphic of rising bars that draws once. Tags: presentation, hero, marketing. File: `components/blocks/slide-cover.tsx`. Install: `node add.mjs slide-cover`
+- **Slide Agenda** (`slide-agenda`, block) – The contents page as a lettered timeline of sections ending in Q&A; set one section active and the same page becomes its divider. Tags: presentation, navigation, timeline. File: `components/blocks/slide-agenda.tsx`. Install: `node add.mjs slide-agenda`
+- **Slide Executive Summary** (`slide-exec-summary`, block) – The page a senior reader keeps: the governing thought in a dark banner, situation, complication and question, three big numbers and key lines. Tags: presentation, kpi, card. File: `components/blocks/slide-exec-summary.tsx`. Install: `node add.mjs slide-exec-summary`
+- **Slide Chart** (`slide-chart`, block) – A data page: column or bar chart drawn to scale with one highlighted bar, direct labels and one callout, beside tiles or one big stat. Tags: presentation, chart, ranking. File: `components/blocks/slide-chart.tsx`. Install: `node add.mjs slide-chart`
+- **Slide Waterfall** (`slide-waterfall`, block) – Consulting deck page: a revenue bridge through four levers with the biggest highlighted, plus a current-path/target/upside scenario chart. Tags: presentation, chart, finance, forecast. File: `components/blocks/slide-waterfall.tsx`. Install: `node add.mjs slide-waterfall`
+- **Slide Matrix** (`slide-matrix`, block) – A 2×2 page: labelled axes, four named quadrants with one highlighted, dots placed by score with labels that avoid each other, and takeaways. Tags: presentation, chart, diagram. File: `components/blocks/slide-matrix.tsx`. Install: `node add.mjs slide-matrix`
+- **Slide Table** (`slide-table`, block) – A designed comparison table: options as rows, text and 0–4 rating dots as columns, one highlighted row and an optional strip of guardrails. Tags: presentation, table, ranking. File: `components/blocks/slide-table.tsx`. Install: `node add.mjs slide-table`
+- **Slide Roadmap** (`slide-roadmap`, block) – Three or four phases on a timeline that draws once, an investment card that splits the total in a thin bar, and the decisions needed now. Tags: presentation, timeline, progress, finance. File: `components/blocks/slide-roadmap.tsx`. Install: `node add.mjs slide-roadmap`
+- **Slide Closing** (`slide-closing`, block) – The last page: Thank you and Questions in large type, a contact line, and the cover's ringed graphic cropped at the edge, so the talk ends where it began. Tags: presentation, marketing. File: `components/blocks/slide-closing.tsx`. Install: `node add.mjs slide-closing`
+
+## Explainers
+
+- **Report Tiles** (`report-tiles`, component) – One tile per area of a change with a before → after strip; a tile opens a small dialog with the problem, cause, fix, checks and a Learn note. Tags: docs, card, dialog, agent. File: `components/ui/report-tiles.tsx`. Install: `node add.mjs report-tiles`
+- **Check Grid** (`check-grid`, component) – One square per check in labelled rows, with a sentence and summary bar for the result; state is shape, not colour, and a square opens how it was checked. Tags: docs, evals, progress, dialog, keyboard. File: `components/ui/check-grid.tsx`. Install: `node add.mjs check-grid`
+- **Step Diagram** (`step-diagram`, component) – An architecture explainer that steps through one stage at a time: boxes and arrows from data, the active stage in the accent and its caption below. Tags: docs, diagram, graph, flow. File: `components/ui/step-diagram.tsx`. Install: `node add.mjs step-diagram`
+- **Glossary Term** (`glossary-term`, component) – The Learn layer of a report: dotted terms in running text open a plain definition, where it appears and why it matters, plus the whole glossary as a list. Tags: docs, dialog, onboarding. File: `components/ui/glossary-term.tsx`. Install: `node add.mjs glossary-term`
+
+## Sound
+
+- **UI Sounds** (`ui-sounds`, component) – A sound kit synthesised in the browser: sounds by family with their waveform, master volume, mute, a short UI story and a WAV download per sound. Tags: sound, media, feedback, button. File: `components/ui/ui-sounds.tsx`. Install: `node add.mjs ui-sounds`
 
 ## Chat
 

@@ -13,10 +13,11 @@ type RpcRequest = { jsonrpc: "2.0"; id?: string | number | null; method: string;
 
 const VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 const SERVER = { name: "pane", title: "Pane", version: "1.0.0" }
-const INSTRUCTIONS = `Pane is an open-source library of one-file React + Tailwind pieces for AI and agent products: components, blocks, illustrations, motion effects and full screens, each with light/dark, a Glass and a Mono style, keyboard support and a live demo. Use search_pieces to find pieces for a job (e.g. "approve an agent action", "streaming answer", "bottom sheet"), get_piece for the source and install command, and get_guide for the house style before composing a page.`
+const INSTRUCTIONS = `Pane is an open-source library of one-file React + Tailwind pieces for AI and agent products: components, blocks, illustrations, motion effects and full screens, each with light/dark, a Glass and a Mono style, keyboard support and a live demo. Use search_pieces to find pieces for a job (e.g. "approve an agent action", "streaming answer", "bottom sheet"), get_piece for the source and install command, and get_guide for the owner's playbook before designing anything: call get_guide with topic 'playbook' first for the index (landing pages, presentations, reports and explainers, sound, video, look and build).`
 
 const KINDS = ["component", "block", "illustration", "motion effect"]
 const GUIDES: Record<string, string> = {
+  playbook: "/skills/pane/playbook.md",
   skill: "/skills/pane.md",
   look: "/skills/pane/look.md",
   build: "/skills/pane/build.md",
@@ -24,6 +25,10 @@ const GUIDES: Record<string, string> = {
   instrument: "/skills/pane/instrument.md",
   "hand-drawn": "/skills/pane/hand-drawn.md",
   landing: "/skills/pane/landing.md",
+  presentations: "/skills/pane/presentations.md",
+  explainers: "/skills/pane/explainers.md",
+  sound: "/skills/pane/sound.md",
+  video: "/skills/pane/video.md",
   catalog: "/skills/pane/catalog.md",
 }
 
@@ -77,8 +82,8 @@ const TOOLS = [
   },
   {
     name: "get_guide",
-    title: "Read the house style",
-    description: "Pane's own guidance: 'skill' (overview), 'look' (tokens, type, motion), 'build' (how a piece is made), 'glass' (the Liquid Glass recipe), 'instrument' (the Instrument kit look), 'hand-drawn' (canvas art that looks drawn with pastel, crayon and pencil, plus the emotion-brief prompt), 'landing' (composing a product landing page from the landing sections, and the Landing Builder) or 'catalog' (the full catalog with recipes per page type).",
+    title: "Read the playbook",
+    description: "The owner's playbook for agentic work, one guide per craft. Start with 'playbook' (the index: every topic in one line). Topics: 'skill' (overview: putting Pane into a project, building a piece), 'look' (tokens, type, motion), 'build' (how a piece is made), 'glass' (the Liquid Glass recipe), 'instrument' (the Instrument kit look), 'hand-drawn' (canvas art drawn with pastel, crayon and pencil, plus the emotion-brief prompt), 'landing' (a product landing page from the landing sections, and the Landing Builder), 'presentations' (decks: page system and slide pieces), 'explainers' (reports, handoffs and explainer pages: visual first, details on click, the Learn layer), 'sound' (UI sounds and film sound: cues, layering, loudness), 'video' (product and explainer films in Remotion: beat grid, cursor and callouts, render and measure) or 'catalog' (the full catalog with recipes per page type).",
     inputSchema: {
       type: "object",
       properties: { topic: { type: "string", enum: Object.keys(GUIDES) } },
