@@ -46,6 +46,7 @@ compare it with a Bayer 4×4/8×8 threshold, draw a small square where it's abov
 radial mask, let it drift slowly. Variants: halftone dots gathering at the edges, a dot-sphere of 1,000+ Fibonacci
 points, dither art bleeding past card edges. Draw subjects yourself as SVG – no stock images, no brand logos
 (neutral glyph tiles; let users pass real logos as props).
+The one colour field allowed is the ground behind Glass (soft fields and a dot grid, never on an object): see glass.md.
 
 ### Illustrations and motion pieces ("studio" pieces)
 Transparent background (a separate `Backdrop` provides dots / halftone / grid / drift / floor / aurora / dither) and three

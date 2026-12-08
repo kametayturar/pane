@@ -31,6 +31,7 @@ for g in re.finditer(r'label: "([^"]+)",\s*entries: \[(.*?)\n    \],', block, re
 # The playbook topics (skills/pane/references/<topic>.md), listed in llms.txt; the MCP server serves the same files.
 PLAYBOOK = [
     ("playbook", "the index: every guide in one line"),
+    ("skill", "the overview (also at /skills/pane.md): putting Pane into a project, building a new piece"),
     ("look", "tokens, type, one easing, motion with a job, art"),
     ("build", "how a piece is made and the done-checklist"),
     ("glass", "the Liquid Glass recipe"),
@@ -45,9 +46,52 @@ PLAYBOOK = [
     ("prototypes", "clickable mock-ups and design-options pages: one HTML file or a Pane app, labelled sample data, scripted states"),
     ("icons", "app icons, tab icons and marks: options drawn in code, judged at 16 px first, the whole file set"),
     ("agentic-work", "how the owner runs agents: splitting a job, worker briefs, checking results, the handoff, git rules"),
+    ("catalog", "every piece with tags and install commands, plus recipes per page type"),
 ]
 
-registry = {i["name"] for i in json.loads(Path("registry.json").read_text())["items"]}
+REG_ITEMS = json.loads(Path("registry.json").read_text())["items"]
+registry = {i["name"] for i in REG_ITEMS}
+
+# Which pieces bring Mono and Glass with them outside the Pane site. A piece whose registry item depends on pane-tokens
+# (sync-registry.py adds it to every piece whose CSS reads the --pane-* Glass tokens) or that writes its own
+# html[data-style] rules carries the styles itself; a piece with a backdrop-filter and no style rules is glass by design in
+# every style; the rest get Mono and Glass only from the site's generated styles.css. Of the ones with their own Glass, those
+# that put a backdrop-filter on a surface under Glass draw their own glass card: never wrap them in another glass panel.
+TOKENS_URL = f"{SITE}/r/pane-tokens.json"
+_SRC = {"ui": "src/components/ui", "ill": "src/components/illustrations", "mo": "src/components/motion", "bl": "src/components/blocks"}
+_deps = {i["name"]: i.get("registryDependencies", []) for i in REG_ITEMS}
+MONO_OWN: set[str] = set()
+GLASS_OWN: set[str] = set()
+OWN_GLASS: set[str] = set()  # draws its own glass surface under Glass
+ALWAYS_GLASS: set[str] = set()  # glass in every style, by design
+for kind_, path_ in _SRC.items():
+    for f in Path(path_).glob("*.tsx"):
+        css = re.sub(r"/\*.*?\*/", "", f.read_text(), flags=re.S)
+        tokens = TOKENS_URL in _deps.get(f.stem, [])
+        if tokens or 'data-style="mono"' in css or ':not([data-style="glass"])' in css:
+            MONO_OWN.add(f.stem)
+        if tokens or 'data-style="glass"' in css:
+            GLASS_OWN.add(f.stem)
+            if any('data-style="glass"' in m.group(1) and re.search(r"backdrop-filter:\s*(blur|url)", m.group(2)) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css)):
+                OWN_GLASS.add(f.stem)
+        elif "backdrop-filter" in css:
+            ALWAYS_GLASS.add(f.stem)
+
+
+def styles_note(slug: str) -> str:
+    mono, glass = slug in MONO_OWN, slug in GLASS_OWN
+    tail = "; draws its own glass surface in Glass (do not wrap it in another glass panel)" if slug in OWN_GLASS else ""
+    if mono and glass:
+        return f"Mono/Glass: built in{tail}."
+    if slug in ALWAYS_GLASS:
+        return "Glass by design in every style; Mono on paneui.vercel.app only."
+    if glass:
+        return f"Glass: built in{tail}; Mono: on paneui.vercel.app only."
+    if mono:
+        return "Mono: built in; Glass: on paneui.vercel.app only."
+    return "Mono/Glass: on paneui.vercel.app only (Classic elsewhere)."
+
+
 count = 0
 lines = [
     "# Pane",
@@ -72,6 +116,9 @@ lines = [
     "  otherwise ask). The template already points `@/` at `src/` in vite.config.ts and tsconfig.",
     "- Glass outside the Pane site: `add.mjs` writes the Glass tokens to `pane-tokens.css` (import it once) and `components/glass-defs.tsx`",
     "  for any piece that needs them; render `<GlassDefs />` once and set `data-style=\"glass\"` on `<html>`.",
+    "  Each piece below says `Mono/Glass: built in` (it carries its own Mono and Glass rules) or `on paneui.vercel.app only`",
+    "  (outside the site it stays Classic in every style). `draws its own glass surface` means: place it bare on the page, never inside a",
+    f"  glass panel of yours (no glass on glass). Put colour behind Glass with `glass-backdrop`; the recipe for your own surfaces: {SITE}/skills/pane/glass.md",
     f"- By hand: fetch `{SITE}/r/<slug>.json` and write `files[0].content` to `<src>/` + `files[0].target`.",
     "",
     "### Project prerequisites",
@@ -135,7 +182,7 @@ for label, rows in groups:
         desc = desc.replace("\\'", "'")
         install = f"node add.mjs {slug}" if slug in registry else "(not in the registry yet)"
         tags = ", ".join(TAGS.get(slug, {}).get("tags", []))
-        lines.append(f"- **{name}** (`{slug}`, {KIND[kind]}) – {desc} Tags: {tags}. File: `{FOLDER[kind]}/{slug}.tsx`. Install: `{install}`")
+        lines.append(f"- **{name}** (`{slug}`, {KIND[kind]}) – {desc} Tags: {tags}. {styles_note(slug)} File: `{FOLDER[kind]}/{slug}.tsx`. Install: `{install}`")
         count += 1
     lines.append("")
 lines += [
@@ -171,6 +218,7 @@ catalog = {
             "keywords": TAGS.get(slug, {}).get("keywords", []),
             "file": f"{FOLDER[kind]}/{slug}.tsx",
             "inRegistry": slug in registry,
+            "styles": styles_note(slug),
         }
         for label, rows in groups
         for kind, slug, name, desc in rows
@@ -200,10 +248,41 @@ def publish(src: Path, dest: str) -> None:
     Path(dest).write_text(absolute_links(src.read_text()))
 
 
+# glass.md lists the pieces with their own Glass between two markers; keep that list in step with the registry.
+GLASS_MD = Path("skills/pane/references/glass.md")
+_g = GLASS_MD.read_text()
+_start, _end = "<!-- own-glass:start (written by scripts/build-llms.py) -->", "<!-- own-glass:end -->"
+if _start in _g and _end in _g:
+    _names = {slug: name for _, rows in groups for _, slug, name, _ in rows}
+    _fmt = lambda xs: ", ".join(f"`{x}`" for x in sorted(xs) if x in _names)
+    _block = (
+        f"{_start}\n"
+        f"- **Draw their own glass surface** (place them bare; never inside a glass panel of yours): {_fmt(OWN_GLASS)}.\n"
+        f"- **Carry Mono and Glass, no glass surface of their own** (put them on your glass panel if you want one): {_fmt((MONO_OWN & GLASS_OWN) - OWN_GLASS)}.\n"
+        f"- **Glass by design, in every style** (they are the glass; Mono only on the site): {_fmt(ALWAYS_GLASS)}.\n"
+        + (f"- **Partly**: {_fmt(MONO_OWN ^ GLASS_OWN)} (llms.txt says which half).\n" if _fmt(MONO_OWN ^ GLASS_OWN) else "")
+        + f"- Every other piece, and every screen, gets Mono and Glass only on paneui.vercel.app; elsewhere it stays Classic.\n"
+        f"{_end}"
+    )
+    GLASS_MD.write_text(_g[: _g.index(_start)] + _block + _g[_g.index(_end) + len(_end):])
+
 publish(Path("skills/pane/SKILL.md"), "public/skills/pane.md")
 Path("public/skills/pane").mkdir(parents=True, exist_ok=True)
+publish(Path("skills/pane/SKILL.md"), "public/skills/pane/skill.md")  # so the `skill` topic resolves like every other topic
 for ref in Path("skills/pane/references").glob("*.md"):
     publish(ref, f"public/skills/pane/{ref.name}")
+
+# Every topic must resolve the same three ways: the playbook table, /skills/pane/<topic>.md and the MCP get_guide map.
+table = set(re.findall(r"^\| `([a-z-]+)` \|", Path("skills/pane/references/playbook.md").read_text(), re.M)) | {"playbook"}
+mcp = set(re.findall(r'^  "?([a-z-]+)"?: "/skills/pane/\1\.md",$', Path("api/mcp.ts").read_text(), re.M))
+listed = {t for t, _ in PLAYBOOK}
+site = set(re.findall(r'\{ id: "([a-z-]+)", title: "[^"]+", file: "/skills/pane/\1\.md"', Path("src/playbook-page.tsx").read_text()))
+missing = [t for t in sorted(table) if not Path(f"public/skills/pane/{t}.md").exists()]
+if missing or table != mcp or table != listed or table != site:
+    raise SystemExit(
+        f"playbook topics disagree: no file for {missing}; table only {sorted(table - mcp)} / MCP only {sorted(mcp - table)}; "
+        f"table vs llms.txt list {sorted(table ^ listed)}; table vs #/playbook page {sorted(table ^ site)}"
+    )
 print(
     f"wrote public/llms.txt ({count} pieces + {len(screens)} screens = {count + len(screens)}, the README's number), "
     "skills/pane/references/catalog.md and public/skills/pane*"

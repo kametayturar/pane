@@ -1,6 +1,6 @@
 # Pane
 
-**217 pieces of UI for AI products, made with taste.** Components, full screens, illustrations and motion – streamed
+**219 pieces of UI for AI products, made with taste.** Components, full screens, illustrations and motion – streamed
 answers with sources, agents you can approve and steer, tactile controls, real glass, and animated scenes for your
 landing page. One file each, calm motion, dark mode built in. Open source (MIT).
 
@@ -77,6 +77,7 @@ and descriptions, tolerates typos, and every piece page links its tags and relat
 
 | Piece | What it does | Tags |
 | --- | --- | --- |
+| [**Glass Backdrop**](https://paneui.vercel.app/#/glass-backdrop) · [source](src/components/ui/glass-backdrop.tsx) | The colour behind Glass: soft colour fields under a fine dot grid, light and dark, static; shows only when Glass is on, so it can stay in place. | `glass` `background` `gradient` |
 | [**Device Frames**](https://paneui.vercel.app/#/device-frames) · [source](src/components/ui/device-frames.tsx) | Browser and phone frames for product shots that scale a fixed stage and bleed off the card edge. | `screen` `marketing` `landing` |
 | [**Cursor Walkthrough**](https://paneui.vercel.app/#/cursor-walkthrough) · [source](src/components/motion/cursor-walkthrough.tsx) | A scripted cursor that moves, clicks, types and drags through any piece and holds on the result. | `pointer-follow` `marketing` `landing` |
 | [**Control Bento**](https://paneui.vercel.app/#/control-bento) · [source](src/components/blocks/control-bento.tsx) | A bento of small live controls for a landing page, with one tile at a time demonstrated by a cursor. | `marketing` `landing` `toggle` |
@@ -157,7 +158,8 @@ and descriptions, tolerates typos, and every piece page links its tags and relat
 | --- | --- | --- |
 | [**Kinetic Type**](https://paneui.vercel.app/#/kinetic-type) · [source](src/components/ui/kinetic-type.tsx) | Lines of display type slam in on the beat, rising out of a mask and opening from condensed to wide; one accent word and a quieter second line. | `film` `text-effect` `media` |
 | [**Cursor Callout**](https://paneui.vercel.app/#/cursor-callout) · [source](src/components/ui/cursor-callout.tsx) | A still product screen with a drawn cursor that glides, rests and presses; the detail that matters lifts out at 2× with a caption while the page dims. | `film` `pointer-follow` `media` `marketing` |
-| [**Subtitle Track**](https://paneui.vercel.app/#/subtitle-track) · [source](src/components/ui/subtitle-track.tsx) | Burnt-in film subtitles from SRT in one or two languages, white with a thin edge, safe margins and two lines at most; exports parseSrt and toWebVtt. | `film` `media` `voice` |
+| [**Subtitle Track**](https://paneui.vercel.app/#/subtitle-track) · [source](src/components/ui/subtitle-track.tsx) | Burnt-in film subtitles from SRT in one or two languages over your picture, legible on light or dark (a thin edge or a soft plate, chosen for you), safe margins and two lines at most; exports parseSrt and toWebVtt. | `film` `media` `voice` |
+| [**Film Clock**](https://paneui.vercel.app/#/film-clock) · [source](src/components/ui/film-clock.tsx) | One clock and one transport for several film pieces on a page: useFilmClock hands every piece the same frame, FilmTransport plays, pauses and scrubs frame by frame. | `film` `media` `scrub` `keyboard` |
 | [**Beat Timeline**](https://paneui.vercel.app/#/beat-timeline) · [source](src/components/ui/beat-timeline.tsx) | Plan a film on its 120 bpm grid: scenes and cues on a ruler of bars and beats, a draggable playhead, and the cue table copied as Markdown or cues.json. | `film` `timeline` `sound` `scrub` |
 
 ### Chat

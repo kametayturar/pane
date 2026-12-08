@@ -49,16 +49,105 @@ menu, card). Surfaces use `backdrop-filter: url(#pane-glass-menu-l) saturate(…
 ## Rules that break glass if you ignore them
 
 1. **No glass on glass.** A glass surface inside another keeps a tint but drops its own `backdrop-filter`; a nested
-   floating panel (a tooltip in a card) goes near-opaque.
+   floating panel (a tooltip in a card) goes near-opaque. Many pieces draw their own glass card when Glass is on
+   (the list is below): place those bare on the page, not inside a glass panel of yours.
 2. **Backdrop roots.** `opacity < 1`, `filter`, `mask`, `mix-blend-mode`, `will-change: opacity` or
    `isolation: isolate` combined with a blended descendant on an ancestor makes it a backdrop root, and the glass inside sees
    only that ancestor. Animate the glass element itself, not a wrapper.
 3. **Give it something to bend.** Glass over a flat colour looks like grey plastic. Put colour, shapes, photos or text
-   behind it; the gallery uses a mesh with a dot grid and soft rays.
+   behind it. The look bans gradients on objects; the ground behind Glass is the one exception and the only colour
+   field a Pane page may carry (see "The ground behind Glass" below).
 4. **Keep the surface tokens solid.** A piece's `--surface` is also used as text on accent buttons; paint the translucent
    tint only on the glass elements themselves.
 5. **Verify with a diff**: screenshot a surface with `data-refract` on and off. The rim band should change clearly; the
    centre should barely change.
+
+## The ground behind Glass
+
+The look's rule is "dots, not gradients", and it holds for every object: cards, buttons, text, charts. The one
+exception is the page ground under Glass, because glass has nothing to show without it. Keep it to soft colour fields
+that fade out before they meet, plus a fine dot grid for the rim to bend; static, no animation, nothing on top of it
+coloured the same way. In Classic and Mono the ground stays plain.
+
+Use the `glass-backdrop` piece (`node add.mjs glass-backdrop`): `<GlassBackdrop fixed />` once as the first child of
+the app paints it behind the whole page, only while `data-style="glass"` is on; wrapped around a region it fills that
+region; `strength={0.6}` calms it for a busy app. Without the piece, paste this:
+
+```css
+html[data-style="glass"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(rgb(255 255 255 / .6) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    radial-gradient(48% 58% at 8% 8%, rgb(255 118 176 / .78), transparent 70%),
+    radial-gradient(44% 56% at 94% 8%, rgb(70 140 255 / .8), transparent 70%),
+    radial-gradient(52% 60% at 80% 100%, rgb(255 168 96 / .76), transparent 70%),
+    radial-gradient(46% 54% at 4% 98%, rgb(146 104 255 / .72), transparent 70%),
+    radial-gradient(32% 40% at 52% 48%, rgb(86 224 196 / .54), transparent 72%),
+    #dfe3f6;
+}
+html[data-style="glass"].dark body::before {
+  background:
+    radial-gradient(rgb(255 255 255 / .1) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    radial-gradient(48% 58% at 8% 8%, rgb(132 58 255 / .72), transparent 70%),
+    radial-gradient(44% 56% at 94% 8%, rgb(28 116 250 / .74), transparent 70%),
+    radial-gradient(52% 60% at 80% 100%, rgb(236 56 140 / .7), transparent 70%),
+    radial-gradient(46% 54% at 4% 98%, rgb(18 176 160 / .66), transparent 70%),
+    radial-gradient(32% 40% at 52% 48%, rgb(92 90 238 / .5), transparent 72%),
+    #0a0a16;
+}
+```
+
+A fixed pseudo-element, not `background-attachment: fixed` (that janks on iOS Safari). A photo or the product's
+own illustration works as well; a flat colour does not.
+
+## Which pieces carry Glass, and which draw their own glass
+
+Outside paneui.vercel.app a piece has Mono and Glass only if it carries the rules itself (it then brings `pane-tokens`
+along when installed). `llms.txt` says it on every piece's line (`Mono/Glass: built in` or `on paneui.vercel.app
+only`), and the MCP `get_piece` answer repeats it. The lists, kept in step with the registry on every build:
+
+<!-- own-glass:start (written by scripts/build-llms.py) -->
+- **Draw their own glass surface** (place them bare; never inside a glass panel of yours): `action-drum`, `agent-approvals`, `approval-card`, `beat-timeline`, `breakdown-list`, `change-tree`, `check-grid`, `column-cube`, `control-bento`, `cursor-callout`, `cursor-walkthrough`, `dash-ribbon`, `device-frames`, `diff-review`, `drawer`, `effort-sentence`, `fill-in`, `glossary-term`, `gouache-lake`, `grain-gradient`, `hatched-skies`, `hold-to-confirm`, `landing-audience`, `landing-cta`, `landing-feature-grid`, `landing-feature-rows`, `landing-hero`, `landing-nav`, `landing-pricing`, `landing-steps`, `light-cards`, `light-form`, `merge-range`, `metric-card`, `modal`, `odometer`, `overlay-atlas`, `plain-charts`, `plan-words`, `popover`, `pulled-focus`, `range-bar`, `report-tiles`, `run-health`, `same-page`, `scope-words`, `slide-deck`, `steer-swap`, `step-diagram`, `swipe-row`, `terminal-transcript`, `thought-stack`, `tool-headline`, `tooltip`, `ui-sounds`, `undo-countdown`.
+- **Carry Mono and Glass, no glass surface of their own** (put them on your glass panel if you want one): `chalk-observatory`, `dash-burst`, `film-clock`, `glass-backdrop`, `golden-hills`, `kinetic-type`, `landing-faq`, `landing-footer`, `landing-proof`, `pastel-harbor`, `peek-icon`, `pencil-greenhouse`, `slide-agenda`, `slide-chart`, `slide-closing`, `slide-cover`, `slide-exec-summary`, `slide-issue-tree`, `slide-matrix`, `slide-options`, `slide-roadmap`, `slide-scorecard`, `slide-table`, `slide-waterfall`, `slide-workplan`, `subtitle-track`.
+- **Glass by design, in every style** (they are the glass; Mono only on the site): `control-center`, `dock`, `dot-matrix-number`, `glass-card`, `glass-menu`, `glass-segmented`, `glass-tabbar`, `morph-nav`, `neural-panels`, `now-playing`, `orbit-menu`, `telemetry-board`.
+- Every other piece, and every screen, gets Mono and Glass only on paneui.vercel.app; elsewhere it stays Classic.
+<!-- own-glass:end -->
+
+## Your own surfaces
+
+Style a panel, card or bar of your own with the same tokens the pieces read, so it matches them in every tier.
+`pane-tokens` sets them on `<html>` under `data-style="glass"`: opaque by default, translucent where
+`backdrop-filter` works, thinner with refraction on, opaque again under reduced transparency or more contrast.
+
+| Token | Use it for |
+| --- | --- |
+| `--pane-tint`, `--pane-sheen`, `--pane-card` | A card or panel: background colour, the faint diagonal sheen, the rim and depth. |
+| `--pane-tint-float`, `--pane-pop` | A floating surface (menu, popover, dialog): thicker tint, deeper shadow. |
+| `--pane-tint-nested`, `--pane-tint-over` | A surface inside a glass surface (no blur of its own), and a floating one over it. |
+| `--pane-t1` … `--pane-t4` | Text, strongest to faintest; the floors keep 4.5:1 on glass. `--pane-ink` for mixes. |
+| `--pane-solid`, `--pane-accent`, `--pane-shadow` | An opaque fill, the accent, the hairline rim for chips and buttons. |
+| `--pane-font`, `--pane-ease` | The Glass face and the one easing. |
+
+```css
+.panel { background: #fff; border-radius: 22px; box-shadow: 0 0 0 .5px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .05) }
+html[data-style="glass"] .panel {
+  background-color: var(--pane-tint); background-image: var(--pane-sheen); box-shadow: var(--pane-card); color: var(--pane-t1);
+}
+html[data-style="glass"] .panel .muted { color: var(--pane-t2) }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html[data-style="glass"] .panel { -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8) }
+  html[data-style="glass"].dark .panel { -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7) }
+  html[data-style="glass"][data-refract] .panel { -webkit-backdrop-filter: url(#pane-glass-card-l) saturate(1.8) brightness(1.06); backdrop-filter: url(#pane-glass-card-l) saturate(1.8) brightness(1.06) }
+  html[data-style="glass"].dark[data-refract] .panel { -webkit-backdrop-filter: url(#pane-glass-card-d) saturate(1.6) brightness(.8); backdrop-filter: url(#pane-glass-card-d) saturate(1.6) brightness(.8) }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  html[data-style="glass"] .panel { -webkit-backdrop-filter: none; backdrop-filter: none }
+}
+```
+
+The `backdrop-filter` values are literal on purpose (Safari ignores a variable there); the refraction filters come from
+`<GlassDefs />`. Something inside your panel that is glass in its own right (a piece from the first list above) goes
+next to the panel, not in it.
 
 ## Not built yet
 

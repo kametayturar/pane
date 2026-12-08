@@ -31,7 +31,7 @@ const TOPICS: Topic[] = [
   { id: "glass", title: "Glass", file: "/skills/pane/glass.md", line: "The Liquid Glass recipe in three tiers." },
   { id: "hand-drawn", title: "Hand-drawn art", file: "/skills/pane/hand-drawn.md", line: "Canvas art made of marks, the emotion brief." },
   { id: "instrument", title: "Instrument", file: "/skills/pane/instrument.md", line: "The Instrument kit look." },
-  { id: "skill", title: "Pane skill", file: "/skills/pane.md", line: "Putting Pane into a project, step by step." },
+  { id: "skill", title: "Pane skill", file: "/skills/pane/skill.md", line: "Putting Pane into a project, step by step." },
   { id: "catalog", title: "Catalog", file: "/skills/pane/catalog.md", line: "Every piece with tags and install commands." },
 ]
 const TOPIC = new Map(TOPICS.map((t) => [t.id, t]))

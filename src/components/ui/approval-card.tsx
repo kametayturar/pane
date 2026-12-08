@@ -95,6 +95,32 @@ const CSS = `
   --apc-tray: color-mix(in oklab, var(--apc-ink) 6%, transparent);
   --apc-shadow: 0 0 0 .5px rgb(255 255 255 / .1), 0 1px 2px 0 rgb(0 0 0 / .4);
 }
+/* Mono: ink on paper, a 1px hairline, square corners and a monospaced face */
+html[data-style="mono"] .apc {
+  --apc-ink: #000; --apc-surface: #fff; --apc-accent: #111; --apc-shadow: 0 0 0 1px rgb(0 0 0 / .14);
+  --apc-ease: cubic-bezier(.2, .9, .1, 1); --apc-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+html[data-style="mono"].dark .apc { --apc-ink: #fff; --apc-surface: #0a0a0a; --apc-accent: #f2f2f2; --apc-shadow: 0 0 0 1px rgb(255 255 255 / .16) }
+html[data-style="mono"] :is(.apc-shell, .apc-card) { border-radius: 4px }
+
+/* Glass: the card is the glass surface (tint, sheen, rim, blur); the tray around it stays clear */
+html[data-style="glass"] .apc {
+  --apc-ink: var(--pane-ink); --apc-surface: var(--pane-solid); --apc-accent: var(--pane-accent); --apc-shadow: var(--pane-shadow);
+  --apc-ease: var(--pane-ease); --apc-font: var(--pane-font);
+  --apc-t1: var(--pane-t1); --apc-t2: var(--pane-t2); --apc-t3: var(--pane-t3); --apc-t4: var(--pane-t4);
+  --apc-line: color-mix(in oklab, var(--pane-ink) 12%, transparent);
+}
+html[data-style="glass"] .apc-card { border-radius: 16px; background-color: var(--pane-tint); background-image: var(--pane-sheen); box-shadow: var(--pane-card) }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html[data-style="glass"] .apc-card { -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8) }
+  html[data-style="glass"].dark .apc-card { -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7) }
+  html[data-style="glass"][data-refract] .apc-card { -webkit-backdrop-filter: url(#pane-glass-card-l) saturate(1.8) brightness(1.06); backdrop-filter: url(#pane-glass-card-l) saturate(1.8) brightness(1.06) }
+  html[data-style="glass"].dark[data-refract] .apc-card { -webkit-backdrop-filter: url(#pane-glass-card-d) saturate(1.6) brightness(.8); backdrop-filter: url(#pane-glass-card-d) saturate(1.6) brightness(.8) }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  html[data-style="glass"] .apc-card { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--pane-solid); background-image: none }
+}
+
 .apc *, .apc *::before, .apc *::after { box-sizing: border-box }
 :where(.apc) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer }
 .apc :focus-visible { outline: 2px solid color-mix(in oklab, var(--apc-accent) 60%, transparent); outline-offset: 1px }

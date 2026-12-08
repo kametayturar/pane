@@ -19,6 +19,11 @@ read [sound.md](https://paneui.vercel.app/skills/pane/sound.md); this file only 
 - Build two exemplar scenes yourself to set the bar, then hand the rest out one scene per worker; each worker edits
   only its scene file and checks its own stills.
 - Fonts come from local packages (`@fontsource…`) or `public/fonts`, loaded before render; never a web font fetch.
+  The display face with a width axis: `npm i @fontsource-variable/mona-sans`, then `import "@fontsource-variable/mona-sans/wdth.css"`
+  (the default import has no width axis); the family is `"Mona Sans Variable"`, weight 200–900, `wdth` 75–125. The
+  alternative is `@fontsource-variable/roboto-flex` with `import "@fontsource-variable/roboto-flex/wdth.css"`
+  (`"Roboto Flex Variable"`, `wdth` 25–151, a plainer face). Pass the family to `KineticType` as `font` and set
+  `stretch="width"`.
 
 ## The grid: 60 fps, 120 bpm
 
@@ -134,11 +139,16 @@ integrated (accept -15.5 to -14), true peak at or below -2 dBTP.
 
 ## The Pane film kit
 
-Four pieces in `src/components/ui/` carry the techniques above into a web page and into any Remotion project.
-Each is driven by one number, `time` in seconds, so the same component plays in two homes:
+Five pieces in `src/components/ui/` carry the techniques above into a web page and into any Remotion project.
+Each film piece is driven by one number, `time` in seconds, so the same component plays in two homes:
 
-- **Browser:** leave `time` out. The piece runs its own clock (one requestAnimationFrame loop that stops when
-  paused, off screen or in a hidden tab) and shows play / pause and a scrubber.
+- **Browser, one piece alone:** leave `time` out. The piece runs its own clock (one requestAnimationFrame loop that
+  stops when paused, off screen or in a hidden tab) and shows play / pause and a scrubber.
+- **Browser, several pieces in one scene** (type under subtitles, a cursor scene with captions): one clock for all
+  of them, or each runs its own loop and they drift. `useFilmClock({ duration, fps })` from `film-clock` returns
+  `time` snapped to frames; pass `clock.time` to every piece, hand it the stage's ref as `stage` and render
+  `<FilmTransport clock={clock} />` once (play / pause, frame-accurate scrub, Space, arrows a frame, Shift + arrows a
+  beat). `<FilmClock duration={5}>{(time) => …}</FilmClock>` is the same with the stage and transport laid out.
 - **Remotion:** pass `time={frame / fps}`. No timer runs and nothing depends on wall-clock time, so a frame
   renders the same way every time (checked by rendering the same `time` twice and comparing DOM and pixels).
 
@@ -146,7 +156,8 @@ Each is driven by one number, `time` in seconds, so the same component plays in 
 |---|---|---|
 | `KineticType` | Lines slam in on the beat: each rises out of its mask in 9 frames and settles in 24, condensed to wide on the `wdth` axis (letter-spacing without one). One accent word, a quieter second tone, optional drop-out. | `lines [{ text, at, accent, tone }]`, `beat`, `start`, `out`, `align`, `stretch`, `size` |
 | `CursorCallout` | The still window: a drawn cursor glides, rests 6 frames and presses; a callout lifts a crop of the same image to about 2×, dims the page to 55% and writes a caption above it. | `src`, `imageWidth/Height`, `cursor [{ at, x, y, click }]`, `callouts [{ from, to, rect, caption }]` (image px) |
-| `SubtitleTrack` | Burnt-in subtitles from SRT in one or two languages (English over Simplified Chinese), white with a thin edge or a soft plate, safe margins, two lines at most. Exports `parseSrt` and `toWebVtt`. | `srt`, `secondary`, `top`, `plate`, `background` |
+| `SubtitleTrack` | Burnt-in subtitles from SRT in one or two languages (English over Simplified Chinese), safe margins, two lines at most. `children` is the picture under the lines (a `<video>`, an `<img>`, a scene of other pieces); without it the piece draws a dim still. `look="auto"` (default) keeps the lines legible: a thin edge over its own dark still, a soft plate over your picture. Exports `parseSrt` and `toWebVtt`. | `srt`, `secondary`, `top`, `look` (`auto`, `edge`, `plate`), `background`, `children` |
+| `FilmClock` | One clock for a scene of several pieces: `useFilmClock` hands every piece the same frame; `FilmTransport` plays, pauses and scrubs frame by frame; pauses off screen and in hidden tabs; reduced motion shows the `still` frame. | `useFilmClock({ duration, fps, beat, still, time, stage })`, `<FilmTransport clock />`, `<FilmClock>{(time) => …}</FilmClock>` |
 | `BeatTimeline` | The planning sheet: a 120 bpm / 60 fps grid with scenes and cues, a draggable playhead, cue sounds from UI Sounds while it plays, and the cue table copied as Markdown or `cues.json`. | `scenes`, `cues [{ frame, kind, label, sound, volume }]`, `bpm`, `fps` |
 
 In Remotion, set what a browser would measure (`stretch="width"` or `"tracking"`, an explicit `size`), load
@@ -168,6 +179,27 @@ export function Product() {
         cursor={[{ at: 0, x: 2200, y: 1400 }, { at: 0.5, x: 940, y: 662, click: true }]}
         callouts={[{ from: 1, to: 3, rect: [2136, 552, 656, 336], caption: "Every answer shows its source" }]} />
     </AbsoluteFill>
+  )
+}
+```
+
+A scene on a web page, two pieces on one clock:
+
+```tsx
+import { FilmTransport, useFilmClock } from "./pane/film-clock"
+
+export function Scene() {
+  const stage = React.useRef<HTMLDivElement>(null) // the clock runs only while this is on screen
+  const clock = useFilmClock({ duration: 6, fps: 60, still: 4.2, stage }) // still: the frame reduced motion shows
+  return (
+    <>
+      <div ref={stage}>
+        <SubtitleTrack time={clock.time} srt={SRT} secondary="">
+          <div className="ground"><KineticType time={clock.time} lines={LINES} stretch="width" font='"Mona Sans Variable", sans-serif' /></div>
+        </SubtitleTrack>
+      </div>
+      <FilmTransport clock={clock} />
+    </>
   )
 }
 ```

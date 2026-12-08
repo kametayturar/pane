@@ -56,6 +56,95 @@ A prototype has to look right in every view on demand, for a film, a screenshot 
 - Each state change is a real interaction (approve, send back, change a weight), so a person can also drive it by
   hand and see the same result.
 
+## Inside a Pane (Vite) app
+
+The same rules, with the app's router and a real capture script. Every prototype gets one hash route, every step a
+`?step=N` in that hash, so one link opens one state cold: `http://localhost:5180/#/proto/cockpit?step=3`.
+
+```tsx
+// src/App.tsx: one hash route per prototype; the step lives in the hash too, so a link is a state
+const PROTOTYPES = { cockpit: Cockpit, options: Options } as const
+
+function readRoute() {
+  const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?")
+  return { name: path.split("/")[1] ?? "", step: Number(new URLSearchParams(query).get("step") ?? 0) }
+}
+
+export default function App() {
+  const [route, setRoute] = React.useState(readRoute)
+  React.useEffect(() => {
+    const sync = () => setRoute(readRoute())
+    addEventListener("hashchange", sync)
+    return () => removeEventListener("hashchange", sync)
+  }, [])
+  const Page = PROTOTYPES[route.name as keyof typeof PROTOTYPES]
+  // the key remounts the page on every step change, so each step starts from prepare(i), never from the last one
+  return Page ? <Page key={`${route.name}:${route.step}`} step={route.step} /> : <Index />
+}
+```
+
+`prepare(i)` builds the state of step `i` from nothing by replaying what the earlier steps did. Back, Next and a cold
+link all go through it:
+
+```tsx
+// src/prototypes/cockpit.tsx (sample cities, invented numbers)
+type State = { view: "ranking" | "city"; city: string | null; why: boolean; approved: string[] }
+const START: State = { view: "ranking", city: null, why: false, approved: [] }
+
+export const STEPS = [
+  { caption: "Nine sample cities, ranked by readiness" },
+  { caption: "Open City G, tier 2" },
+  { caption: "Why City G is on hold" },
+  { caption: "The Commercial Director approves the pilot" },
+]
+
+export function prepare(i: number): State {
+  let s = START
+  if (i >= 1) s = { ...s, view: "city", city: "City G" }
+  if (i >= 2) s = { ...s, why: true }
+  if (i >= 3) s = { ...s, approved: [...s.approved, "City G"] }
+  return s
+}
+
+export function Cockpit({ step }: { step: number }) {
+  const [state, setState] = React.useState(() => prepare(step))
+  const go = (i: number) => (location.hash = `#/proto/cockpit?step=${Math.max(0, Math.min(STEPS.length - 1, i))}`)
+  React.useEffect(() => {
+    document.fonts.ready.then(() => document.documentElement.setAttribute("data-ready", "")) // the capture waits for this
+    return () => document.documentElement.removeAttribute("data-ready")
+  }, [])
+  // …the screen, plus the demo bar: Back = go(step - 1), Next = go(step + 1), Restart = go(0); arrows and Space too
+}
+```
+
+The capture loop opens each job cold at a fixed viewport, in both schemes, and waits for the ready flag. Keep it next
+to the app (`scripts/shots.mjs`), run it against the dev server, and read every image it writes:
+
+```js
+// node scripts/shots.mjs   (with `npx vite --port 5180` running)
+import puppeteer from "puppeteer" // or puppeteer-core with executablePath set to your Chrome
+const JOBS = [["cockpit", 0, "ranking"], ["cockpit", 2, "why"], ["cockpit", 3, "approved"]] // [prototype, step, name]
+const browser = await puppeteer.launch({ headless: true, args: ["--disable-renderer-backgrounding", "--disable-background-timer-throttling"] })
+const page = await browser.newPage()
+await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 })
+for (const scheme of ["light", "dark"]) {
+  await page.emulateMediaFeatures([
+    { name: "prefers-color-scheme", value: scheme },
+    { name: "prefers-reduced-motion", value: "reduce" }, // every step lands on its final frame
+  ])
+  for (const [name, step, label] of JOBS) {
+    await page.goto("about:blank") // a hash-only change would reuse the page; start each job cold
+    await page.goto(`http://localhost:5180/#/proto/${name}?step=${step}`, { waitUntil: "networkidle0" })
+    await page.waitForSelector("html[data-ready]")
+    await page.screenshot({ path: `shots/${name}-${step}-${label}-${scheme}.png` })
+  }
+}
+await browser.close()
+```
+
+Dark mode here follows `prefers-color-scheme` (the app toggles `.dark` on `<html>` from it); if the app has its own
+switch instead, set it before the shot. Add the 390 px width as a second viewport for anything responsive.
+
 ## Presenting options
 
 The options page is how a design decision gets made. One self-contained page, one section per decision.

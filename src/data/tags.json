@@ -128,7 +128,7 @@
     {
       "tag": "film",
       "facet": "job",
-      "meaning": "Pieces for product and explainer films, driven by one `time` value so they play live on a page and frame-accurately in Remotion (Kinetic Type, Cursor Callout, Subtitle Track, Beat Timeline)"
+      "meaning": "Pieces for product and explainer films, driven by one `time` value so they play live on a page and frame-accurately in Remotion (Kinetic Type, Cursor Callout, Subtitle Track, Beat Timeline, Film Clock)"
     },
     {
       "tag": "board",
@@ -4898,6 +4898,40 @@
         "storyboard",
         "cues.json",
         "remotion",
+        "original"
+      ]
+    },
+    "film-clock": {
+      "tags": [
+        "film",
+        "media",
+        "scrub",
+        "keyboard"
+      ],
+      "keywords": [
+        "transport",
+        "playhead",
+        "timecode",
+        "frame accurate",
+        "shared clock",
+        "remotion",
+        "play pause",
+        "original"
+      ]
+    },
+    "glass-backdrop": {
+      "tags": [
+        "glass",
+        "background",
+        "gradient"
+      ],
+      "keywords": [
+        "glass ground",
+        "colour field",
+        "mesh",
+        "dot grid",
+        "wallpaper",
+        "page background",
         "original"
       ]
     }

@@ -18,7 +18,7 @@ const INSTRUCTIONS = `Pane is an open-source library of one-file React pieces wi
 const KINDS = ["component", "block", "illustration", "motion effect"]
 const GUIDES: Record<string, string> = {
   playbook: "/skills/pane/playbook.md",
-  skill: "/skills/pane.md",
+  skill: "/skills/pane/skill.md",
   look: "/skills/pane/look.md",
   build: "/skills/pane/build.md",
   glass: "/skills/pane/glass.md",
@@ -212,6 +212,7 @@ async function callTool(name: string, args: Json, origin: string) {
       `Live demo: ${site}/#/${p.slug}`,
       how ? `Install (shadcn project): ${how.shadcn}\nInstall (any React project): ${how.anyProject}` : "Not in the registry yet: copy the source below.",
       `File: ${p.file} – one self-contained file (its CSS is a <style> inside). Works with no props; read its exported types for real data.`,
+      p.styles,
     ].join("\n")
     if (args.source === false || !p.inRegistry) return text(head)
     try {

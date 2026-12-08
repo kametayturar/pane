@@ -14,6 +14,44 @@ function useQueryTime() {
 }
 
 type Mode = "both" | "en" | "zh-top"
+type Look = "auto" | "edge" | "plate"
+type Picture = "still" | "light"
+
+/** `?look=edge&picture=light` opens the demo in that state (used for the before/after screenshots). */
+function useQuery<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
+  return React.useMemo(() => {
+    if (typeof location === "undefined") return fallback
+    const v = new URLSearchParams(location.search).get(key) as T | null
+    return v && allowed.includes(v) ? v : fallback
+  }, [key, allowed, fallback])
+}
+const LOOKS = ["auto", "edge", "plate"] as const
+const PICTURES = ["still", "light"] as const
+
+/** A light product screen, the kind of picture that turns an edge into hollow outlines. Invented content. */
+function LightScreen() {
+  return (
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style={{ width: "100%", height: "100%", display: "block" }} aria-hidden>
+      <rect width="1600" height="900" fill="#f4f4f1" />
+      <g transform="translate(200 90)">
+        <rect width="1200" height="720" rx="20" fill="#fff" stroke="rgb(0 0 0 / .08)" />
+        <rect x="0" y="0" width="240" height="720" rx="20" fill="#fafaf8" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <rect key={i} x="32" y={60 + i * 44} width={[132, 104, 148, 90, 120][i]} height="14" rx="7" fill={`rgb(0 0 0 / ${i === 1 ? 0.5 : 0.14})`} />
+        ))}
+        <rect x="290" y="60" width="380" height="30" rx="8" fill="rgb(0 0 0 / .78)" />
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <g key={i} transform={`translate(290 ${140 + i * 76})`}>
+            <rect width={[340, 280, 380, 300, 250, 330, 290][i]} height="16" rx="8" fill="rgb(0 0 0 / .2)" />
+            <rect y="28" width={[200, 160, 240, 180, 140, 210, 170][i]} height="12" rx="6" fill="rgb(0 0 0 / .09)" />
+            <rect x="740" width="120" height="16" rx="8" fill={i === 2 ? "#0060e2" : "rgb(0 0 0 / .12)"} />
+            <rect y="58" width="860" height="1" fill="rgb(0 0 0 / .07)" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  )
+}
 
 function CopyVtt({ srt, lang, label }: { srt: string; lang: string; label: string }) {
   const [done, setDone] = React.useState(false)
@@ -37,7 +75,8 @@ function CopyVtt({ srt, lang, label }: { srt: string; lang: string; label: strin
 export default function Demo() {
   const t = useQueryTime()
   const [mode, setMode] = React.useState<Mode>("both")
-  const [plate, setPlate] = React.useState(false)
+  const [look, setLook] = React.useState<Look>(useQuery("look", LOOKS, "auto"))
+  const [picture, setPicture] = React.useState<Picture>(useQuery("picture", PICTURES, "still"))
   const [en, setEn] = React.useState(DEFAULT_SUBTITLE_TRACK.srt)
   const zh = DEFAULT_SUBTITLE_TRACK.secondary
   const cues = React.useMemo(() => parseSrt(en), [en])
@@ -62,19 +101,33 @@ export default function Demo() {
               ]}
             />
             <SegmentedControl
-              aria-label="Style"
+              aria-label="Picture"
               size="sm"
               variant="tray"
-              value={plate ? "plate" : "edge"}
-              onChange={(v) => setPlate(v === "plate")}
+              value={picture}
+              onChange={(v) => setPicture(v as Picture)}
               options={[
+                { value: "still", label: "Dark still" },
+                { value: "light", label: "Light screen" },
+              ]}
+            />
+            <SegmentedControl
+              aria-label="Look"
+              size="sm"
+              variant="tray"
+              value={look}
+              onChange={(v) => setLook(v as Look)}
+              options={[
+                { value: "auto", label: "Auto" },
                 { value: "edge", label: "Edge" },
                 { value: "plate", label: "Plate" },
               ]}
             />
           </div>
         </div>
-        <SubtitleTrack srt={en} secondary={mode === "en" ? undefined : zh} top={mode === "zh-top" ? "secondary" : "primary"} plate={plate} time={t} />
+        <SubtitleTrack srt={en} secondary={mode === "en" ? undefined : zh} top={mode === "zh-top" ? "secondary" : "primary"} look={look} time={t}>
+          {picture === "light" ? <LightScreen /> : undefined}
+        </SubtitleTrack>
       </section>
 
       <section className="grid gap-6 md:grid-cols-2">
@@ -114,6 +167,6 @@ export default function Demo() {
 export const notes = [
   "The parser is forgiving: it strips a BOM, normalises CRLF, finds each block's `-->` line instead of trusting the index line, accepts `,` or `.` before the milliseconds, removes `<i>` and `{\\an8}` tags, drops cues that end before they start and sorts the rest. `toWebVtt` writes the same cues as `WEBVTT` with `HH:MM:SS.mmm` times, ready for a `<track>` element.",
   "Each language is its own track timed on its own, so English and Chinese may cut at different moments. On screen the cue is a pure function of `time`, with a 5-frame fade at each end (dropped under reduced motion, when cues cut as most players do), so `time={frame / fps}` burns them into a Remotion render frame for frame.",
-  "Legibility without a box: white type with a thin dark edge drawn by `-webkit-text-stroke` under the fill (`paint-order: stroke fill`) and one soft shadow, so it reads on light and dark footage. The optional plate is a dark slab per line (`box-decoration-break: clone`). Chinese uses a CJK face at a slightly larger relative size.",
+  "Two looks: the edge (white type with a thin dark edge drawn by `-webkit-text-stroke` under the fill, `paint-order: stroke fill`, and one soft shadow) and the plate (a dark slab per line, `box-decoration-break: clone`). The edge reads only on dark pictures; over a light screen it turns into hollow outlines. So `look=\"auto\"`, the default, uses the edge over the built-in dark still and the plate over anything you pass as `children`, since the piece cannot see your pixels. Chinese uses a CJK face at a slightly larger relative size.",
   "Sizes and margins come from the frame, not the page: the frame is a size container, the type is 5.2% of its height (about 1/20, as broadcast subtitles are), the sides keep 6% and the bottom 9.5% so lines clear a player's progress bar. Each cue is balanced and clamped to two lines; a cue written on three lines is joined and re-wrapped.",
 ]

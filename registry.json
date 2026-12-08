@@ -222,7 +222,8 @@
       "description": "An action the agent wants to take, waiting for you to approve or deny.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1103,7 +1104,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/agent-approvals.tsx",
@@ -3986,6 +3989,43 @@
           "path": "src/components/blocks/slide-workplan.tsx",
           "type": "registry:block",
           "target": "components/blocks/slide-workplan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "film-clock",
+      "type": "registry:ui",
+      "title": "Film Clock",
+      "description": "One clock and one transport for several film pieces on a page: useFilmClock hands every piece the same frame, FilmTransport plays, pauses and scrubs frame by frame.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/film-clock.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/film-clock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glass-backdrop",
+      "type": "registry:ui",
+      "title": "Glass Backdrop",
+      "description": "The colour behind Glass: soft colour fields under a fine dot grid, light and dark, static; shows only when Glass is on, so it can stay in place.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/glass-backdrop.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/glass-backdrop.tsx"
         }
       ]
     }

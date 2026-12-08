@@ -8,8 +8,8 @@ How to read a guide:
 
 - **MCP** (Claude Code, Codex, Cursor): `claude mcp add --transport http pane https://paneui.vercel.app/api/mcp`, then
   call `get_guide` with a topic below.
-- **Plain HTTP**: `https://paneui.vercel.app/skills/pane/<topic>.md` (the overview is `/skills/pane.md`, the piece
-  catalog is `/llms.txt`).
+- **Plain HTTP**: `https://paneui.vercel.app/skills/pane/<topic>.md` for every topic in the table, `skill` included
+  (`/skills/pane/skill.md`, the same file as `/skills/pane.md`). The piece catalog with install commands is `/llms.txt`.
 - **On the site**: `https://paneui.vercel.app/#/playbook/<topic>`.
 
 ## Topics

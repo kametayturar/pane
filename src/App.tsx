@@ -281,6 +281,7 @@ const RAW_GROUPS: { label: string; entries: Entry[] }[] = [
   {
     label: "Stage",
     entries: [
+      ui({ slug: "glass-backdrop", name: "Glass Backdrop", exportName: "GlassBackdrop", icon: Droplets, isNew: true, description: "The colour behind Glass: soft colour fields under a fine dot grid, light and dark, static; shows only when Glass is on, so it can stay in place." }),
       ui({ slug: "device-frames", name: "Device Frames", exportName: "DeviceFrames", icon: Smartphone, isNew: true, description: "Browser and phone frames for product shots that scale a fixed stage and bleed off the card edge." }),
       mo({ slug: "cursor-walkthrough", name: "Cursor Walkthrough", exportName: "CursorWalkthrough", icon: MousePointer2, isNew: true, description: "A scripted cursor that moves, clicks, types and drags through any piece and holds on the result." }),
       bl({ slug: "control-bento", name: "Control Bento", exportName: "ControlBento", icon: LayoutGrid, isNew: true, description: "A bento of small live controls for a landing page, with one tile at a time demonstrated by a cursor." }),
@@ -361,7 +362,8 @@ const RAW_GROUPS: { label: string; entries: Entry[] }[] = [
     entries: [
       ui({ slug: "kinetic-type", name: "Kinetic Type", exportName: "KineticType", icon: Type, isNew: true, description: "Lines of display type slam in on the beat, rising out of a mask and opening from condensed to wide; one accent word and a quieter second line." }),
       ui({ slug: "cursor-callout", name: "Cursor Callout", exportName: "CursorCallout", icon: MousePointer2, isNew: true, description: "A still product screen with a drawn cursor that glides, rests and presses; the detail that matters lifts out at 2× with a caption while the page dims." }),
-      ui({ slug: "subtitle-track", name: "Subtitle Track", exportName: "SubtitleTrack", icon: Captions, isNew: true, description: "Burnt-in film subtitles from SRT in one or two languages, white with a thin edge, safe margins and two lines at most; exports parseSrt and toWebVtt." }),
+      ui({ slug: "subtitle-track", name: "Subtitle Track", exportName: "SubtitleTrack", icon: Captions, isNew: true, description: "Burnt-in film subtitles from SRT in one or two languages over your picture, legible on light or dark (a thin edge or a soft plate, chosen for you), safe margins and two lines at most; exports parseSrt and toWebVtt." }),
+      ui({ slug: "film-clock", name: "Film Clock", exportName: "FilmClock", icon: Timer, isNew: true, description: "One clock and one transport for several film pieces on a page: useFilmClock hands every piece the same frame, FilmTransport plays, pauses and scrubs frame by frame." }),
       ui({ slug: "beat-timeline", name: "Beat Timeline", exportName: "BeatTimeline", icon: AudioWaveform, isNew: true, description: "Plan a film on its 120 bpm grid: scenes and cues on a ruler of bars and beats, a draggable playhead, and the cue table copied as Markdown or cues.json." }),
     ],
   },

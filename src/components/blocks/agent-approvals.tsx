@@ -403,6 +403,36 @@ const CSS = `
   --aap-btn-fg: oklch(.2 0 0);
   --aap-pop: 0 0 0 1px oklch(1 0 0 / .1), 0 12px 28px -6px oklch(0 0 0 / .6);
 }
+/* Mono: ink on paper, a 1px hairline, square corners and a monospaced face */
+html[data-style="mono"] .aap {
+  --aap-ink: #000; --aap-surface: #fff; --aap-accent: #111; --aap-t1: #000; --aap-line: rgb(0 0 0 / .14);
+  --aap-ease: cubic-bezier(.2, .9, .1, 1); --aap-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --aap-pop: 0 0 0 1px rgb(0 0 0 / .2), 4px 4px 0 0 rgb(0 0 0 / .08); border-radius: 6px;
+}
+html[data-style="mono"].dark .aap { --aap-ink: #fff; --aap-surface: #0a0a0a; --aap-accent: #f2f2f2; --aap-t1: #fff; --aap-line: rgb(255 255 255 / .16);
+  --aap-pop: 0 0 0 1px rgb(255 255 255 / .22), 4px 4px 0 0 rgb(255 255 255 / .06) }
+html[data-style="mono"] .aap-pop { border-radius: 4px }
+
+/* Glass: the whole panel is one glass surface; its menu floats inside it, so it goes near-opaque with no blur of its own */
+html[data-style="glass"] .aap {
+  --aap-ink: var(--pane-ink); --aap-surface: var(--pane-solid); --aap-accent: var(--pane-accent);
+  --aap-ease: var(--pane-ease); --aap-font: var(--pane-font);
+  --aap-t1: var(--pane-t1); --aap-t2: var(--pane-t2); --aap-t3: var(--pane-t3);
+  --aap-line: color-mix(in oklab, var(--pane-ink) 12%, transparent); --aap-hair: color-mix(in oklab, var(--pane-ink) 8%, transparent);
+  --aap-fill: color-mix(in oklab, var(--pane-ink) 6%, transparent); --aap-pop: var(--pane-pop);
+  border-color: transparent; background-color: var(--pane-tint); background-image: var(--pane-sheen); box-shadow: var(--pane-card);
+}
+html[data-style="glass"] .aap .aap-pop { background-color: var(--pane-tint-over); box-shadow: var(--pane-pop) }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html[data-style="glass"] .aap { -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8) }
+  html[data-style="glass"].dark .aap { -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7) }
+  html[data-style="glass"][data-refract] .aap { -webkit-backdrop-filter: url(#pane-glass-card-l) saturate(1.8) brightness(1.06); backdrop-filter: url(#pane-glass-card-l) saturate(1.8) brightness(1.06) }
+  html[data-style="glass"].dark[data-refract] .aap { -webkit-backdrop-filter: url(#pane-glass-card-d) saturate(1.6) brightness(.8); backdrop-filter: url(#pane-glass-card-d) saturate(1.6) brightness(.8) }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  html[data-style="glass"] .aap { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--pane-solid); background-image: none }
+}
+
 .aap *, .aap *::before, .aap *::after { box-sizing: border-box }
 :where(.aap) :is(p, ol, ul, li, h2, h3, dl, dd, dt) { margin: 0; padding: 0 }
 :where(.aap) :is(ol, ul) { list-style: none }

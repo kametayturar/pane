@@ -5,9 +5,17 @@
  *
  * Give it SRT text (and optionally a second SRT for a second language, for example English above Simplified
  * Chinese). Each language is parsed into cues and timed on its own, so the two tracks may cut at different
- * moments. Lines are set for legibility over moving pictures: white type with a thin dark edge (no box), or an
- * optional soft plate; safe margins on every side and above the player's progress bar; at most two lines per cue,
- * balanced. `parseSrt` and `toWebVtt` are exported, so the same cues can ship as a WebVTT `<track>`.
+ * moments. Lines are set for legibility over moving pictures: white type with a thin dark edge (no box), or a soft
+ * dark plate; safe margins on every side and above the player's progress bar; at most two lines per cue, balanced.
+ * `parseSrt` and `toWebVtt` are exported, so the same cues can ship as a WebVTT `<track>`.
+ *
+ * ## The picture and legibility
+ *
+ * `children` is the picture: whatever you pass (a `<video>`, an `<img>`, a scene of other pieces) fills the frame
+ * under the lines. Without children the piece draws its own dim still. `look="auto"` (the default) picks the style
+ * that stays legible: the edge over the built-in dark still, the plate over your own picture or a bare frame,
+ * because the piece cannot see your pixels and an edge turns into hollow outlines over a light picture. Set
+ * `look="edge"` only when you know the picture is dark.
  *
  * ## One clock, two homes
  *
@@ -58,7 +66,13 @@ export type SubtitleTrackProps = {
   secondaryLang?: string
   /** Which language sits on top. Default "primary". */
   top?: "primary" | "secondary"
-  /** A soft dark plate behind the lines instead of an edge. Default false. */
+  /**
+   * How the lines stay legible. "edge": white type with a thin dark edge, for dark pictures. "plate": a soft dark slab
+   * behind each line, legible on any picture. "auto" (default): the edge over the built-in still, the plate over
+   * `children` or `background={false}`.
+   */
+  look?: "auto" | "edge" | "plate"
+  /** Older switch for the same choice: `true` is `look="plate"`, `false` is `look="edge"`. Wins over `look` when set. */
   plate?: boolean
   /** Where the lines sit. Default "bottom". */
   position?: "bottom" | "top"
@@ -76,7 +90,10 @@ export type SubtitleTrackProps = {
   autoPlay?: boolean
   loop?: boolean
   controls?: boolean
-  /** Lays the subtitles over your own picture (a <video>, an image). */
+  /**
+   * The picture under the lines: a `<video>`, an `<img>` or a scene (for example a `KineticType` driven by the same
+   * `time`). It fills the frame (`<video>` and `<img>` are set to cover). Leave it out for the built-in dim still.
+   */
   children?: React.ReactNode
   className?: string
 }
@@ -125,7 +142,7 @@ export const DEFAULT_SUBTITLE_TRACK = {
   lang: "en",
   secondaryLang: "zh-Hans",
   top: "primary" as const,
-  plate: false,
+  look: "auto" as const,
   position: "bottom" as const,
 }
 
@@ -416,12 +433,15 @@ function CueLine({ cue, t, lang, second, fade }: { cue: SubtitleCue | null; t: n
 }
 
 /**
- * Subtitle Track: burnt-in film subtitles from SRT text in one or two languages, white with a thin edge (or a soft
- * plate), safe margins, two lines at most. Leave `time` out to play live, pass `time={video.currentTime}` to follow a
- * video, or `time={frame / fps}` in Remotion. `parseSrt` and `toWebVtt` turn the same cues into a WebVTT track.
+ * Subtitle Track: burnt-in film subtitles from SRT text in one or two languages, safe margins, two lines at most.
+ * `children` is the picture under the lines (a video, an image, a scene); `look="auto"` keeps them legible on it (a
+ * thin edge over the built-in dark still, a soft plate over your own picture). Leave `time` out to play live, pass
+ * `time={video.currentTime}` to follow a video, or `time={frame / fps}` in Remotion (or from `useFilmClock` when
+ * several film pieces share one clock). `parseSrt` and `toWebVtt` turn the same cues into a WebVTT track.
  *
  * ```tsx
  * <SubtitleTrack srt={englishSrt} secondary={chineseSrt} secondaryLang="zh-Hans" />
+ * <SubtitleTrack time={clock.time} srt={SRT} secondary=""><video src="/scene.mp4" muted /></SubtitleTrack>
  * ```
  */
 export function SubtitleTrack({
@@ -430,7 +450,8 @@ export function SubtitleTrack({
   lang = DEFAULT_SUBTITLE_TRACK.lang,
   secondaryLang = DEFAULT_SUBTITLE_TRACK.secondaryLang,
   top = DEFAULT_SUBTITLE_TRACK.top,
-  plate = DEFAULT_SUBTITLE_TRACK.plate,
+  look = DEFAULT_SUBTITLE_TRACK.look,
+  plate,
   position = DEFAULT_SUBTITLE_TRACK.position,
   aspect = "16 / 9",
   background = true,
@@ -453,13 +474,16 @@ export function SubtitleTrack({
   const clock = useLiveClock({ enabled: !controlled, duration: length, autoPlay, loop, still, root })
   const t = controlled ? time : clock.t
   const fade = controlled || !clock.reduced
+  // The edge only reads on a dark picture; the piece knows its own still is dark and cannot see yours.
+  const ownStill = !children && background
+  const style = plate !== undefined ? (plate ? "plate" : "edge") : look === "auto" ? (ownStill ? "edge" : "plate") : look
 
   const a = <CueLine key="a" cue={cueAt(first, t)} t={t} lang={lang} fade={fade} />
   const b = secondary ? <CueLine key="b" cue={cueAt(second, t)} t={t} lang={secondaryLang} second fade={fade} /> : null
   const ordered = top === "primary" ? [a, b] : [b, a]
 
   return (
-    <div ref={root} className={cn("sbt", className)} data-plate={plate ? "" : undefined} data-position={position} style={{ "--sbt-scale": scale } as React.CSSProperties}>
+    <div ref={root} className={cn("sbt", className)} data-plate={style === "plate" ? "" : undefined} data-position={position} style={{ "--sbt-scale": scale } as React.CSSProperties}>
       <div className="sbt-frame" data-bare={!background && !children ? "" : undefined} style={{ aspectRatio: aspect }}>
         <div className="sbt-picture">{children ?? (background ? <Still t={t} length={length} /> : null)}</div>
         <div className="sbt-safe" role="region" aria-label="Subtitles" aria-live={controlled ? "off" : "polite"}>

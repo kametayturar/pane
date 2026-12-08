@@ -35,11 +35,13 @@ Two jobs use this skill. Pick the one in front of you.
 4. **Wire real content**: pass the project's data and copy through each piece's exported props (read its types); set the
    brand on each piece's tokens (`--<prefix>-accent`, `--<prefix>-font`; override with `html .<prefix>, html.dark .<prefix> {…}`
    so your rule beats the piece's own dark rule). Pieces follow a `.dark` class or `data-theme="dark"` on an ancestor.
-   For Mono or Glass outside paneui.vercel.app: the explainer, slide, landing and newer pieces carry their own Mono and
-   Glass rules and bring `pane-tokens` with them (Glass tokens merged into your CSS and `components/glass-defs.tsx`);
-   older pieces get Mono and Glass only on the Pane site, so check the piece's registry item lists `pane-tokens`. Render `<GlassDefs />` once next to your app, then set `data-style="glass"` or
-   `"mono"` on `<html>`. Glass needs something colourful behind it. `--pane-font` on `:root` sets the type of every
-   piece. Done when no demo names or numbers remain.
+   For Mono or Glass outside paneui.vercel.app: each piece's line in llms.txt says `Mono/Glass: built in` (it brings
+   `pane-tokens`: Glass tokens merged into your CSS and `components/glass-defs.tsx`) or `on paneui.vercel.app only`
+   (Classic elsewhere); glass.md lists both. Render `<GlassDefs />` once next to your app, then set `data-style="glass"`
+   or `"mono"` on `<html>`. Glass needs colour behind it: `<GlassBackdrop fixed />` (the `glass-backdrop` piece). Pieces
+   marked `draws its own glass surface` go bare on the page, never inside a glass panel of yours; style your own
+   surfaces with the recipe in glass.md. `--pane-font` on `:root` sets the type of every piece. Done when no demo
+   names or numbers remain.
 5. **Verify like a designer**: run the app, screenshot every changed page on desktop and 390px, light and dark, compare with
    the piece's page on the site, and fix what differs. Done when you would put the screenshots in a launch post.
 
