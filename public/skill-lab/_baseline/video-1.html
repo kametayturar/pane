@@ -31,7 +31,7 @@ How: the scenes are one HTML page whose render(t) function sets opacity/transfor
  T.C drawtext          V-&gt;V       Draw text on top of video frames using libfreetype library.
  ... palettegen        V-&gt;V       Find the optimal palette for a given stream.</div></div><div class="step"><div class="note"># Deterministic frame-by-frame capture in headless Chrome.</div><div class="cmd"># wrote teaser.html (5 time-driven scenes, render(t) sets styles) and render.mjs (puppeteer: for i&lt;180 -&gt; render(i/30) -&gt; screenshot)
 node render.mjs</div><div class="out">frames 180</div></div><div class="step"><div class="cmd">ffmpeg -v error -y -framerate 30 -i frames/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart teaser.mp4</div><div class="out">(no output, success)</div></div><div class="step"><div class="note"># Visual check found a layout bug (.beat inherited flex-direction:column).</div><div class="cmd">ffmpeg -v error -y -i teaser.mp4 -vf "select='eq(n,15)+eq(n,50)+eq(n,95)+eq(n,125)+eq(n,170)',scale=640:-1,tile=5x1" -frames:v 1 sheet.png</div><div class="out">first contact sheet: beat text and cards sat at the top of the frame, not centred</div></div><div class="step"><div class="note"># Fix and re-render.</div><div class="cmd">sed -i '' 's/\.beat{display:flex;/.beat{display:flex;flex-direction:row;/' teaser.html &amp;&amp; node render.mjs &amp;&amp; ffmpeg ... teaser.mp4 &amp;&amp; ffmpeg ... sheet.png</div><div class="out">frames 180
--rw-r--r--  1 kametayturar  wheel  545179 Oct 22 21:58 teaser.mp4
+-rw-r--r--  1 user  staff  545179 Oct 22 21:58 teaser.mp4
 second contact sheet: all beats centred, card animations visible</div></div><div class="step"><div class="cmd">ffprobe -v error -show_entries stream=codec_name,pix_fmt,width,height,r_frame_rate,nb_frames,duration:format=size -of default=nw=1 teaser.mp4</div><div class="out">codec_name=h264
 width=1280
 height=720
@@ -88,7 +88,7 @@ body{width:1280px;height:720px;overflow:hidden;background:#0b3b4a;font-family:<s
 }
 render(<span class="n">0</span>);
 &lt;/script&gt;
-</pre></details><details><summary>render.mjs</summary><pre><span class="k">import</span> puppeteer <span class="k">from</span> <span <span class="k">class</span>="s">"/Users/kametayturar/agentic-ui/ai-answer/docs/review/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js"</span>
+</pre></details><details><summary>render.mjs</summary><pre><span class="k">import</span> puppeteer <span class="k">from</span> <span <span class="k">class</span>="s">"puppeteer-core"</span>
 <span class="k">import</span> {mkdirSync} <span class="k">from</span> <span <span class="k">class</span>="s">"node:fs"</span>
 mkdirSync(<span <span class="k">class</span>="s">"frames"</span>,{recursive:<span class="k">true</span>})
 <span class="k">const</span> b=<span class="k">await</span> puppeteer.launch({executablePath:<span <span class="k">class</span>="s">"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"</span>,headless:<span class="k">true</span>})

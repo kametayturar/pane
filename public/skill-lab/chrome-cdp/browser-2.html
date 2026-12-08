@@ -58,8 +58,8 @@ Clicked &lt;BUTTON&gt; "Book appointment"
 $ cdp eval 8ABD7225 JSON.stringify({log:__log,result:document.getElementById("result").innerHTML,selectedVar:typeof selected})
 {"log":["unhandledrejection: TypeError: Cannot read properties of undefined (reading 'id')"],"result":"","selectedVar":"undefined"}
 
-$ cdp shot 8ABD7225 /Users/kametayturar/agentic-ui/ai-answer/public/skill-lab/chrome-cdp/browser-2-nothing.png
-/Users/kametayturar/agentic-ui/ai-answer/public/skill-lab/chrome-cdp/browser-2-nothing.png
+$ cdp shot 8ABD7225 ./browser-2-nothing.png
+./browser-2-nothing.png
 Screenshot saved (DPR 2).
 
 $ cdp click 8ABD7225 .slot[data-id=s2]
@@ -70,8 +70,8 @@ Clicked &lt;BUTTON&gt; "Book appointment"
 
 $ cdp eval 8ABD7225 JSON.stringify({log:__log,result:document.getElementById("result").innerHTML,selectedVar:JSON.stringify(selected)})</div></div><div class="step"><div class="note"># Control experiment: selecting a slot first makes the same button work.</div><div class="cmd">click .slot[data-id=s2]; click #book; eval (read log); shot</div><div class="out">{"log":["unhandledrejection: TypeError: Cannot read properties of undefined (reading 'id')","fetch /api/book {\"slot\":\"s2\"}","response 501"],"result":"&lt;div class=\"ok\"&gt;Booked 10:30&lt;/div&gt;","selectedVar":"{\"id\":\"s2\",\"time\":\"10:30\"}"}
 
-$ cdp shot 8ABD7225 /Users/kametayturar/agentic-ui/ai-answer/public/skill-lab/chrome-cdp/browser-2-after-select.png
-/Users/kametayturar/agentic-ui/ai-answer/public/skill-lab/chrome-cdp/browser-2-after-select.png
+$ cdp shot 8ABD7225 ./browser-2-after-select.png
+./browser-2-after-select.png
 Screenshot saved (DPR 2).</div></div></div>
 
 </main>

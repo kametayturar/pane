@@ -52,7 +52,7 @@ D) fresh #book page, `selected` = undefined | first Book click calls selected.id
     document.getElementById("result").innerHTML = `&lt;div class="ok"&gt;Booked ${selected.time}&lt;/div&gt;`
   })
 }</div></div><div class="step"><div class="note"># visual confirmation</div><div class="cmd">(viewed book-nothing.png and book-after-select.png)</div><div class="out">Before: slot 10:30 highlighted, empty result area after clicking Book. After picking 14:00: green 'Booked 14:00'.</div></div></div>
-<h2>Files</h2><details open><summary>t2.mjs (diagnosis script)</summary><pre><span class="k">import</span> puppeteer <span class="k">from</span> <span <span class="k">class</span>="s">"/Users/kametayturar/agentic-ui/ai-answer/docs/review/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js"</span>
+<h2>Files</h2><details open><summary>t2.mjs (diagnosis script)</summary><pre><span class="k">import</span> puppeteer <span class="k">from</span> <span <span class="k">class</span>="s">"puppeteer-core"</span>
 <span class="k">const</span> b = <span class="k">await</span> puppeteer.launch({ executablePath: <span <span class="k">class</span>="s">"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"</span>, headless: <span class="k">true</span>, args: [<span <span class="k">class</span>="s">"--no-sandbox"</span>] })
 <span class="k">const</span> p = <span class="k">await</span> b.newPage(); <span class="k">await</span> p.setViewport({ width: <span class="n">900</span>, height: <span class="n">600</span> })
 <span class="k">const</span> reqs = [], logs = []

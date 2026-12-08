@@ -336,7 +336,7 @@ max_volume: -6.1 dB</div></div></div>
   );
 };
 </pre></details><details><summary>capture.mjs</summary><pre><span class="c">// Adapted from the skill's capture-template.mjs (puppeteer-core + installed Chrome): full-page 2x texture + layout.json</span>
-<span class="k">import</span> puppeteer <span class="k">from</span> <span <span class="k">class</span>="s">'/Users/kametayturar/agentic-ui/ai-answer/docs/review/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js'</span>
+<span class="k">import</span> puppeteer <span class="k">from</span> <span <span class="k">class</span>="s">'puppeteer-core'</span>
 <span class="k">import</span> fs <span class="k">from</span> <span <span class="k">class</span>="s">'node:fs'</span>
 <span class="k">const</span> BASE = process.argv[<span class="n">2</span>]
 <span class="k">const</span> browser = <span class="k">await</span> puppeteer.launch({ executablePath: <span <span class="k">class</span>="s">'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'</span>, headless: <span class="k">true</span> })

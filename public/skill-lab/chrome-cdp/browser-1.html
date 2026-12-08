@@ -82,8 +82,8 @@ Clicked &lt;BUTTON&gt; "Create account"
 $ cdp eval 8ABD7225 JSON.stringify({name:document.getElementById("name").value,email:document.getElementById("email").value,emailErr:document.getElementById("e-email").textContent, nameErr:document.getElementById("e-name").textContent, pwErr:document.getElementById("e-pw").textContent, banner:document.getElementById("result").innerHTML})
 {"name":"Dana Okafor","email":"dana@clinic","emailErr":"Enter a valid work email","nameErr":"","pwErr":"","banner":""}
 
-$ cdp shot 8ABD7225 /Users/kametayturar/agentic-ui/ai-answer/public/skill-lab/chrome-cdp/browser-1-invalid.png
-/Users/kametayturar/agentic-ui/ai-answer/public/skill-lab/chrome-cdp/browser-1-invalid.png
+$ cdp shot 8ABD7225 ./browser-1-invalid.png
+./browser-1-invalid.png
 Screenshot saved (DPR 2).</div></div><div class="step"><div class="note"># cdp net prints nothing: no network request was made for the signup.</div><div class="cmd">select email, type valid address, set size, submit, eval, net, shot</div><div class="out">head: illegal line count -- 0
 $ cdp eval 8ABD7225 document.getElementById("email").select()
 
@@ -101,8 +101,8 @@ $ cdp eval 8ABD7225 JSON.stringify({email:document.getElementById("email").value
 
 $ cdp net 8ABD7225
 
-$ cdp shot 8ABD7225 /Users/kametayturar/agentic-ui/ai-answer/public/skill-lab/chrome-cdp/browser-1-valid.png
-/Users/kametayturar/agentic-ui/ai-answer/public/skill-lab/chrome-cdp/browser-1-valid.png
+$ cdp shot 8ABD7225 ./browser-1-valid.png
+./browser-1-valid.png
 Screenshot saved (DPR 2).</div></div></div>
 <h2>Files</h2><details open><summary>fillxy.sh (helper around the skill's eval/clickxy/type)</summary><pre><span class="c">#!/bin/bash</span>
 <span class="c"># fillxy.sh &lt;target&gt; &lt;selector&gt; &lt;text&gt;: real mouse click at element centre (clickxy), then type</span>
