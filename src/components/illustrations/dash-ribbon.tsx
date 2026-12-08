@@ -284,7 +284,7 @@ const CSS = `
   --drb-ease: cubic-bezier(.22, 1, .36, 1);
   --drb-aspect: 1.8;
   position: relative; container-type: inline-size; width: 100%;
-  font: 13px/20px var(--drb-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--drb-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--drb-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .drb { --drb-ink: #fff; --drb-surface: #1c1c1e; --drb-accent: #4d8dff; --drb-line: color-mix(in oklab, var(--drb-ink) 9%, transparent); --drb-fill: color-mix(in oklab, var(--drb-ink) 8%, transparent) }

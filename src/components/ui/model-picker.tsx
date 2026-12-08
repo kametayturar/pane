@@ -90,7 +90,7 @@ const CSS = `
   position: relative;
   display: inline-block;
   color: var(--mp-t1);
-  font-family: var(--mp-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--mp-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

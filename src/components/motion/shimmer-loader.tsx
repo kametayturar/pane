@@ -60,7 +60,7 @@ const CSS = `
 }
 .sl[data-tint] { --sl-glow: color-mix(in oklab, var(--sl-accent) 24%, rgb(255 255 255 / .9)); --sl-text-glow: color-mix(in oklab, var(--sl-accent) 30%, #fff) }
 :is(.dark, [data-theme="dark"]) .sl[data-tint] { --sl-glow: color-mix(in oklab, var(--sl-accent) 26%, rgb(255 255 255 / .08)) }
-.sl { position: relative; display: block; width: 100%; font-family: var(--sl-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); -webkit-font-smoothing: antialiased }
+.sl { position: relative; display: block; width: 100%; font-family: var(--sl-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif)); -webkit-font-smoothing: antialiased }
 .sl *, .sl *::before, .sl *::after { box-sizing: border-box }
 .sl :focus-visible { outline: 2px solid color-mix(in oklab, var(--sl-accent, #0060e2) 60%, transparent); outline-offset: 1px }
 

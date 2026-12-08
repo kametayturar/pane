@@ -30,6 +30,7 @@ for g in re.finditer(r'label: "([^"]+)",\s*entries: \[(.*?)\n    \],', app, re.S
     if rows:
         groups.append((g.group(1), rows))
 
+# Pieces plus full screens, minus private ones: the same rule as scripts/build-llms.py, so llms.txt and README agree.
 count = sum(len(r) for _, r in groups)
 catalog = []
 for label, rows in groups:
@@ -52,7 +53,7 @@ landing page. One file each, calm motion, dark mode built in. Open source (MIT).
 **Let your agent do it.** Open Claude Code, Cursor or Codex in your project and paste the prompt from the
 [overview]({SITE}/#/browse) – it reads the catalog, picks the pieces that fit your site and builds them in with your content.
 
-**Install a piece yourself** (any React + Tailwind v4 project, no setup needed):
+**Install a piece yourself** (any React 19 project; Tailwind not required, each piece brings its own CSS):
 
 ```bash
 curl -sO {SITE}/add.mjs && node add.mjs ai-answer approval-card model-arena

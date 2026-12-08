@@ -100,7 +100,7 @@ const CSS = `
   --tlh-sp: ${SPRING};
   --tlh-hw: 600; --tlh-ls: -.034em; --tlh-div: 8.15; --tlh-hmin: 36px; --tlh-hmax: 56px;
   position: relative; container-type: inline-size; width: 100%; max-width: 520px;
-  font: 13px/18px var(--tlh-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/18px var(--tlh-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--tlh-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 @supports not (transition-timing-function: linear(0, 1)) { .tlh { --tlh-sp: var(--tlh-ease) } }

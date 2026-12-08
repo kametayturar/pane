@@ -151,7 +151,7 @@ const CSS = `
   width: 100%;
   container-type: inline-size;
   color: var(--vrc-ink);
-  font-family: var(--vrc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--vrc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;

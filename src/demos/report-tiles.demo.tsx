@@ -3,7 +3,7 @@ import { DEFAULT_REPORT_TILES, ReportTiles } from "@/components/ui/report-tiles"
 export default function Demo() {
   return (
     <div className="mx-auto flex w-full flex-col gap-10" style={{ maxWidth: 1120 }}>
-      {/* 1 · A handoff page's "What changed": one tile per area, details on click */}
+      {/* 1 · A handoff page's "What changed" with its own heading and intro, so the piece's label stays for screen readers (`hideLabel`) */}
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-1 px-1">
           <h3 className="m-0 text-[15px] font-medium text-neutral-900 dark:text-neutral-100">What changed</h3>
@@ -11,13 +11,12 @@ export default function Demo() {
             Harbor &amp; Finch billing, round three. One tile per area; open one for the problem, its cause, the change, how it was checked and the lesson.
           </p>
         </div>
-        <ReportTiles tiles={DEFAULT_REPORT_TILES} />
+        <ReportTiles tiles={DEFAULT_REPORT_TILES} hideLabel />
       </section>
 
-      {/* 2 · A narrow column: the same tiles drop to two, then one */}
-      <section className="flex flex-col gap-4" style={{ maxWidth: 520 }}>
-        <h3 className="m-0 px-1 text-[15px] font-medium text-neutral-900 dark:text-neutral-100">In a narrow column</h3>
-        <ReportTiles tiles={DEFAULT_REPORT_TILES.slice(0, 2)} label="Two areas" minTileWidth={220} />
+      {/* 2 · A narrow column: the piece draws its own heading from `label`; the same tiles drop to two, then one */}
+      <section style={{ maxWidth: 520 }}>
+        <ReportTiles tiles={DEFAULT_REPORT_TILES.slice(0, 2)} label="In a narrow column" minTileWidth={220} />
       </section>
     </div>
   )

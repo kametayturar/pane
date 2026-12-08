@@ -59,7 +59,7 @@ const CSS = `
   --udc-land: cubic-bezier(.3, 1.5, .5, 1);
   --udc-w: .66; --udc-ls: -.04em; --udc-hw: 600;
   position: relative; container-type: inline-size; width: 100%; max-width: 400px;
-  font: 13px/20px var(--udc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--udc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--udc-t1); -webkit-font-smoothing: antialiased; text-align: center;
 }
 :is(.dark, [data-theme="dark"]) .udc {

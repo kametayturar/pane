@@ -80,7 +80,7 @@ const CSS = `
   width: 100%;
   max-width: 1000px;
   color: var(--np-t2);
-  font-family: var(--np-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--np-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

@@ -61,7 +61,7 @@ const CSS = `
   --arg-tick: color-mix(in oklab, var(--arg-ink) 11%, transparent);
   --arg-fill: color-mix(in oklab, var(--arg-ink) 4.5%, transparent); --arg-line: color-mix(in oklab, var(--arg-ink) 9%, transparent);
   container-type: inline-size; display: grid; gap: 20px; width: 100%; max-width: 38rem; margin-inline: auto; color: var(--arg-t1);
-  font-family: var(--arg-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); font-size: 14px; line-height: 1.4; letter-spacing: -.01em;
+  font-family: var(--arg-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif)); font-size: 14px; line-height: 1.4; letter-spacing: -.01em;
   -webkit-font-smoothing: antialiased }
 :is(.dark, [data-theme="dark"]) .arg { --arg-ink: oklch(.97 0 0); --arg-surface: #171717; --arg-tick: color-mix(in oklab, var(--arg-ink) 14%, transparent); --arg-fill: color-mix(in oklab, var(--arg-ink) 7%, transparent); --arg-line: color-mix(in oklab, var(--arg-ink) 12%, transparent) }
 .arg *, .arg *::before, .arg *::after { box-sizing: border-box }

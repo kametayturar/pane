@@ -111,7 +111,7 @@ const CSS = `
   max-width: 560px;
   container-type: inline-size;
   color: var(--cc-strong);
-  font-family: var(--cc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--cc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

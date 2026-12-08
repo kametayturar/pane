@@ -233,7 +233,7 @@ const CSS = `
   width: 100%;
   container-type: inline-size;
   color: var(--mgm-ink);
-  font-family: var(--mgm-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--mgm-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;

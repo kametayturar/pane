@@ -166,7 +166,7 @@ const CSS = `
   border: 1px solid var(--mar-line);
   background: var(--mar-surface);
   color: var(--mar-t1);
-  font-family: var(--mar-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--mar-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

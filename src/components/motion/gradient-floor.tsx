@@ -67,7 +67,7 @@ const CSS = `
   --gfl-light: .35;
   position: relative; isolation: isolate; overflow: hidden; width: 100%; border-radius: inherit;
   background: var(--gfl-bg);
-  font-family: var(--gfl-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--gfl-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   -webkit-font-smoothing: antialiased;
 }
 :is(.dark, [data-theme="dark"]) .gfl { --gfl-light: .1 }

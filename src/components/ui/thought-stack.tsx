@@ -117,7 +117,7 @@ const CSS = `
   --tks-ease: cubic-bezier(.22, 1, .36, 1);
   --tks-sh: 96px;
   position: relative; container-type: inline-size; width: 100%; max-width: 440px;
-  font: 13px/20px var(--tks-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--tks-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--tks-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .tks {

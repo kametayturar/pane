@@ -103,7 +103,7 @@ const CSS = `
   /* measured in JS and written back on this element; these are only the first-paint guesses */
   --plf-n: 3; --plf-rs: 1; --plf-hs: 1; --plf-S: 1.85; --plf-zr: 44px; --plf-zn: 130px; --plf-zd: 140px; --plf-h: 420px;
   position: relative; container-type: inline-size; width: 100%; max-width: 400px; height: var(--plf-h);
-  font: 400 var(--plf-body)/1.4 var(--plf-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 400 var(--plf-body)/1.4 var(--plf-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--plf-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .plf {

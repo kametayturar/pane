@@ -83,7 +83,7 @@ const CSS = `
   background: var(--ct-surface);
   box-shadow: var(--ct-shadow);
   color: var(--ct-t1);
-  font-family: var(--ct-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--ct-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

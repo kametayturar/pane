@@ -1,31 +1,5 @@
 "use client"
 
-/**
- * Change Tree – the files a coding agent touched in one task, as a tree of only the paths that changed.
- *
- * Not a folder browser: it shows changed paths only, and a folder that holds a single folder is folded into one line
- * ("tests/api/" instead of two levels). Every file says what happened to it in type: its added and removed lines as
- * tabular numbers ("+42 −7"), and a word only when it is not a plain edit ("new", "deleted" with the name struck,
- * "renamed from http.ts"). A thin bar in ink beside each file shows its size against the largest file, additions solid
- * and removals hatched, so the big files stand out without colour. The header says the whole change as a sentence:
- * "Atlas changed 9 files in 4 folders", then "+213 −58". A closed folder shows the sum of its files.
- *
- * ```tsx
- * <ChangeTree />                                    // Atlas's built-in change to a small TypeScript project
- * <ChangeTree
- *   agent="Atlas"
- *   files={files}                                   // { path, added, removed, status, from? }[], flat
- *   sort="size"                                     // folders first, then largest change ("size") or A to Z ("name")
- *   defaultSelected="src/api/users.ts"
- *   onSelect={(file) => openDiff(file.path)}
- * />
- * ```
- *
- * It is a real `role="tree"`: one tab stop, Up/Down move, Right opens a folder or goes to its first child, Left closes
- * it or goes to the parent, Home/End, type the first letters of a name to jump, Enter or Space selects a file (or opens
- * and closes a folder). Selection and sort are uncontrolled by default; pass `selected` or `sort` to control them.
- */
-
 import * as React from "react"
 import { ChevronRight } from "lucide-react"
 
@@ -106,7 +80,7 @@ const CSS = `
   --ctv-drop: 0 24px 48px -24px rgb(0 0 0 / .14);
   --ctv-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; container-type: inline-size; width: 100%; max-width: 420px;
-  font: 14px/20px var(--ctv-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 14px/20px var(--ctv-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--ctv-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .ctv {
@@ -434,6 +408,31 @@ function useAgentNode(el: React.RefObject<Element | null>, node: AgentNode) {
 
 type Visible = { node: TreeNode; level: number; parent: string | null }
 
+/**
+ * Change Tree – the files a coding agent touched in one task, as a tree of only the paths that changed.
+ *
+ * Not a folder browser: it shows changed paths only, and a folder that holds a single folder is folded into one line
+ * ("tests/api/" instead of two levels). Every file says what happened to it in type: its added and removed lines as
+ * tabular numbers ("+42 −7"), and a word only when it is not a plain edit ("new", "deleted" with the name struck,
+ * "renamed from http.ts"). A thin bar in ink beside each file shows its size against the largest file, additions solid
+ * and removals hatched, so the big files stand out without colour. The header says the whole change as a sentence:
+ * "Atlas changed 9 files in 4 folders", then "+213 −58". A closed folder shows the sum of its files.
+ *
+ * ```tsx
+ * <ChangeTree />                                    // Atlas's built-in change to a small TypeScript project
+ * <ChangeTree
+ *   agent="Atlas"
+ *   files={files}                                   // { path, added, removed, status, from? }[], flat
+ *   sort="size"                                     // folders first, then largest change ("size") or A to Z ("name")
+ *   defaultSelected="src/api/users.ts"
+ *   onSelect={(file) => openDiff(file.path)}
+ * />
+ * ```
+ *
+ * It is a real `role="tree"`: one tab stop, Up/Down move, Right opens a folder or goes to its first child, Left closes
+ * it or goes to the parent, Home/End, type the first letters of a name to jump, Enter or Space selects a file (or opens
+ * and closes a folder). Selection and sort are uncontrolled by default; pass `selected` or `sort` to control them.
+ */
 export function ChangeTree(props: ChangeTreeProps) {
   const {
     agent = "Atlas",

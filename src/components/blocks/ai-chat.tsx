@@ -358,7 +358,7 @@ const CSS = `
   height: var(--chat-height, 760px); max-height: 100%;
   container-type: inline-size; overflow: hidden; border-radius: 24px; border: 1px solid var(--ach-line); background: var(--ach-surface);
   color: var(--ach-t1);
-  font-family: var(--ach-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--ach-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px; line-height: 19.6px; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .ach {

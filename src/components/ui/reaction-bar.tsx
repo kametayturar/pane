@@ -45,7 +45,7 @@ const CSS = `
   align-items: center;
   gap: 4px;
   color: var(--rb-t2);
-  font-family: var(--rb-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--rb-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   font-weight: 500;
   line-height: 20px;

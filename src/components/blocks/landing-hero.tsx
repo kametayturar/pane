@@ -1,31 +1,5 @@
 "use client"
 
-/**
- * Landing Hero – the opening of a product landing page.
- *
- * Left: an optional eyebrow, a two-line headline whose second line is muted, one supporting sentence, a primary
- * and a secondary action, a small reassurance line and up to four ticked proof points. Right: a large panel in
- * the accent colour with a fine dotted texture holding the media slot. With no `media`, the panel shows a small
- * story that plays once when it scrolls into view: a chat message with an attachment becomes a tidy record with
- * three fields and a quiet "checked" line, with a three-dot step indicator to revisit each frame.
- *
- * ```tsx
- * <LandingHero
- *   eyebrow="For support teams"
- *   headline={["Atlas drafts.", "You approve."]}
- *   description="Atlas reads each support request, checks the order and drafts an answer for a person to approve."
- *   primaryAction={{ label: "Start free", href: "/signup" }}
- *   secondaryAction={{ label: "See how it works", href: "#how" }}
- *   proof={["Works with email and chat", "A person approves every reply"]}
- *   layout="split" panel="accent"
- * />
- * ```
- *
- * Every word comes from plain-data props (`DEFAULT_LANDING_HERO` holds the defaults), so `<LandingHero />` renders
- * a finished section. The parts rise and fade in once, in reading order (headline, sentence, buttons, proof, then
- * the panel); `reveal={false}` or reduced motion shows everything at once.
- */
-
 import * as React from "react"
 import { Check, FileText } from "lucide-react"
 
@@ -545,7 +519,31 @@ function RecordMock({ mock, start, delay, reduced }: { mock: LandingHeroMock; st
 /*                                    Hero                                    */
 /* -------------------------------------------------------------------------- */
 
-/** The opening of a product landing page: a two-tone headline, one sentence, two actions and proof, beside a dotted accent panel with a small story. */
+/**
+ * Landing Hero – the opening of a product landing page.
+ *
+ * Left: an optional eyebrow, a two-line headline whose second line is muted, one supporting sentence, a primary
+ * and a secondary action, a small reassurance line and up to four ticked proof points. Right: a large panel in
+ * the accent colour with a fine dotted texture holding the media slot. With no `media`, the panel shows a small
+ * story that plays once when it scrolls into view: a chat message with an attachment becomes a tidy record with
+ * three fields and a quiet "checked" line, with a three-dot step indicator to revisit each frame.
+ *
+ * ```tsx
+ * <LandingHero
+ *   eyebrow="For support teams"
+ *   headline={["Atlas drafts.", "You approve."]}
+ *   description="Atlas reads each support request, checks the order and drafts an answer for a person to approve."
+ *   primaryAction={{ label: "Start free", href: "/signup" }}
+ *   secondaryAction={{ label: "See how it works", href: "#how" }}
+ *   proof={["Works with email and chat", "A person approves every reply"]}
+ *   layout="split" panel="accent"
+ * />
+ * ```
+ *
+ * Every word comes from plain-data props (`DEFAULT_LANDING_HERO` holds the defaults), so `<LandingHero />` renders
+ * a finished section. The parts rise and fade in once, in reading order (headline, sentence, buttons, proof, then
+ * the panel); `reveal={false}` or reduced motion shows everything at once.
+ */
 export function LandingHero({
   eyebrow = DEFAULT_LANDING_HERO.eyebrow,
   headline = DEFAULT_LANDING_HERO.headline as [string, string?],

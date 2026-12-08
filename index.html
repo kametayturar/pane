@@ -13,7 +13,29 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Text for agents and crawlers that fetch the page without running JavaScript. React replaces #root's
+         contents on mount; the section is clipped so it never flashes for people. -->
+    <div id="root">
+      <section style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">
+        <h1>Pane: the owner's playbook for agents</h1>
+        <p>Pane is an open-source library of React UI pieces for AI products, and the playbook its owner hands to agents
+          for landing pages, presentations, reports and explainers, sound, video, look and build.</p>
+        <p>Read the playbook index as markdown: https://paneui.vercel.app/skills/pane/playbook.md (also at
+          https://paneui.vercel.app/playbook). The catalog of pieces: https://paneui.vercel.app/llms.txt.</p>
+        <p>Or connect the MCP server: claude mcp add --transport http pane https://paneui.vercel.app/api/mcp</p>
+      </section>
+    </div>
+    <noscript>
+      <main style="max-width:640px;margin:64px auto;padding:0 20px;font:15px/1.6 system-ui,sans-serif">
+        <h1 style="font-size:20px;font-weight:600">Pane: the owner's playbook for agents</h1>
+        <p>This site needs JavaScript. Agents can read the same content as text:</p>
+        <ul>
+          <li>Playbook index: <a href="/skills/pane/playbook.md">https://paneui.vercel.app/skills/pane/playbook.md</a></li>
+          <li>Catalog of pieces: <a href="/llms.txt">https://paneui.vercel.app/llms.txt</a></li>
+          <li>MCP server: <code>claude mcp add --transport http pane https://paneui.vercel.app/api/mcp</code></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

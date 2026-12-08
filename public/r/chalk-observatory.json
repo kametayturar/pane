@@ -4,7 +4,9 @@
   "title": "Chalk Observatory",
   "description": "A mountain observatory under a crowded night sky, drawn in chalk and pastel on dark paper.",
   "dependencies": [],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "https://paneui.vercel.app/r/pane-tokens.json"
+  ],
   "files": [
     {
       "path": "src/components/illustrations/chalk-observatory.tsx",

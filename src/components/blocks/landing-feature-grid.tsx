@@ -1,30 +1,5 @@
 "use client"
 
-/**
- * Landing Feature Grid – the "everything else it does" section of a landing page.
- *
- * A two-line heading (the second line muted), then a grid of features ruled by hairlines only: no card
- * boxes, no shadows. Each cell is a small line icon, a title and two lines of text. `columns` sets 2, 3 or 4
- * at full width; the grid drops to two and then one column as its own container narrows, and the rules are
- * worked out per column count so no line is ever doubled or missing, including a short last row. An optional
- * `wide` feature closes the grid as a full-width row with its text beside the icon. Cells rise in once, in
- * reading order, when the section scrolls into view. A cell with an `href` is one link: hovering or focusing
- * it darkens the title and shows a small arrow; cells without a link stay still.
- *
- * ```tsx
- * <LandingFeatureGrid
- *   title="The rest of the job, covered."
- *   titleMuted="Without another tab to watch."
- *   columns={3}
- *   features={[{ icon: "inbox", title: "One queue for every channel.", text: "Email, chat and forms land in one place." }]}
- *   wide={{ icon: "file", title: "A help centre that keeps up.", text: "Articles drafted from solved tickets." }}
- * />
- * ```
- *
- * Content is plain data (`DEFAULT_LANDING_FEATURE_GRID`), so a page builder can edit and save it as JSON.
- * Icons are names from a built-in map (`LANDING_FEATURE_ICONS`); an unknown name draws a neutral circle.
- */
-
 import * as React from "react"
 import {
   ArrowRight,
@@ -235,7 +210,7 @@ const CSS = `
   width: 100%;
   container: lfg / inline-size;
   font-size: 14px; line-height: 22px;
-  font-family: var(--lfg-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--lfg-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--lfg-t1);
   text-align: left;
   -webkit-font-smoothing: antialiased;
@@ -441,6 +416,30 @@ function FeatureTitle({ feature, as: Tag }: { feature: LandingFeature; as: Headi
 /*                                   Section                                  */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Landing Feature Grid – the "everything else it does" section of a landing page.
+ *
+ * A two-line heading (the second line muted), then a grid of features ruled by hairlines only: no card
+ * boxes, no shadows. Each cell is a small line icon, a title and two lines of text. `columns` sets 2, 3 or 4
+ * at full width; the grid drops to two and then one column as its own container narrows, and the rules are
+ * worked out per column count so no line is ever doubled or missing, including a short last row. An optional
+ * `wide` feature closes the grid as a full-width row with its text beside the icon. Cells rise in once, in
+ * reading order, when the section scrolls into view. A cell with an `href` is one link: hovering or focusing
+ * it darkens the title and shows a small arrow; cells without a link stay still.
+ *
+ * ```tsx
+ * <LandingFeatureGrid
+ *   title="The rest of the job, covered."
+ *   titleMuted="Without another tab to watch."
+ *   columns={3}
+ *   features={[{ icon: "inbox", title: "One queue for every channel.", text: "Email, chat and forms land in one place." }]}
+ *   wide={{ icon: "file", title: "A help centre that keeps up.", text: "Articles drafted from solved tickets." }}
+ * />
+ * ```
+ *
+ * Content is plain data (`DEFAULT_LANDING_FEATURE_GRID`), so a page builder can edit and save it as JSON.
+ * Icons are names from a built-in map (`LANDING_FEATURE_ICONS`); an unknown name draws a neutral circle.
+ */
 export function LandingFeatureGrid({
   title = DEFAULT_LANDING_FEATURE_GRID.title,
   titleMuted = DEFAULT_LANDING_FEATURE_GRID.titleMuted,

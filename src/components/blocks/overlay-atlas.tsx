@@ -63,7 +63,7 @@ const CSS = `
   --ovl-k: 1;
   --ovl-gap-x: 28px; --ovl-gap-y: 32px;
   position: relative; container-type: inline-size; width: 100%;
-  font: 13px/20px var(--ovl-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--ovl-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--ovl-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .ovl {

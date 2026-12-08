@@ -63,7 +63,7 @@ const CSS = `
   --gk-key-shadow: 0 0 0 .5px rgb(0 0 0 / .1), 0 1px 1px rgb(0 0 0 / .06);
   --gk-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; width: 100%; max-width: ${STAGE_W}px; aspect-ratio: ${STAGE_W} / ${STAGE_H}; overflow: hidden;
-  color: var(--gk-t1); font-family: var(--gk-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  color: var(--gk-t1); font-family: var(--gk-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px; line-height: 20px; -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .gk {

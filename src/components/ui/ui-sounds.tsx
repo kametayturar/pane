@@ -1,24 +1,5 @@
 "use client"
 
-/**
- * UI Sounds – a sound kit for interfaces and films, made entirely in the browser.
- *
- * Every sound is synthesised with the Web Audio API from a small recipe: a short transient, a pitched body and a
- * tail through one shared short room (a generated impulse response), each layer with a shaped attack so nothing
- * clicks. Every play varies a little (pitch, level, and the take for the typing key), so repeats never sound
- * mechanical. A soft-knee limiter on the master bus keeps every sound and every overlap under -1.5 dBFS.
- *
- * ```tsx
- * const { play, muted, setMuted } = useUiSound()
- * <button onClick={() => { send(); play("send") }}>Send</button>
- * useUiSoundLoop("thinking", isThinking)           // a quiet pulse only while the flag is on
- * const wav = await renderUiSoundWav("land")        // the same sound as a 48 kHz, 24-bit WAV Blob for a film
- * ```
- *
- * `<UiSounds />` is the sound board: every sound grouped by family, its real waveform after it plays, a master
- * volume, a mute switch, a short UI story to play in order and a WAV download per sound.
- */
-
 import * as React from "react"
 import { ArrowDownToLine, Play, Square } from "lucide-react"
 
@@ -809,7 +790,7 @@ const CSS = `
   --uis-tile-radius: 10px;
   --uis-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
   container-type: inline-size;
-  font: 13px/20px var(--uis-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--uis-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--uis-t1); -webkit-font-smoothing: antialiased; text-align: left;
   background: var(--uis-surface); box-shadow: var(--uis-shadow); border-radius: var(--uis-radius);
 }
@@ -985,6 +966,24 @@ function download(blob: Blob, filename: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 2000)
 }
 
+/**
+ * UI Sounds – a sound kit for interfaces and films, made entirely in the browser.
+ *
+ * Every sound is synthesised with the Web Audio API from a small recipe: a short transient, a pitched body and a
+ * tail through one shared short room (a generated impulse response), each layer with a shaped attack so nothing
+ * clicks. Every play varies a little (pitch, level, and the take for the typing key), so repeats never sound
+ * mechanical. A soft-knee limiter on the master bus keeps every sound and every overlap under -1.5 dBFS.
+ *
+ * ```tsx
+ * const { play, muted, setMuted } = useUiSound()
+ * <button onClick={() => { send(); play("send") }}>Send</button>
+ * useUiSoundLoop("thinking", isThinking)           // a quiet pulse only while the flag is on
+ * const wav = await renderUiSoundWav("land")        // the same sound as a 48 kHz, 24-bit WAV Blob for a film
+ * ```
+ *
+ * `<UiSounds />` is the sound board: every sound grouped by family, its real waveform after it plays, a master
+ * volume, a mute switch, a short UI story to play in order and a WAV download per sound.
+ */
 export function UiSounds({
   title = DEFAULT_UI_SOUNDS.title,
   description = DEFAULT_UI_SOUNDS.description,

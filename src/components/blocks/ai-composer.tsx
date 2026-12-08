@@ -217,7 +217,7 @@ const CSS = `
   margin-inline: auto;
   container-type: inline-size;
   color: var(--acp-t1);
-  font-family: var(--acp-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--acp-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 19.6px;
   -webkit-font-smoothing: antialiased;

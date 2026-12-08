@@ -10,6 +10,7 @@ Glass is a layered material (see src/glass-defs.tsx for the refraction filters):
 Glass surfaces are found by scanning each component's CSS for a card, panel or menu that paints a --<prefix>-surface
 background; nothing nested inside a glass surface gets a backdrop-filter of its own (no glass on glass).
 """
+import json
 import re
 from pathlib import Path
 
@@ -361,6 +362,31 @@ fallback.append(f"{G} {is_(ALL_GLASS)} {{ -webkit-backdrop-filter: none !importa
 out.append("@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {\n" + "".join(fallback) + "}\n")
 
 css_out = "\n".join(out)
+
+# --- pane-tokens: the html-level --pane-* tokens as a shadcn registry item ------------------------------------------------
+# Pieces installed with `shadcn add` carry their own Mono and Glass rules but read the Glass tokens (--pane-ink, -tint, -card,
+# -t1..t4, -font …) from <html>, which only this file sets on the Pane site. The registry item "pane-tokens" ships the same
+# html-level blocks (Tier 0, Tier 1 under @supports, Tier 2 under [data-refract], the reduced-transparency fallback) as a shadcn
+# `css` object, which `shadcn add` merges into the project's CSS file, plus src/glass-defs.tsx for the refraction filters.
+tokens: dict = {}
+for mode in ("light", "dark"):
+    tokens[G + (".dark" if mode == "dark" else "")] = {**glass_vars(mode, 0), "--pane-font": GLASS_FONT, "--pane-ease": GLASS_EASE}
+tier1: dict = {}
+for mode in ("light", "dark"):
+    tier1[G + (".dark" if mode == "dark" else "")] = glass_vars(mode, 1)
+for mode in ("light", "dark"):
+    t2 = GLASS[mode]["tier2"]
+    tier1[G + (".dark" if mode == "dark" else "") + "[data-refract]"] = {"--pane-tint": t2["tint"], "--pane-tint-float": t2["float"], "--pane-sheen": t2["sheen"]}
+tokens["@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))"] = tier1
+tokens["@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)"] = {
+    G + (".dark" if mode == "dark" else ""): glass_vars(mode, 0) for mode in ("light", "dark")}
+reg_path = Path("registry.json")
+reg = json.loads(reg_path.read_text())
+item = next((i for i in reg["items"] if i["name"] == "pane-tokens"), None)
+if item is not None and item.get("css") != tokens:
+    item["css"] = tokens
+    reg_path.write_text(json.dumps(reg, indent=2, ensure_ascii=False) + "\n")
+    print("updated the pane-tokens css in registry.json")
 # Safari ignores var() inside -webkit-backdrop-filter, so every backdrop-filter value must be literal.
 bad = re.findall(r"[^;{}\n]*backdrop-filter\s*:[^;}]*var\(", css_out) + re.findall(r"[^;{}\n]*backdrop-filter\s*:[^;}]*var\(", Path("src/index.css").read_text())
 if bad:

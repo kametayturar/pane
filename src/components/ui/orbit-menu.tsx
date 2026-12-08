@@ -61,7 +61,7 @@ const CSS = `
   height: 56px;
   vertical-align: top;
   color: var(--orm-ink);
-  font-family: var(--orm-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--orm-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -.01em;

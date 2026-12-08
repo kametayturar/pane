@@ -61,7 +61,7 @@ const CSS = `
   --lcd-shadow: 0 1px 2px rgb(0 0 0 / .18), 0 18px 40px -14px rgb(0 0 0 / .32);
   --lcd-radius: 22px;
   position: relative; container-type: inline-size; width: 100%; max-width: 1200px;
-  font: 13px/20px var(--lcd-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--lcd-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--lcd-w1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .lcd {

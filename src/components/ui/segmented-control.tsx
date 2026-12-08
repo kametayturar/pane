@@ -75,7 +75,7 @@ const CSS = `
   max-width: 100%;
   vertical-align: top;
   color: var(--sc-t2);
-  font-family: var(--sc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--sc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: var(--sc-fs);
   font-weight: 500;
   line-height: 20px;

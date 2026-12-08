@@ -1,32 +1,5 @@
 "use client"
 
-/**
- * Slide Waterfall – a consulting deck page that bridges a start value to an end value through three to six
- * levers, with an optional small scenario chart beside it.
- *
- * The page sits on the Pane slide system: a fixed 1920×1080 canvas scaled to its container (a ResizeObserver
- * measures the width, a transform scales the canvas), so it looks the same in a gallery tile, a deck and a
- * screenshot. Chrome: an optional pill-tab section tracker, a full-sentence action title, the body, a one-line
- * takeaway bar and a footer with the source and the page number.
- *
- * The bridge: totals in ink, levers as floating bars in grey with the biggest one in the accent, dashed
- * connectors at the running total, direct labels, an optional reference line (e.g. management's outlook) and one
- * callout on the biggest lever. The scenario chart draws one line per scenario, the highlighted one in the
- * accent. Bars grow and lines draw once, the first time the slide is on screen; with reduced motion they are
- * simply there.
- *
- * ```tsx
- * <SlideWaterfall
- *   title="Two levers take Northwind from $1.2B to $1.6B by FY29."
- *   start={{ label: "FY26", value: 1.2 }}
- *   end={{ label: "FY29", value: 1.6 }}
- *   levers={[{ label: "Store refits", value: 0.24 }, { label: "The app", value: 0.16 }]}
- * />
- * ```
- *
- * All words and numbers are plain data (`DEFAULT_SLIDE_WATERFALL`).
- */
-
 import * as React from "react"
 
 /* -------------------------------------------------------------------------- */
@@ -58,7 +31,8 @@ export type SlideWaterfallProps = {
   /** A phrase inside the title drawn in the accent. */
   titleKey?: string
   /** One-sentence takeaway bar at the bottom. Empty hides it. */
-  takeaway?: string
+  /** One sentence; as `{ text, accent }` the accent phrase is set in the accent (same as `takeawayKey`). */
+  takeaway?: string | { text: string; accent?: string }
   /** A phrase inside the takeaway drawn in the accent. */
   takeawayKey?: string
   /** Footer, left. */
@@ -292,7 +266,12 @@ function isActive(label: string, section?: string) {
   return l === s || l.split(/\s+/)[0] === s
 }
 
-type Chrome = Pick<SlideWaterfallProps, "section" | "sections" | "title" | "titleKey" | "takeaway" | "takeawayKey" | "source" | "page">
+/** A takeaway given as a plain string or as `{ text, accent }`. */
+type Takeaway = string | { text: string; accent?: string }
+const takeawayText = (t?: Takeaway) => (typeof t === "string" ? t : t?.text)
+const takeawayAccent = (t?: Takeaway) => (typeof t === "string" ? undefined : t?.accent)
+
+type Chrome = Omit<Pick<SlideWaterfallProps, "section" | "sections" | "title" | "titleKey" | "takeaway" | "takeawayKey" | "source" | "page">, "takeaway"> & { takeaway?: string }
 
 function Slide({ chrome, animate, className, children }: { chrome: Chrome; animate: boolean; className?: string; children: React.ReactNode }) {
   const fitRef = React.useRef<HTMLDivElement>(null)
@@ -501,6 +480,32 @@ function Scenarios(props: { years: string[]; scenarios: SlideWaterfallScenario[]
 /*                                   Slide                                    */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Slide Waterfall – a consulting deck page that bridges a start value to an end value through three to six
+ * levers, with an optional small scenario chart beside it.
+ *
+ * The page sits on the Pane slide system: a fixed 1920×1080 canvas scaled to its container (a ResizeObserver
+ * measures the width, a transform scales the canvas), so it looks the same in a gallery tile, a deck and a
+ * screenshot. Chrome: an optional pill-tab section tracker, a full-sentence action title, the body, a one-line
+ * takeaway bar and a footer with the source and the page number.
+ *
+ * The bridge: totals in ink, levers as floating bars in grey with the biggest one in the accent, dashed
+ * connectors at the running total, direct labels, an optional reference line (e.g. management's outlook) and one
+ * callout on the biggest lever. The scenario chart draws one line per scenario, the highlighted one in the
+ * accent. Bars grow and lines draw once, the first time the slide is on screen; with reduced motion they are
+ * simply there.
+ *
+ * ```tsx
+ * <SlideWaterfall
+ *   title="Two levers take Northwind from $1.2B to $1.6B by FY29."
+ *   start={{ label: "FY26", value: 1.2 }}
+ *   end={{ label: "FY29", value: 1.6 }}
+ *   levers={[{ label: "Store refits", value: 0.24 }, { label: "The app", value: 0.16 }]}
+ * />
+ * ```
+ *
+ * All words and numbers are plain data (`DEFAULT_SLIDE_WATERFALL`).
+ */
 export function SlideWaterfall(props: SlideWaterfallProps) {
   const d = DEFAULT_SLIDE_WATERFALL
   const {
@@ -526,8 +531,8 @@ export function SlideWaterfall(props: SlideWaterfallProps) {
     sections: props.sections ?? d.sections,
     title: props.title ?? d.title,
     titleKey: props.titleKey ?? (props.title ? undefined : d.titleKey),
-    takeaway: props.takeaway ?? d.takeaway,
-    takeawayKey: props.takeawayKey ?? (props.takeaway ? undefined : d.takeawayKey),
+    takeaway: takeawayText(props.takeaway ?? d.takeaway),
+    takeawayKey: props.takeawayKey ?? (props.takeaway ? takeawayAccent(props.takeaway) : d.takeawayKey),
     source: props.source ?? d.source,
     page: props.page ?? d.page,
   }

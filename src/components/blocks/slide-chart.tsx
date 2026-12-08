@@ -1,30 +1,5 @@
 "use client"
 
-/**
- * Slide Chart – a general consulting data page: a column or horizontal bar chart (`kind`) with one highlighted
- * bar, direct labels and one callout, beside up to four concentration tiles or a side card with one big stat and
- * three takeaways.
- *
- * Built on the Pane slide system: a fixed 1920×1080 canvas scaled to its container, with the shared chrome
- * (pill-tab section tracker, action title, takeaway bar, footer with source and page number).
- *
- * The chart is drawn to scale in SVG inside a rounded hairline card: grey bars, the highlighted one in the
- * accent, values written on the bars' ends, no gridlines, a zero line that handles negative values (bars to the
- * left or below it). One callout with a short leader names the key data point. Bars grow once from the zero
- * line the first time the slide appears; with reduced motion they are simply there.
- *
- * ```tsx
- * <SlideChart
- *   kind="bar"
- *   data={[{ label: "Harbor & Finch", value: 18 }, { label: "Northwind", value: 7 }, { label: "Discount furniture", value: -6 }]}
- *   highlight={1}
- *   side={{ stat: "3×", statLabel: "faster growth at peers that refitted their stores", points: ["…"] }}
- * />
- * ```
- *
- * All words and numbers are plain data (`DEFAULT_SLIDE_CHART`).
- */
-
 import * as React from "react"
 
 /* -------------------------------------------------------------------------- */
@@ -59,7 +34,8 @@ export type SlideChartProps = {
   sections?: string[]
   title?: string
   titleKey?: string
-  takeaway?: string
+  /** One sentence; as `{ text, accent }` the accent phrase is set in the accent (same as `takeawayKey`). */
+  takeaway?: string | { text: string; accent?: string }
   takeawayKey?: string
   source?: string
   page?: number | string
@@ -306,7 +282,12 @@ function isActive(label: string, section?: string) {
   return l === s || l.split(/\s+/)[0] === s
 }
 
-type Chrome = Pick<SlideChartProps, "section" | "sections" | "title" | "titleKey" | "takeaway" | "takeawayKey" | "source" | "page">
+/** A takeaway given as a plain string or as `{ text, accent }`. */
+type Takeaway = string | { text: string; accent?: string }
+const takeawayText = (t?: Takeaway) => (typeof t === "string" ? t : t?.text)
+const takeawayAccent = (t?: Takeaway) => (typeof t === "string" ? undefined : t?.accent)
+
+type Chrome = Omit<Pick<SlideChartProps, "section" | "sections" | "title" | "titleKey" | "takeaway" | "takeawayKey" | "source" | "page">, "takeaway"> & { takeaway?: string }
 
 function Slide({ chrome, animate, className, children }: { chrome: Chrome; animate: boolean; className?: string; children: React.ReactNode }) {
   const fitRef = React.useRef<HTMLDivElement>(null)
@@ -489,6 +470,30 @@ function Bars({ data, hi, callout, prefix, suffix, decimals, signed }: ChartProp
 /*                                   Slide                                    */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Slide Chart – a general consulting data page: a column or horizontal bar chart (`kind`) with one highlighted
+ * bar, direct labels and one callout, beside up to four concentration tiles or a side card with one big stat and
+ * three takeaways.
+ *
+ * Built on the Pane slide system: a fixed 1920×1080 canvas scaled to its container, with the shared chrome
+ * (pill-tab section tracker, action title, takeaway bar, footer with source and page number).
+ *
+ * The chart is drawn to scale in SVG inside a rounded hairline card: grey bars, the highlighted one in the
+ * accent, values written on the bars' ends, no gridlines, a zero line that handles negative values (bars to the
+ * left or below it). One callout with a short leader names the key data point. Bars grow once from the zero
+ * line the first time the slide appears; with reduced motion they are simply there.
+ *
+ * ```tsx
+ * <SlideChart
+ *   kind="bar"
+ *   data={[{ label: "Harbor & Finch", value: 18 }, { label: "Northwind", value: 7 }, { label: "Discount furniture", value: -6 }]}
+ *   highlight={1}
+ *   side={{ stat: "3×", statLabel: "faster growth at peers that refitted their stores", points: ["…"] }}
+ * />
+ * ```
+ *
+ * All words and numbers are plain data (`DEFAULT_SLIDE_CHART`).
+ */
 export function SlideChart(props: SlideChartProps) {
   const d = DEFAULT_SLIDE_CHART
   const usingDefaultData = !props.data
@@ -514,8 +519,8 @@ export function SlideChart(props: SlideChartProps) {
     sections: props.sections ?? d.sections,
     title: props.title ?? d.title,
     titleKey: props.titleKey ?? (props.title ? undefined : d.titleKey),
-    takeaway: props.takeaway ?? d.takeaway,
-    takeawayKey: props.takeawayKey ?? (props.takeaway ? undefined : d.takeawayKey),
+    takeaway: takeawayText(props.takeaway ?? d.takeaway),
+    takeawayKey: props.takeawayKey ?? (props.takeaway ? takeawayAccent(props.takeaway) : d.takeawayKey),
     source: props.source ?? d.source,
     page: props.page ?? d.page,
   }

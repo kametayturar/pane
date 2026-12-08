@@ -372,7 +372,7 @@ const CSS = `
   --atk-pop: 0 0 0 1px oklch(0 0 0 / .06), 0 8px 24px -6px oklch(0 0 0 / .18), 0 2px 6px oklch(0 0 0 / .05);
   --atk-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; container-type: inline-size; container-name: atk; width: 100%; max-width: 760px; margin-inline: auto;
-  font-family: var(--atk-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--atk-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px; line-height: 20px; letter-spacing: -.01em; color: var(--atk-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .atk {

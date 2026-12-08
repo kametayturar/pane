@@ -135,7 +135,7 @@ const CSS = `
   border: 1px solid var(--amy-line);
   background: var(--amy-surface);
   color: var(--amy-t1);
-  font-family: var(--amy-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--amy-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

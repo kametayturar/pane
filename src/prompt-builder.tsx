@@ -55,7 +55,7 @@ function buildPrompt(goal: string, extra: string, askFirst: boolean, keepBrand: 
     askFirst
       ? `4. Propose a plan and wait for my OK: which pages and sections to change, which Pane pieces fit each one (open ${SITE}/#/<slug> to check a piece looks right), and what stays as it is.`
       : `4. Write a short plan (pages, sections, which Pane pieces and why), then carry it out.`,
-    `5. Install pieces with \`curl -sO ${SITE}/add.mjs && node add.mjs <slug> <slug>…\` (works in any React project; in a shadcn project \`npx shadcn@latest add ${SITE}/r/<slug>.json\` also works). Each piece is one self-contained file – follow the catalog's setup and theming notes.`,
+    `5. Install pieces with \`curl -sO ${SITE}/add.mjs && node add.mjs <slug> <slug>…\` (works in any React project; in a shadcn project \`npx shadcn@latest add ${SITE}/r/<slug>.json --overwrite\` also works). Each piece is one self-contained file – follow the catalog's setup and theming notes.`,
     `6. Wire them to real content and data from this project – no lorem ipsum, no demo names.${keepBrand ? " Keep my brand: set each piece's accent and font tokens to my colours and type." : ""} Support light and dark mode and mobile.`,
     `7. Verify like a designer: run the app, take screenshots of every changed page on desktop and mobile, compare them with Pane's previews, and fix anything that looks off. Then show me the before/after screenshots and list what you changed.`,
   ].join("\n")

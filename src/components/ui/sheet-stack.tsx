@@ -89,7 +89,7 @@ const CSS = `
   --sks-grab: oklch(.82 0 0); --sks-scrim: .3; --sks-dim: .22;
   --sks-shadow: 0 20px 48px 0 rgb(0 0 0 / .105), 0 3px 10px 0 rgb(0 0 0 / .045);
   --sks-ease: cubic-bezier(.22, 1, .36, 1);
-  font-family: var(--sks-font, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif); font-size: 14px; line-height: 20px; color: var(--sks-t1);
+  font-family: var(--sks-font, var(--pane-font, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif)); font-size: 14px; line-height: 20px; color: var(--sks-t1);
   position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; visibility: hidden; -webkit-font-smoothing: antialiased;
 }
 .sks-layer[data-contained="true"] { position: absolute }

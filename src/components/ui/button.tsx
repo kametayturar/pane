@@ -47,7 +47,7 @@ const CSS = `
   --btn-glint: rgb(255 255 255 / .82);
   --btn-ease: cubic-bezier(.22, 1, .36, 1);
   --btn-swap-ease: cubic-bezier(.25, 1, .5, 1);
-  font-family: var(--btn-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--btn-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   -webkit-font-smoothing: antialiased;
 }
 :is(.dark, [data-theme="dark"]) .btn {

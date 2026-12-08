@@ -245,6 +245,7 @@ const RUN_NAV: ShellNavGroup[] = [
 
 const CSS = `
 .ar { container-type: inline-size; position: relative; display: flex; flex: 1; min-width: 0; min-height: 0 }
+.ar .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
 .ar-main { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0 }
 .ar-bar {
   display: flex; align-items: center; gap: 12px; height: 52px; flex: none; padding: 0 12px 0 20px;

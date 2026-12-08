@@ -47,6 +47,7 @@ import {
   Moon,
   MousePointerClick,
   Navigation,
+  Network,
   Orbit,
   Palette,
   Pause,
@@ -170,6 +171,9 @@ import {
   Milestone,
   MessageCircleQuestion,
   SquareCheck,
+  ChartGantt,
+  ClipboardCheck,
+  Captions,
 } from "lucide-react"
 
 import { Backdrop, BACKDROP_VARIANTS, type BackdropVariant, type StudioProps } from "@/components/motion/backdrop"
@@ -324,13 +328,17 @@ const RAW_GROUPS: { label: string; entries: Entry[] }[] = [
       bl({ slug: "slide-deck", name: "Slide Deck", exportName: "SlideDeck", icon: Presentation, isNew: true, previewWidth: 1440, description: "Presenter for Pane slides: fit-to-stage, keyboard, overview grid, speaker notes, timer, fullscreen and live announcements." }),
       bl({ slug: "slide-cover", name: "Slide Cover", exportName: "SlideCover", icon: Presentation, isNew: true, previewWidth: 1440, description: "The first page of a deck: a kicker, a three-line title ending in the accent, two plain chips and a ringed graphic of rising bars that draws once." }),
       bl({ slug: "slide-agenda", name: "Slide Agenda", exportName: "SlideAgenda", icon: ListOrdered, isNew: true, previewWidth: 1440, description: "The contents page as a lettered timeline of sections ending in Q&A; set one section active and the same page becomes its divider." }),
+      bl({ slug: "slide-issue-tree", name: "Slide Issue Tree", exportName: "SlideIssueTree", icon: Network, isNew: true, previewWidth: 1440, description: "The key question in a dark block, split into sub-questions and their hypotheses; status is a shape and a word, and one branch carries the accent." }),
       bl({ slug: "slide-exec-summary", name: "Slide Executive Summary", exportName: "SlideExecSummary", icon: FileText, isNew: true, previewWidth: 1440, description: "The page a senior reader keeps: the governing thought in a dark banner, situation, complication and question, three big numbers and key lines." }),
       bl({ slug: "slide-chart", name: "Slide Chart", exportName: "SlideChart", icon: ChartBar, isNew: true, previewWidth: 1440, description: "A data page: column or bar chart drawn to scale with one highlighted bar, direct labels and one callout, beside tiles or one big stat." }),
       bl({ slug: "slide-waterfall", name: "Slide Waterfall", exportName: "SlideWaterfall", icon: ChartColumnBig, isNew: true, previewWidth: 1440, description: "Consulting deck page: a revenue bridge through four levers with the biggest highlighted, plus a current-path/target/upside scenario chart." }),
       bl({ slug: "slide-matrix", name: "Slide Matrix", exportName: "SlideMatrix", icon: Grid2x2, isNew: true, previewWidth: 1440, description: "A 2×2 page: labelled axes, four named quadrants with one highlighted, dots placed by score with labels that avoid each other, and takeaways." }),
       bl({ slug: "slide-table", name: "Slide Table", exportName: "SlideTable", icon: Table2, isNew: true, previewWidth: 1440, description: "A designed comparison table: options as rows, text and 0–4 rating dots as columns, one highlighted row and an optional strip of guardrails." }),
+      bl({ slug: "slide-options", name: "Slide Options", exportName: "SlideOptions", icon: Scale, isNew: true, previewWidth: 1440, description: "Three strategic options side by side, rated with dots on the same criteria, cost and impact below, the recommended one ringed and a banner saying why." }),
       bl({ slug: "slide-roadmap", name: "Slide Roadmap", exportName: "SlideRoadmap", icon: Milestone, isNew: true, previewWidth: 1440, description: "Three or four phases on a timeline that draws once, an investment card that splits the total in a thin bar, and the decisions needed now." }),
+      bl({ slug: "slide-workplan", name: "Slide Work Plan", exportName: "SlideWorkplan", icon: ChartGantt, isNew: true, previewWidth: 1440, description: "A Gantt of workstreams with owner initials in the bars, diamond milestones, a today line and one critical path in the accent." }),
       bl({ slug: "slide-closing", name: "Slide Closing", exportName: "SlideClosing", icon: MessageCircleQuestion, isNew: true, previewWidth: 1440, description: "The last page: Thank you and Questions in large type, a contact line, and the cover's ringed graphic cropped at the edge, so the talk ends where it began." }),
+      bl({ slug: "slide-scorecard", name: "Slide Scorecard", exportName: "SlideScorecard", icon: ClipboardCheck, isNew: true, previewWidth: 1440, description: "An appendix page of KPIs: value against target, a sparkline with the target as a dashed hairline, status by shape and what the team is doing about it." }),
     ],
   },
   {
@@ -346,6 +354,15 @@ const RAW_GROUPS: { label: string; entries: Entry[] }[] = [
     label: "Sound",
     entries: [
       ui({ slug: "ui-sounds", name: "UI Sounds", exportName: "UiSounds", icon: AudioLines, isNew: true, description: "A sound kit synthesised in the browser: sounds by family with their waveform, master volume, mute, a short UI story and a WAV download per sound." }),
+    ],
+  },
+  {
+    label: "Film",
+    entries: [
+      ui({ slug: "kinetic-type", name: "Kinetic Type", exportName: "KineticType", icon: Type, isNew: true, description: "Lines of display type slam in on the beat, rising out of a mask and opening from condensed to wide; one accent word and a quieter second line." }),
+      ui({ slug: "cursor-callout", name: "Cursor Callout", exportName: "CursorCallout", icon: MousePointer2, isNew: true, description: "A still product screen with a drawn cursor that glides, rests and presses; the detail that matters lifts out at 2× with a caption while the page dims." }),
+      ui({ slug: "subtitle-track", name: "Subtitle Track", exportName: "SubtitleTrack", icon: Captions, isNew: true, description: "Burnt-in film subtitles from SRT in one or two languages, white with a thin edge, safe margins and two lines at most; exports parseSrt and toWebVtt." }),
+      ui({ slug: "beat-timeline", name: "Beat Timeline", exportName: "BeatTimeline", icon: AudioWaveform, isNew: true, description: "Plan a film on its 120 bpm grid: scenes and cues on a ruler of bars and beats, a draggable playhead, and the cue table copied as Markdown or cues.json." }),
     ],
   },
   {
@@ -611,7 +628,7 @@ const DOCS: SearchDoc[] = [
   })),
   { id: "page:studio", href: "#/studio", title: "Studio", kind: "page", group: "Pages", description: "Tune any piece and export PNG, SVG, video or GIF.", tags: [], keywords: ["export", "png", "svg", "gif", "webm", "video", "gradient", "editor", "make"], icon: Clapperboard },
   { id: "page:landing-builder", href: "#/landing-builder", title: "Landing Builder", kind: "page", group: "Pages", description: "Assemble a landing page from Pane's sections, edit the words, export it.", tags: [], keywords: ["landing", "page", "builder", "hero", "pricing", "faq", "template", "preset", "export"], icon: LayoutTemplate },
-  { id: "page:playbook", href: "#/playbook", title: "Playbook", kind: "page", group: "Pages", description: "The owner's way of working, one guide per craft, for you and your agent.", tags: [], keywords: ["guide", "playbook", "style", "presentation", "deck", "slides", "report", "explainer", "sound", "video", "film", "landing", "agent", "rules"], icon: BookOpenText },
+  { id: "page:playbook", href: "#/playbook", title: "Playbook", kind: "page", group: "Pages", description: "The owner's way of working, one guide per craft, for you and your agent.", tags: [], keywords: ["guide", "playbook", "style", "presentation", "deck", "slides", "report", "explainer", "sound", "video", "film", "landing", "agent", "rules", "spreadsheet", "model", "prototype", "mock-up", "icon", "logo", "workers"], icon: BookOpenText },
   { id: "page:mcp", href: "#/mcp", title: "MCP", kind: "page", group: "Pages", description: "Connect Pane to your coding agent over MCP.", tags: [], keywords: ["model context protocol", "agent", "claude", "cursor", "server", "install"], icon: Plug },
   { id: "page:agent-operable", href: "#/agent-operable", title: "Agent-operable", kind: "page", group: "Pages", description: "Let an agent read Pane pieces and operate them through their own handlers, behind your approval.", tags: [], keywords: ["agent", "snapshot", "act", "bridge", "approval", "webmcp", "operate", "tools"], icon: Bot },
 ]
@@ -1429,7 +1446,7 @@ function Tabs({ tab, setTab }: { tab: "preview" | "code"; setTab: (t: "preview" 
 
 function InstallButton({ slugs }: { slugs: string[] }) {
   const [copied, copy] = useCopied()
-  const cmd = `npx shadcn@latest add ${slugs.map((s) => `${SITE}/r/${s}.json`).join(" ")}`
+  const cmd = `npx shadcn@latest add ${slugs.map((s) => `${SITE}/r/${s}.json`).join(" ")} --overwrite`
   const shown = `npx shadcn@latest add ${SITE}/r/${slugs[0]}.json`.replace("https://", "")
   return (
     <button

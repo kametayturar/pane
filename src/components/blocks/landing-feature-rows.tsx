@@ -1,20 +1,5 @@
 "use client"
 
-/**
- * Landing Feature Rows – the alternating feature rows of a product landing page.
- *
- * Each row is a headline (one or two lines), a paragraph, up to four ticked points and an optional link on one side,
- * and a media slot on the other, sitting in a soft dotted panel. Rows alternate sides on their own (`start` picks the
- * first side), and `band` gives every other row a soft full-bleed background. Without `media`, a row draws one of
- * three quiet built-in mocks (`mock: "chat" | "report" | "list"`) that plays its short story once when it is seen.
- *
- * Arrival is per row: the text parts rise 14px and fade in with a 70ms stagger, then the panel follows. On narrow
- * containers the media always sits under the text. Reduced motion shows every row in its finished state.
- *
- * Content is plain data (`DEFAULT_LANDING_FEATURE_ROWS`), so a page builder can edit and save it as JSON; only the
- * optional per-row `media` slot takes a React node.
- */
-
 import * as React from "react"
 import { ArrowUp, Check, ChevronRight } from "lucide-react"
 
@@ -761,7 +746,20 @@ function Row({ row, index, mediaLeft, band, mutedSecondLine, headingLevel, revea
 /*                                  Section                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Alternating landing-page feature rows: headline, paragraph, ticks and a link beside a dotted media panel with a built-in mock that plays once. */
+/**
+ * Landing Feature Rows – the alternating feature rows of a product landing page.
+ *
+ * Each row is a headline (one or two lines), a paragraph, up to four ticked points and an optional link on one side,
+ * and a media slot on the other, sitting in a soft dotted panel. Rows alternate sides on their own (`start` picks the
+ * first side), and `band` gives every other row a soft full-bleed background. Without `media`, a row draws one of
+ * three quiet built-in mocks (`mock: "chat" | "report" | "list"`) that plays its short story once when it is seen.
+ *
+ * Arrival is per row: the text parts rise 14px and fade in with a 70ms stagger, then the panel follows. On narrow
+ * containers the media always sits under the text. Reduced motion shows every row in its finished state.
+ *
+ * Content is plain data (`DEFAULT_LANDING_FEATURE_ROWS`), so a page builder can edit and save it as JSON; only the
+ * optional per-row `media` slot takes a React node.
+ */
 export function LandingFeatureRows({
   rows = DEFAULT_LANDING_FEATURE_ROWS.rows,
   start = "media-right",

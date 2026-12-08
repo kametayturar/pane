@@ -1,6 +1,6 @@
 # Pane
 
-> Open-source (MIT) React + Tailwind UI for AI products and agents: components, blocks, animated illustrations and
+> Open-source (MIT) React UI for AI products and agents: components, blocks, animated illustrations and
 > motion effects. Each piece is ONE self-contained .tsx file (its own CSS and tokens, light + dark, reduced motion,
 > keyboard and screen reader support) with a built-in demo state so it works with no props, plus typed props for real data.
 
@@ -11,15 +11,23 @@
 - Easiest, works in any React project (no shadcn needed): `curl -sO https://paneui.vercel.app/add.mjs && node add.mjs <slug> [<slug>…]`.
   It writes each piece to `src/components/...` (or `components/...`), creates `lib/utils.ts` if a piece needs it,
   checks the `@/` alias and prints the npm packages to install (usually `lucide-react`).
-- In a project that already has shadcn set up (a `components.json`): `npx shadcn@latest add https://paneui.vercel.app/r/<slug>.json`.
-  Without `components.json` the shadcn CLI stops at an interactive prompt – use add.mjs instead.
+- In a project that already has shadcn set up (a `components.json`): `npx shadcn@latest add https://paneui.vercel.app/r/<slug>.json -y --overwrite`.
+  `--overwrite` is needed because Pane's `lib/utils.ts` (clsx + tailwind-merge) replaces shadcn's `export { cn } from "cn"`;
+  without it the CLI stops at an overwrite prompt even with `-y` and writes nothing. It also overwrites piece files you edited,
+  so re-add a customised piece with care. Without `components.json` the shadcn CLI stops at an interactive prompt – use add.mjs instead.
+- No project yet? `npx shadcn@latest init -t vite -b radix -p nova -n <app> -y --no-monorepo && cd <app>` creates Vite + React +
+  Tailwind v4 + shadcn with no prompts (`-b` picks the component library and `-p` the preset, the two questions init would
+  otherwise ask). The template already points `@/` at `src/` in vite.config.ts and tsconfig.
+- Glass outside the Pane site: `add.mjs` writes the Glass tokens to `pane-tokens.css` (import it once) and `components/glass-defs.tsx`
+  for any piece that needs them; render `<GlassDefs />` once and set `data-style="glass"` on `<html>`.
 - By hand: fetch `https://paneui.vercel.app/r/<slug>.json` and write `files[0].content` to `<src>/` + `files[0].target`.
 
 ### Project prerequisites
 
 - React 19 + react-dom. Many pieces use `lucide-react`. About half import `cn` from `@/lib/utils`.
 - The `@/` import alias must resolve to your source folder in BOTH the bundler and TypeScript:
-  tsconfig `"paths": { "@/*": ["./src/*"] }` and (Vite) `resolve: { alias: { "@": path.resolve(__dirname, "src") } }`.
+  tsconfig `"paths": { "@/*": ["./src/*"] }` and (Vite) `resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } }`.
+  (`__dirname` is undefined in an ES-module Vite config; use `import.meta.dirname`.)
 - Pieces ship their own CSS (a `<style>` tag inside the file) – Tailwind is NOT required, and you don't need the demos.
 
 ### Theming
@@ -29,6 +37,7 @@
 - Brand colour: illustrations, motion pieces and many blocks take an `accent` prop – pass a CSS colour or a variable (`accent="var(--brand)"`).
   Every piece also exposes tokens on its root (`--<prefix>-accent`, `-ink`, `-surface`, `-font`, `-ease`). Override them with a selector
   at least as specific as the piece's own dark rule, e.g. `html .aia, html.dark .aia { --aia-accent: #4f46e5; }` – a plain `.aia {}` loses in dark mode.
+- Type: set `--pane-font` on `:root` to change the font of every piece at once (a piece's own `--<prefix>-font` still wins).
   The prefix is the root class of the piece (open the file – it's the first selector in its CSS).
 - Tailwind v4: pieces' CSS is unlayered, so it beats Tailwind utilities (which live in `@layer`). Put layout classes on a wrapper
   element around the piece instead of on the piece itself.
@@ -57,6 +66,10 @@ for the job in front of you. Over MCP: `get_guide` with the topic. Over HTTP: ht
 - `explainers` – reports, handoffs and explainer pages: visual first, details on click, the Learn layer: https://paneui.vercel.app/skills/pane/explainers.md
 - `sound` – UI sounds and film sound: cues, layering, loudness: https://paneui.vercel.app/skills/pane/sound.md
 - `video` – product and explainer films in Remotion: beat grid, cursor and callouts, render and measure: https://paneui.vercel.app/skills/pane/video.md
+- `spreadsheets` – Excel growth models and work plans behind a deck: inputs to outputs, scenario switch, checks, Gantt: https://paneui.vercel.app/skills/pane/spreadsheets.md
+- `prototypes` – clickable mock-ups and design-options pages: one HTML file or a Pane app, labelled sample data, scripted states: https://paneui.vercel.app/skills/pane/prototypes.md
+- `icons` – app icons, tab icons and marks: options drawn in code, judged at 16 px first, the whole file set: https://paneui.vercel.app/skills/pane/icons.md
+- `agentic-work` – how the owner runs agents: splitting a job, worker briefs, checking results, the handoff, git rules: https://paneui.vercel.app/skills/pane/agentic-work.md
 
 ## Recipes (which pieces fit which page)
 
@@ -143,13 +156,17 @@ for the job in front of you. Over MCP: `get_guide` with the topic. Over HTTP: ht
 - **Slide Deck** (`slide-deck`, block) – Presenter for Pane slides: fit-to-stage, keyboard, overview grid, speaker notes, timer, fullscreen and live announcements. Tags: presentation, keyboard, navigation, progress, media. File: `components/blocks/slide-deck.tsx`. Install: `node add.mjs slide-deck`
 - **Slide Cover** (`slide-cover`, block) – The first page of a deck: a kicker, a three-line title ending in the accent, two plain chips and a ringed graphic of rising bars that draws once. Tags: presentation, hero, marketing. File: `components/blocks/slide-cover.tsx`. Install: `node add.mjs slide-cover`
 - **Slide Agenda** (`slide-agenda`, block) – The contents page as a lettered timeline of sections ending in Q&A; set one section active and the same page becomes its divider. Tags: presentation, navigation, timeline. File: `components/blocks/slide-agenda.tsx`. Install: `node add.mjs slide-agenda`
+- **Slide Issue Tree** (`slide-issue-tree`, block) – The key question in a dark block, split into sub-questions and their hypotheses; status is a shape and a word, and one branch carries the accent. Tags: presentation, hierarchy, diagram. File: `components/blocks/slide-issue-tree.tsx`. Install: `node add.mjs slide-issue-tree`
 - **Slide Executive Summary** (`slide-exec-summary`, block) – The page a senior reader keeps: the governing thought in a dark banner, situation, complication and question, three big numbers and key lines. Tags: presentation, kpi, card. File: `components/blocks/slide-exec-summary.tsx`. Install: `node add.mjs slide-exec-summary`
 - **Slide Chart** (`slide-chart`, block) – A data page: column or bar chart drawn to scale with one highlighted bar, direct labels and one callout, beside tiles or one big stat. Tags: presentation, chart, ranking. File: `components/blocks/slide-chart.tsx`. Install: `node add.mjs slide-chart`
 - **Slide Waterfall** (`slide-waterfall`, block) – Consulting deck page: a revenue bridge through four levers with the biggest highlighted, plus a current-path/target/upside scenario chart. Tags: presentation, chart, finance, forecast. File: `components/blocks/slide-waterfall.tsx`. Install: `node add.mjs slide-waterfall`
 - **Slide Matrix** (`slide-matrix`, block) – A 2×2 page: labelled axes, four named quadrants with one highlighted, dots placed by score with labels that avoid each other, and takeaways. Tags: presentation, chart, diagram. File: `components/blocks/slide-matrix.tsx`. Install: `node add.mjs slide-matrix`
-- **Slide Table** (`slide-table`, block) – A designed comparison table: options as rows, text and 0–4 rating dots as columns, one highlighted row and an optional strip of guardrails. Tags: presentation, table, ranking. File: `components/blocks/slide-table.tsx`. Install: `node add.mjs slide-table`
+- **Slide Table** (`slide-table`, block) – A designed comparison table: options as rows, text and 0–4 rating dots as columns, one highlighted row and an optional strip of guardrails. Tags: presentation, table, ranking, comparison. File: `components/blocks/slide-table.tsx`. Install: `node add.mjs slide-table`
+- **Slide Options** (`slide-options`, block) – Three strategic options side by side, rated with dots on the same criteria, cost and impact below, the recommended one ringed and a banner saying why. Tags: presentation, comparison, ranking. File: `components/blocks/slide-options.tsx`. Install: `node add.mjs slide-options`
 - **Slide Roadmap** (`slide-roadmap`, block) – Three or four phases on a timeline that draws once, an investment card that splits the total in a thin bar, and the decisions needed now. Tags: presentation, timeline, progress, finance. File: `components/blocks/slide-roadmap.tsx`. Install: `node add.mjs slide-roadmap`
+- **Slide Work Plan** (`slide-workplan`, block) – A Gantt of workstreams with owner initials in the bars, diamond milestones, a today line and one critical path in the accent. Tags: presentation, timeline, progress. File: `components/blocks/slide-workplan.tsx`. Install: `node add.mjs slide-workplan`
 - **Slide Closing** (`slide-closing`, block) – The last page: Thank you and Questions in large type, a contact line, and the cover's ringed graphic cropped at the edge, so the talk ends where it began. Tags: presentation, marketing. File: `components/blocks/slide-closing.tsx`. Install: `node add.mjs slide-closing`
+- **Slide Scorecard** (`slide-scorecard`, block) – An appendix page of KPIs: value against target, a sparkline with the target as a dashed hairline, status by shape and what the team is doing about it. Tags: presentation, kpi, progress, chart. File: `components/blocks/slide-scorecard.tsx`. Install: `node add.mjs slide-scorecard`
 
 ## Explainers
 
@@ -161,6 +178,13 @@ for the job in front of you. Over MCP: `get_guide` with the topic. Over HTTP: ht
 ## Sound
 
 - **UI Sounds** (`ui-sounds`, component) – A sound kit synthesised in the browser: sounds by family with their waveform, master volume, mute, a short UI story and a WAV download per sound. Tags: sound, media, feedback, button. File: `components/ui/ui-sounds.tsx`. Install: `node add.mjs ui-sounds`
+
+## Film
+
+- **Kinetic Type** (`kinetic-type`, component) – Lines of display type slam in on the beat, rising out of a mask and opening from condensed to wide; one accent word and a quieter second line. Tags: film, text-effect, media. File: `components/ui/kinetic-type.tsx`. Install: `node add.mjs kinetic-type`
+- **Cursor Callout** (`cursor-callout`, component) – A still product screen with a drawn cursor that glides, rests and presses; the detail that matters lifts out at 2× with a caption while the page dims. Tags: film, pointer-follow, media, marketing. File: `components/ui/cursor-callout.tsx`. Install: `node add.mjs cursor-callout`
+- **Subtitle Track** (`subtitle-track`, component) – Burnt-in film subtitles from SRT in one or two languages, white with a thin edge, safe margins and two lines at most; exports parseSrt and toWebVtt. Tags: film, media, voice. File: `components/ui/subtitle-track.tsx`. Install: `node add.mjs subtitle-track`
+- **Beat Timeline** (`beat-timeline`, component) – Plan a film on its 120 bpm grid: scenes and cues on a ruler of bars and beats, a draggable playhead, and the cue table copied as Markdown or cues.json. Tags: film, timeline, sound, scrub. File: `components/ui/beat-timeline.tsx`. Install: `node add.mjs beat-timeline`
 
 ## Chat
 
@@ -338,7 +362,18 @@ for the job in front of you. Over MCP: `get_guide` with the topic. Over HTTP: ht
 
 ## Screens
 
-- **Agent Run** (`agent-run`) and **Agent Chat** (`agent-chat`) – full app screens built from the pieces above; see https://paneui.vercel.app/#/agent-run and https://paneui.vercel.app/#/agent-chat.
+Full app screens built from the pieces above; keep the rail and top bar, replace the content with your data.
+
+- **Agent Run** (`agent-run`, screen) – One autonomous run: plan, tool calls, an approval it waits on and the draft as a diff. File: `components/screens/agent-run.tsx`. Install: `node add.mjs agent-run`. Preview: https://paneui.vercel.app/#/agent-run
+- **Agent Chat** (`agent-chat`, screen) – Orchestrator chat with the agents at work and a brief to fill in beside it. File: `components/screens/agent-chat.tsx`. Install: `node add.mjs agent-chat`. Preview: https://paneui.vercel.app/#/agent-chat
+- **Mission Control** (`mission-control`, screen) – Multi-agent ops: live throughput, agent lanes, a queue that needs a human, and the run log. File: `components/screens/mission-control.tsx`. Install: `node add.mjs mission-control`. Preview: https://paneui.vercel.app/#/mission-control
+- **Research Desk** (`research-desk`, screen) – An agent writes a brief and every claim traces to its source. File: `components/screens/research-desk.tsx`. Install: `node add.mjs research-desk`. Preview: https://paneui.vercel.app/#/research-desk
+- **Agent Workbench** (`agent-workbench`, screen) – Co-edit a doc with an agent: its cursor, tracked suggestions, margin notes and a tape to scrub. File: `components/screens/agent-workbench.tsx`. Install: `node add.mjs agent-workbench`. Preview: https://paneui.vercel.app/#/agent-workbench
+- **Eval Lab** (`eval-lab`, screen) – Compare models on an eval suite, inspect regressions, then ship the candidate. File: `components/screens/eval-lab.tsx`. Install: `node add.mjs eval-lab`. Preview: https://paneui.vercel.app/#/eval-lab
+- **Task Tracker** (`task-tracker`, screen) – Board, list and timeline for a project where some assignees are agents. File: `components/screens/task-tracker.tsx`. Install: `node add.mjs task-tracker`. Preview: https://paneui.vercel.app/#/task-tracker
+- **Dashboard** (`ops-dashboard`, screen) – Business overview: KPIs, revenue with a forecast band, channels, products, regions and a funnel. File: `components/screens/ops-dashboard.tsx`. Install: `node add.mjs ops-dashboard`. Preview: https://paneui.vercel.app/#/ops-dashboard
+- **Accounting** (`accounting`, screen) – Month-end close: reconcile with agent matches, invoices, a balanced ledger and the P&L. File: `components/screens/accounting.tsx`. Install: `node add.mjs accounting`. Preview: https://paneui.vercel.app/#/accounting
+- **Finance** (`finance`, screen) – Cash runway with live scenarios, budget vs actual, flagged spend and subscriptions. File: `components/screens/finance.tsx`. Install: `node add.mjs finance`. Preview: https://paneui.vercel.app/#/finance
 
 ## Backdrop
 

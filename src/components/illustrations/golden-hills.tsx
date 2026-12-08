@@ -53,7 +53,7 @@ const CSS = `
   --ghl-ease: cubic-bezier(.22, 1, .36, 1);
   --ghl-radius: 20px;
   position: relative; container-type: inline-size; width: 100%; max-width: 960px;
-  font: 13px/20px var(--ghl-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--ghl-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--ghl-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .ghl {

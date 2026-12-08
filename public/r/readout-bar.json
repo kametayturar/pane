@@ -5,7 +5,7 @@
   "description": "A strip of key numbers that settle when they change, with deltas, tolerances and sparklines.",
   "dependencies": [],
   "registryDependencies": [
-    "utils"
+    "https://paneui.vercel.app/r/utils.json"
   ],
   "files": [
     {

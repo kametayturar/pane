@@ -74,7 +74,7 @@ const CSS = `
   --pvr-shadow: 0 0 0 .5px rgb(0 0 0 / .06), 0 1px 1px -1px rgb(0 0 0 / .1), 0 1px 2px 0 rgb(0 0 0 / .05), 0 16px 36px -8px rgb(0 0 0 / .08);
   --pvr-pop: 0 0 0 .5px rgb(0 0 0 / .08), 0 1px 2px 0 rgb(0 0 0 / .06), 0 12px 32px -6px rgb(0 0 0 / .16), 0 24px 56px -12px rgb(0 0 0 / .1);
   --pvr-ease: cubic-bezier(.22, 1, .36, 1);
-  font: 13px/20px var(--pvr-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--pvr-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--pvr-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) :is(.pvr, .pvr-pn) {

@@ -78,7 +78,7 @@ const CSS = `
   --plw-ease: cubic-bezier(.22, 1, .36, 1);
   --plw-land: cubic-bezier(.3, 1.4, .5, 1);
   position: relative; container-type: inline-size; width: 100%; max-width: 440px;
-  font: 15px/20px var(--plw-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 15px/20px var(--plw-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--plw-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .plw {

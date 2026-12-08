@@ -78,7 +78,7 @@ const CSS = `
   --ma-ok-bg: rgb(26 154 82 / .08);
   --ma-float: 0 0 0 .5px rgb(0 0 0 / .08), 0 12px 28px -10px rgb(0 0 0 / .16), 0 1px 2px 0 rgb(0 0 0 / .05);
   --ma-ease: cubic-bezier(.22, 1, .36, 1);
-  font-family: var(--ma-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--ma-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 20px;
   color: var(--ma-t1);

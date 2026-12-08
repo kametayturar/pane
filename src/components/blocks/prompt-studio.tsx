@@ -194,7 +194,7 @@ const CSS = `
   --pst-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; width: 100%; max-width: 760px; margin-inline: auto; container-type: inline-size;
   color: var(--pst-t1);
-  font-family: var(--pst-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--pst-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px; line-height: 19.6px; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .pst {

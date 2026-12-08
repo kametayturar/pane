@@ -7,7 +7,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "utils"
+    "https://paneui.vercel.app/r/utils.json"
   ],
   "files": [
     {

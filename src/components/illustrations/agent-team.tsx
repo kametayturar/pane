@@ -67,7 +67,7 @@ const CSS = `
   --at-ease: cubic-bezier(.22, 1, .36, 1);
   --at-T: calc(12s / var(--at-speed));
   position: relative; width: 100%; max-width: ${W}px; aspect-ratio: ${W} / ${H};
-  font-family: var(--at-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--at-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px; line-height: 20px; -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .at {

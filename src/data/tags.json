@@ -126,6 +126,11 @@
       "meaning": "Audio feedback and sound design: synthesised UI sounds, earcons, loudness and film sound beds (UI Sounds)"
     },
     {
+      "tag": "film",
+      "facet": "job",
+      "meaning": "Pieces for product and explainer films, driven by one `time` value so they play live on a page and frame-accurately in Remotion (Kinetic Type, Cursor Callout, Subtitle Track, Beat Timeline)"
+    },
+    {
       "tag": "board",
       "facet": "job",
       "meaning": "Kanban or lane layout of items by status or owner (Agent Inbox, Agent Lanes, Task Tracker)"
@@ -399,6 +404,11 @@
       "tag": "ranking",
       "facet": "data",
       "meaning": "Ordered leaderboards and comparisons (Race Bar Chart, Model Arena, Eval Lab)"
+    },
+    {
+      "tag": "comparison",
+      "facet": "data",
+      "meaning": "Options or items set side by side on the same criteria to choose between them (Slide Options, Slide Table)"
     },
     {
       "tag": "forecast",
@@ -1125,6 +1135,57 @@
     ],
     "earcon": [
       "sound"
+    ],
+    "video": [
+      "film"
+    ],
+    "motion graphics": [
+      "film"
+    ],
+    "remotion": [
+      "film"
+    ],
+    "subtitles": [
+      "film"
+    ],
+    "subtitle": [
+      "film"
+    ],
+    "captions": [
+      "film"
+    ],
+    "caption": [
+      "film"
+    ],
+    "srt": [
+      "film"
+    ],
+    "film": [
+      "film"
+    ],
+    "launch film": [
+      "film"
+    ],
+    "kinetic typography": [
+      "film"
+    ],
+    "storyboard": [
+      "film"
+    ],
+    "compare": [
+      "comparison"
+    ],
+    "comparison": [
+      "comparison"
+    ],
+    "versus": [
+      "comparison"
+    ],
+    "side by side": [
+      "comparison"
+    ],
+    "options": [
+      "comparison"
     ]
   },
   "entries": {
@@ -4585,7 +4646,8 @@
       "tags": [
         "presentation",
         "table",
-        "ranking"
+        "ranking",
+        "comparison"
       ],
       "keywords": [
         "comparison table",
@@ -4707,6 +4769,135 @@
         "earcons",
         "click sound",
         "wav export",
+        "original"
+      ]
+    },
+    "slide-issue-tree": {
+      "tags": [
+        "presentation",
+        "hierarchy",
+        "diagram"
+      ],
+      "keywords": [
+        "issue tree",
+        "hypothesis tree",
+        "key question",
+        "mece",
+        "hypotheses",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-options": {
+      "tags": [
+        "presentation",
+        "comparison",
+        "ranking"
+      ],
+      "keywords": [
+        "strategic options",
+        "option comparison",
+        "rating dots",
+        "recommendation",
+        "cost and impact",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-workplan": {
+      "tags": [
+        "presentation",
+        "timeline",
+        "progress"
+      ],
+      "keywords": [
+        "work plan",
+        "gantt",
+        "workstreams",
+        "milestones",
+        "critical path",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-scorecard": {
+      "tags": [
+        "presentation",
+        "kpi",
+        "progress",
+        "chart"
+      ],
+      "keywords": [
+        "scorecard",
+        "kpi table",
+        "sparkline",
+        "targets",
+        "steering committee",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "kinetic-type": {
+      "tags": [
+        "film",
+        "text-effect",
+        "media"
+      ],
+      "keywords": [
+        "kinetic typography",
+        "title card",
+        "launch film",
+        "variable font",
+        "remotion",
+        "original"
+      ]
+    },
+    "cursor-callout": {
+      "tags": [
+        "film",
+        "pointer-follow",
+        "media",
+        "marketing"
+      ],
+      "keywords": [
+        "cursor demo",
+        "product film",
+        "zoom callout",
+        "screen capture",
+        "remotion",
+        "original"
+      ]
+    },
+    "subtitle-track": {
+      "tags": [
+        "film",
+        "media",
+        "voice"
+      ],
+      "keywords": [
+        "subtitles",
+        "captions",
+        "srt",
+        "webvtt",
+        "bilingual",
+        "remotion",
+        "original"
+      ]
+    },
+    "beat-timeline": {
+      "tags": [
+        "film",
+        "timeline",
+        "sound",
+        "scrub"
+      ],
+      "keywords": [
+        "beat grid",
+        "bpm",
+        "cue sheet",
+        "storyboard",
+        "cues.json",
+        "remotion",
         "original"
       ]
     }

@@ -49,7 +49,7 @@ const CSS = `
   --gh-glow: .6;
   --gh-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; width: 100%; max-width: 560px; aspect-ratio: 3 / 2; overflow: hidden;
-  font-family: var(--gh-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--gh-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .gh {

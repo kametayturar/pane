@@ -67,7 +67,7 @@ const CSS = `
   --efs-shadow: 0 0 0 .5px rgb(0 0 0 / .06), 0 1px 1px -1px rgb(0 0 0 / .1), 0 1px 2px 0 rgb(0 0 0 / .05), 0 16px 40px -16px rgb(0 0 0 / .1);
   --efs-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; container-type: inline-size; width: 100%; max-width: 480px;
-  font: 13px/20px var(--efs-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--efs-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--efs-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .efs {

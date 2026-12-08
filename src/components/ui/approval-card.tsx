@@ -77,7 +77,7 @@ const CSS = `
   --apc-shadow: 0 0 0 .5px rgb(0 0 0 / .06), 0 1px 1px -1px rgb(0 0 0 / .1), 0 1px 2px 0 rgb(0 0 0 / .05);
   --apc-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; container-type: inline-size; width: 100%; max-width: 460px;
-  font-family: var(--apc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--apc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px; line-height: 20px; color: var(--apc-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .apc {

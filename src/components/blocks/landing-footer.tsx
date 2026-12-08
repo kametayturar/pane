@@ -5,16 +5,6 @@ import { AtSign, BriefcaseBusiness, Camera, CodeXml, Globe, Mail, MessagesSquare
 
 import { cn } from "@/lib/utils"
 
-/**
- * Landing Footer – the quiet foot of a landing page.
- *
- * Brand mark and name with one line of description, up to five social links as plain line icons, two to five
- * titled link columns (two columns on phones) and a bottom line with the copyright and small legal links.
- * Muted text, one hairline above, no boxes. The parts rise and fade in once when the footer scrolls into view.
- *
- * Content is plain data (`DEFAULT_LANDING_FOOTER`), so a page builder can edit and save it as JSON.
- */
-
 /* -------------------------------------------------------------------------- */
 /*                                   Types                                    */
 /* -------------------------------------------------------------------------- */
@@ -147,7 +137,7 @@ const CSS = `
   display: block;
   width: 100%;
   container: lft / inline-size;
-  font: 14px/20px var(--lft-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 14px/20px var(--lft-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--lft-t2);
   text-align: left;
   -webkit-font-smoothing: antialiased;
@@ -298,6 +288,15 @@ const step = (i: number) => ({ "--i": i }) as React.CSSProperties
 /*                                  Component                                 */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Landing Footer – the quiet foot of a landing page.
+ *
+ * Brand mark and name with one line of description, up to five social links as plain line icons, two to five
+ * titled link columns (two columns on phones) and a bottom line with the copyright and small legal links.
+ * Muted text, one hairline above, no boxes. The parts rise and fade in once when the footer scrolls into view.
+ *
+ * Content is plain data (`DEFAULT_LANDING_FOOTER`), so a page builder can edit and save it as JSON.
+ */
 export function LandingFooter({
   brand = DEFAULT_LANDING_FOOTER.brand,
   brandHref = DEFAULT_LANDING_FOOTER.brandHref,

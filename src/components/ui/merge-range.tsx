@@ -76,7 +76,7 @@ const CSS = `
   --mrg-fs: 84px; --mrg-ph: 86px; --mrg-d: 48px; --mrg-s: .57;
   position: relative; container-type: inline-size; width: 100%; max-width: 440px;
   /* Three text sizes: 15px copy, the fitted price size (--mrg-fs, with the dash and placeholder at --mrg-d). */
-  font-family: var(--mrg-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--mrg-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   line-height: 20px; color: var(--mrg-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .mrg {
@@ -183,7 +183,7 @@ html[data-style="mono"] .mrg-card { border-radius: 8px }
 }
 .mrg-foot[data-show] { opacity: 1; filter: none; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s }
 .mrg-again {
-  margin: -10px -8px; padding: 10px 8px; border-radius: 8px; font: 500 15px/1 var(--mrg-font, Inter, InterVariable, ui-sans-serif, system-ui, sans-serif); color: var(--mrg-accent);
+  margin: -10px -8px; padding: 10px 8px; border-radius: 8px; font: 500 15px/1 var(--mrg-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, sans-serif)); color: var(--mrg-accent);
   transition: transform .16s var(--mrg-ease);
 }
 html[data-style="glass"] .mrg-again { color: color-mix(in oklab, var(--mrg-accent) 78%, var(--mrg-ink)) }

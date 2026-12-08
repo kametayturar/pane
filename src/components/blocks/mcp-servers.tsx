@@ -404,7 +404,7 @@ const CSS = `
   border: 1px solid color-mix(in oklab, var(--mcs-ink) 7.5%, transparent);
   border-radius: 24px;
   overflow: clip;
-  font-family: var(--mcs-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--mcs-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

@@ -46,7 +46,7 @@ const CSS = `
   --gcd-line: color-mix(in oklab, var(--gcd-ink) 8%, transparent);
   --gcd-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; display: block; width: 100%; max-width: 360px; aspect-ratio: 4 / 5; perspective: 1000px;
-  font-family: var(--gcd-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--gcd-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px; line-height: 20px; color: var(--gcd-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .gcd {

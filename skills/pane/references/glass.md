@@ -14,7 +14,10 @@ decide which one they get.
 - **Tint**: Tier 1 is the floor for browsers without refraction: light `rgb(255 255 255 / .40)` (floating `.38`), dark
   `rgb(20 20 28 / .48)` (floating `.46`). With refraction on (`html[data-refract]`) the tint thins to the 6-22% recipe plus a
   contrast margin: light `.24` (floating `.22`), dark `rgb(20 20 24 / .32)` (floating `.30`). The filter itself blurs the core only
-  2-3px, so the tint and the stronger text floors carry contrast. Measure with `node docs/review/glass-contrast.mjs --glass-only`.
+  2-3px, so the tint and the stronger text floors carry contrast. Measure contrast on real backdrops: in a clone of the
+  Pane repo, start `npx vite --port 5180` and run `node docs/review/glass-contrast.mjs --glass-only` (the script ships
+  in the public repo). Without the repo, check each text colour against the lightest and darkest backdrop the glass
+  sits on and keep body text at 4.5:1 or more.
 - **Blur**: Tier 1 `blur(16px) saturate(1.8)` (floating `blur(18px)`), dark saturate 1.7. Tier 2 tail: light `saturate(1.8)
   brightness(1.06)`, dark `saturate(1.6) brightness(.8)`. Write the literal value on
   both `backdrop-filter` and `-webkit-backdrop-filter` (Safari ignores a variable there).

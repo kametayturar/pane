@@ -331,7 +331,7 @@ const CSS = `
   border: 1px solid color-mix(in oklab, var(--evs-ink) 7.5%, transparent);
   border-radius: 28px;
   overflow: clip;
-  font-family: var(--evs-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--evs-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

@@ -1,29 +1,5 @@
 "use client"
 
-/**
- * Plain Charts – the everyday dashboard charts as one family: `LineChart`, `AreaChart`, `BarChart` (grouped or
- * stacked), `ComboChart` (bars plus a line on a second scale) and `DonutChart`.
- *
- * Every chart takes the same data: `data` is a list of rows `{ x: "2026-11-24", nova: 14210, sage: 8120 }` and
- * `series` names the keys to draw `[{ key: "nova", label: "Nova 2 Pro" }]`. An `x` written as `YYYY-MM-DD` is read as a
- * day ("Tue 24 Nov"); anything else is shown as written.
- *
- * The readout is a sentence above the plot, not a floating box: hovering or arrow-keying moves a hairline crosshair and
- * rewrites one line ("Tue 24 Nov  14.2k  Nova 2 Pro calls, 8% up on Monday"). Only the series that sentence is about
- * takes the accent; the rest stay ink-grey. The legend is plain words that also show and hide each series. When the
- * data changes, the marks move from their old values to the new ones once.
- *
- * ```tsx
- * <LineChart title="Calls by model" unit="calls" data={rows} series={models} />
- * <BarChart stacked format="currency" data={rows} series={models} />
- * <ComboChart lineKey="p95" data={rows} series={[{ key: "calls", label: "Calls" }, { key: "p95", label: "p95 latency", format: "duration" }]} />
- * <DonutChart format="currency" period="over 30 days" data={rows} series={models} />
- * ```
- *
- * Keyboard: Tab to the plot, Left/Right (Home/End) move along x, Up/Down change the series the sentence is about,
- * Escape returns to the latest point. A visually hidden table carries every value for screen readers.
- */
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -131,7 +107,7 @@ const CSS = `
   --pch-r: 20px;
   --pch-big: 30px;
   position: relative; container-type: inline-size; width: 100%; margin: 0;
-  font: 13px/20px var(--pch-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--pch-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--pch-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .pch {
@@ -1170,7 +1146,31 @@ function Cartesian(props: CommonProps & { kind: Kind; stacked?: boolean; lineKey
   )
 }
 
-/** Lines over a shared x axis. The focused series is the accent line; the rest are thin ink lines. */
+/**
+ * Plain Charts – the everyday dashboard charts as one family: `LineChart`, `AreaChart`, `BarChart` (grouped or
+ * stacked), `ComboChart` (bars plus a line on a second scale) and `DonutChart`.
+ *
+ * Every chart takes the same data: `data` is a list of rows `{ x: "2026-11-24", nova: 14210, sage: 8120 }` and
+ * `series` names the keys to draw `[{ key: "nova", label: "Nova 2 Pro" }]`. An `x` written as `YYYY-MM-DD` is read as a
+ * day ("Tue 24 Nov"); anything else is shown as written.
+ *
+ * The readout is a sentence above the plot, not a floating box: hovering or arrow-keying moves a hairline crosshair and
+ * rewrites one line ("Tue 24 Nov  14.2k  Nova 2 Pro calls, 8% up on Monday"). Only the series that sentence is about
+ * takes the accent; the rest stay ink-grey. The legend is plain words that also show and hide each series. When the
+ * data changes, the marks move from their old values to the new ones once.
+ *
+ * ```tsx
+ * <LineChart title="Calls by model" unit="calls" data={rows} series={models} />
+ * <BarChart stacked format="currency" data={rows} series={models} />
+ * <ComboChart lineKey="p95" data={rows} series={[{ key: "calls", label: "Calls" }, { key: "p95", label: "p95 latency", format: "duration" }]} />
+ * <DonutChart format="currency" period="over 30 days" data={rows} series={models} />
+ * ```
+ *
+ * Keyboard: Tab to the plot, Left/Right (Home/End) move along x, Up/Down change the series the sentence is about,
+ * Escape returns to the latest point. A visually hidden table carries every value for screen readers.
+ *
+ * Lines over a shared x axis. The focused series is the accent line; the rest are thin ink lines.
+ */
 export function LineChart(props: LineChartProps) {
   return <Cartesian {...props} kind="line" />
 }

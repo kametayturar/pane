@@ -104,7 +104,7 @@ const CSS = `
   --lsr-cycle: calc(${CYCLE}s / var(--lsr-speed));
   --lsr-scale: 1;
   position: relative; width: 100%; max-width: ${W}px; aspect-ratio: ${W} / ${H};
-  font-family: var(--lsr-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--lsr-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px; line-height: 20px; -webkit-font-smoothing: antialiased; color: var(--lsr-t1);
 }
 :is(.dark, [data-theme="dark"]) .lsr {

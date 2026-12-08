@@ -1,21 +1,5 @@
 "use client"
 
-/**
- * Slide Closing – the last page of a consulting deck.
- *
- * A dark full-bleed page on the Pane slide system: "Thank you" and "Questions" in large type, an optional contact
- * line, and the cover's hero graphic (rising bars or tiles inside thin concentric rings) cropped at the right edge
- * so the talk ends where it began. The rings draw once when the slide first appears; reduced motion,
- * `animate={false}` or a `[data-slide-still]` ancestor show the finished page.
- *
- * ```tsx
- * <SlideClosing title="Thank you" subtitle="Questions" contact="Northwind strategy team · strategy@northwind.example" />
- * ```
- *
- * Drawn on a fixed 1920×1080 canvas scaled to its container's width, so it matches every other Pane slide. Every
- * word is plain data (`DEFAULT_SLIDE_CLOSING`); the shared chrome props are accepted and `page` is shown quietly.
- */
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -36,6 +20,12 @@ export type SlideChromeProps = {
   source?: string
   /** Page number for the footer. */
   page?: number | string
+  /** A phrase inside a plain-string `takeaway` to set in the accent (same as `{ text, accent }`). */
+  takeawayKey?: string
+  /** A phrase inside the title to set in the accent. */
+  titleKey?: string
+  /** Build once when the slide first appears. Default true. */
+  animate?: boolean
 }
 
 export type SlideClosingGraphic = "bars" | "tiles"
@@ -93,6 +83,7 @@ html[data-style="mono"] .slcl { --sl-accent: var(--sl-ink); --sl-warm: var(--sl-
 .slcl-title { font-size: 168px; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: #fff }
 .slcl-title span { display: block; white-space: nowrap }
 .slcl-title span + span { margin-top: 12px; color: var(--sl-accent-on-ink) }
+.slcl-key { font: inherit; color: var(--sl-accent-on-ink) }
 .slcl-contact { margin-top: 64px; font-size: 28px; color: rgb(255 255 255 / .64) }
 .slcl-page { position: absolute; right: 96px; bottom: 56px; font-size: 20px; color: rgb(255 255 255 / .4); font-variant-numeric: tabular-nums }
 
@@ -177,6 +168,19 @@ const RINGS = [150, 250, 350, 446]
 const BARS = [96, 132, 168, 214, 262, 330, 418]
 
 /** Bars or tiles inside thin concentric rings, drawn on a 960 × 960 grid. The same drawing as the cover, cropped here at the right edge. */
+/** Sets `mark`, a phrase inside `text`, in the accent. */
+function KeyPhrase({ text, mark, className }: { text: string; mark?: string; className: string }) {
+  const i = mark ? text.indexOf(mark) : -1
+  if (!mark || i < 0) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, i)}
+      <b className={className}>{mark}</b>
+      {text.slice(i + mark.length)}
+    </>
+  )
+}
+
 function HeroArt({ graphic }: { graphic: SlideClosingGraphic }) {
   const tiles = React.useMemo(() => {
     const out: { x: number; y: number; a: number; hi: boolean; i: number }[] = []
@@ -246,6 +250,21 @@ function HeroArt({ graphic }: { graphic: SlideClosingGraphic }) {
 /*                                  Component                                 */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Slide Closing – the last page of a consulting deck.
+ *
+ * A dark full-bleed page on the Pane slide system: "Thank you" and "Questions" in large type, an optional contact
+ * line, and the cover's hero graphic (rising bars or tiles inside thin concentric rings) cropped at the right edge
+ * so the talk ends where it began. The rings draw once when the slide first appears; reduced motion,
+ * `animate={false}` or a `[data-slide-still]` ancestor show the finished page.
+ *
+ * ```tsx
+ * <SlideClosing title="Thank you" subtitle="Questions" contact="Northwind strategy team · strategy@northwind.example" />
+ * ```
+ *
+ * Drawn on a fixed 1920×1080 canvas scaled to its container's width, so it matches every other Pane slide. Every
+ * word is plain data (`DEFAULT_SLIDE_CLOSING`); the shared chrome props are accepted and `page` is shown quietly.
+ */
 export function SlideClosing({
   kicker = DEFAULT_SLIDE_CLOSING.kicker,
   title = DEFAULT_SLIDE_CLOSING.title,
@@ -253,6 +272,7 @@ export function SlideClosing({
   contact = DEFAULT_SLIDE_CLOSING.contact,
   graphic = DEFAULT_SLIDE_CLOSING.graphic,
   page,
+  titleKey,
   animate = true,
   className,
 }: SlideClosingProps) {
@@ -270,7 +290,9 @@ export function SlideClosing({
         {kicker ? <p className="slcl-kicker">{kicker}</p> : null}
         <div className="slcl-copy">
           <h2 className="slcl-title">
-            <span>{title}</span>
+            <span>
+              <KeyPhrase text={title} mark={titleKey} className="slcl-key" />
+            </span>
             {subtitle ? <span>{subtitle}</span> : null}
           </h2>
           {contact ? <p className="slcl-contact">{contact}</p> : null}

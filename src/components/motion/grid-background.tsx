@@ -63,7 +63,7 @@ const CSS = `
   --gb-ease: cubic-bezier(.22, 1, .36, 1);
   --gb-loop: 3s;
   position: relative; isolation: isolate; overflow: hidden; width: 100%;
-  font-family: var(--gb-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--gb-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   -webkit-font-smoothing: antialiased;
 }
 :is(.dark, [data-theme="dark"]) .gb { --gb-ink: #fff; --gb-accent: #4d8dff; --gb-line: rgb(255 255 255 / .07) }

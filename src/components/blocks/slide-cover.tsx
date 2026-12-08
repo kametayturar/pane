@@ -1,28 +1,5 @@
 "use client"
 
-/**
- * Slide Cover – the first page of a consulting deck.
- *
- * A dark full-bleed page on the Pane slide system: a kicker line in the warm colour, a three-line title whose last
- * line is in the accent, two plain chips (the status and the month) and, on the right, an original abstract hero
- * graphic inside thin concentric rings: rising bars or a grid of tiles. The first time the slide appears the rings
- * draw and the bars rise, once; reduced motion, `animate={false}` or a `[data-slide-still]` ancestor (deck
- * thumbnails) show the finished page.
- *
- * ```tsx
- * <SlideCover
- *   kicker="Five-year plan FY27–FY31"
- *   title={["Northwind Home:", "from $1.2B to $2B,", "store by store"]}
- *   chips={["Draft for discussion", "December 2026"]}
- *   graphic="bars"
- * />
- * ```
- *
- * The slide is drawn on a fixed 1920×1080 canvas and scaled to the width of its container with a ResizeObserver,
- * so it looks the same in a gallery tile, a deck and a screenshot. Every word is plain data
- * (`DEFAULT_SLIDE_COVER`); the shared chrome props are accepted so a deck can pass them to every slide alike.
- */
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -43,6 +20,12 @@ export type SlideChromeProps = {
   source?: string
   /** Page number for the footer. */
   page?: number | string
+  /** A phrase inside a plain-string `takeaway` to set in the accent (same as `{ text, accent }`). */
+  takeawayKey?: string
+  /** A phrase inside the title to set in the accent. */
+  titleKey?: string
+  /** Build once when the slide first appears. Default true. */
+  animate?: boolean
 }
 
 export type SlideCoverGraphic = "bars" | "tiles"
@@ -50,8 +33,9 @@ export type SlideCoverGraphic = "bars" | "tiles"
 export type SlideCoverProps = SlideChromeProps & {
   /** Small line above the title, in the warm colour. */
   kicker?: string
-  /** The title as three lines; the last one is set in the accent. */
-  title?: string[]
+  /** The title as up to three lines (an array, or one string split at "\n"). The last line is set in the accent
+   *  unless `titleKey` names another phrase. */
+  title?: string | string[]
   /** Up to two plain chips under the title, e.g. the status and the month. */
   chips?: string[]
   /** A short line at the bottom left, e.g. who the deck is for or how to read the figures. */
@@ -101,7 +85,8 @@ html[data-style="mono"] .slcv { --sl-accent: var(--sl-ink); --sl-warm: var(--sl-
 .slcv-kicker { font-size: 26px; font-weight: 600; color: var(--sl-warm-on-ink); letter-spacing: 0 }
 .slcv-title { margin-top: 36px; font-size: 92px; line-height: 1.04; font-weight: 700; letter-spacing: -.03em; color: #fff }
 .slcv-title span { display: block; white-space: nowrap }
-.slcv-title span:last-child { color: var(--sl-accent-on-ink) }
+.slcv-title:not([data-key]) span:last-child, .slcv-key { color: var(--sl-accent-on-ink) }
+.slcv-key { font: inherit }
 .slcv-chips { display: flex; gap: 16px; margin-top: 56px }
 .slcv-chip { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 999px; font-size: 22px; font-weight: 500; color: rgb(255 255 255 / .82); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .28) }
 .slcv-note { position: absolute; left: 96px; bottom: 72px; width: 900px; font-size: 22px; color: rgb(255 255 255 / .56) }
@@ -187,6 +172,19 @@ const RINGS = [150, 250, 350, 446]
 const BARS = [96, 132, 168, 214, 262, 330, 418]
 
 /** Bars or tiles inside thin concentric rings, drawn on a 960 × 960 grid. Shared look with the closing slide. */
+/** Sets `mark`, a phrase inside `text`, in the accent. */
+function KeyPhrase({ text, mark, className }: { text: string; mark?: string; className: string }) {
+  const i = mark ? text.indexOf(mark) : -1
+  if (!mark || i < 0) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, i)}
+      <b className={className}>{mark}</b>
+      {text.slice(i + mark.length)}
+    </>
+  )
+}
+
 function HeroArt({ graphic }: { graphic: SlideCoverGraphic }) {
   const tiles = React.useMemo(() => {
     const out: { x: number; y: number; a: number; hi: boolean; i: number }[] = []
@@ -256,19 +254,42 @@ function HeroArt({ graphic }: { graphic: SlideCoverGraphic }) {
 /*                                  Component                                 */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Slide Cover – the first page of a consulting deck.
+ *
+ * A dark full-bleed page on the Pane slide system: a kicker line in the warm colour, a three-line title whose last
+ * line is in the accent, two plain chips (the status and the month) and, on the right, an original abstract hero
+ * graphic inside thin concentric rings: rising bars or a grid of tiles. The first time the slide appears the rings
+ * draw and the bars rise, once; reduced motion, `animate={false}` or a `[data-slide-still]` ancestor (deck
+ * thumbnails) show the finished page.
+ *
+ * ```tsx
+ * <SlideCover
+ *   kicker="Five-year plan FY27–FY31"
+ *   title={["Northwind Home:", "from $1.2B to $2B,", "store by store"]}
+ *   chips={["Draft for discussion", "December 2026"]}
+ *   graphic="bars"
+ * />
+ * ```
+ *
+ * The slide is drawn on a fixed 1920×1080 canvas and scaled to the width of its container with a ResizeObserver,
+ * so it looks the same in a gallery tile, a deck and a screenshot. Every word is plain data
+ * (`DEFAULT_SLIDE_COVER`); the shared chrome props are accepted so a deck can pass them to every slide alike.
+ */
 export function SlideCover({
   kicker = DEFAULT_SLIDE_COVER.kicker,
   title = DEFAULT_SLIDE_COVER.title,
   chips = DEFAULT_SLIDE_COVER.chips,
   note = DEFAULT_SLIDE_COVER.note,
   graphic = DEFAULT_SLIDE_COVER.graphic,
+  titleKey,
   animate = true,
   className,
 }: SlideCoverProps) {
   const ref = React.useRef<HTMLElement>(null)
   useFit(ref, "--slcv-s")
   useBuild(ref, animate)
-  const lines = title.slice(0, 3)
+  const lines = (Array.isArray(title) ? title : title.split("\n")).slice(0, 3)
 
   return (
     <section ref={ref} className={cn("slcv", className)} aria-roledescription="slide" aria-label={lines.join(" ")}>
@@ -276,9 +297,11 @@ export function SlideCover({
       <div className="slcv-canvas">
         <div className="slcv-copy">
           {kicker ? <p className="slcv-kicker">{kicker}</p> : null}
-          <h1 className="slcv-title">
+          <h1 className="slcv-title" data-key={titleKey ? "" : undefined}>
             {lines.map((l, i) => (
-              <span key={i}>{l}</span>
+              <span key={i}>
+                <KeyPhrase text={l} mark={titleKey} className="slcv-key" />
+              </span>
             ))}
           </h1>
           {chips.length ? (

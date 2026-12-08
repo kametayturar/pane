@@ -1,27 +1,5 @@
 "use client"
 
-/**
- * Slide Agenda – the contents page of a consulting deck, and its section dividers.
- *
- * The left third is the dark page colour with "Agenda" in large type; on the right a vertical timeline runs
- * through lettered circles A–D, each beside a soft card with the section's title and up to two bullets, and ends in
- * a final "Q&A" row. Set `active` to one item (its index or its letter) and the same page becomes the divider
- * before that section: the active circle and card stay strong, the others step back.
- *
- * ```tsx
- * <SlideAgenda
- *   items={[
- *     { title: "Starting point", points: ["Growth has halved in four years"] },
- *     { title: "Growth levers", points: ["Store refits, a compact format, the app and trade"] },
- *   ]}
- *   active="B"
- * />
- * ```
- *
- * Drawn on a fixed 1920×1080 canvas scaled to the container's width (ResizeObserver), like every Pane slide. Every
- * word is plain data (`DEFAULT_SLIDE_AGENDA`); the shared chrome props are accepted and `page` is shown quietly.
- */
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -42,6 +20,12 @@ export type SlideChromeProps = {
   source?: string
   /** Page number for the footer. */
   page?: number | string
+  /** A phrase inside a plain-string `takeaway` to set in the accent (same as `{ text, accent }`). */
+  takeawayKey?: string
+  /** A phrase inside the title to set in the accent. */
+  titleKey?: string
+  /** Build once when the slide first appears. Default true. */
+  animate?: boolean
 }
 
 export type SlideAgendaItem = {
@@ -56,13 +40,16 @@ export type SlideAgendaItem = {
 export type SlideAgendaProps = SlideChromeProps & {
   /** The large word in the dark third. Default "Agenda". */
   heading?: string
+  /** Same as `heading`, so the agenda takes the same `title` as every other slide. */
+  title?: string
   /** Small line under the heading, e.g. the deck's name. */
   kicker?: string
   /** Up to four sections. */
   items?: SlideAgendaItem[]
   /** Label of the final row. Default "Q&A"; an empty string hides the row. */
   closing?: string
-  /** Highlight one item (index from 0 or its letter) to use the page as a section divider. */
+  /** Highlight one item (index from 0, its letter or its full label "B Growth levers") to use the page as a section
+   *  divider. Defaults to `section`. */
   active?: number | string
   className?: string
 }
@@ -94,6 +81,7 @@ const CSS = `
   background: var(--sl-paper); color: var(--sl-ink); text-align: left;
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--sl-ink) 9%, transparent);
 }
+.slag .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
 :is(.dark, [data-theme="dark"]) .slag {
   --sl-ink: #f2f4f7; --sl-paper: #15181d; --sl-accent: var(--pane-accent, #4d8dff);
   --sl-warm: #d2a35e; --sl-g1: #b8bec8; --sl-g2: #868d98; --sl-g3: #2a2f37; --sl-tint: #1a2433;
@@ -168,12 +156,35 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"]
 /*                                  Component                                 */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Slide Agenda – the contents page of a consulting deck, and its section dividers.
+ *
+ * The left third is the dark page colour with "Agenda" in large type; on the right a vertical timeline runs
+ * through lettered circles A–D, each beside a soft card with the section's title and up to two bullets, and ends in
+ * a final "Q&A" row. Set `active` to one item (its index or its letter) and the same page becomes the divider
+ * before that section: the active circle and card stay strong, the others step back.
+ *
+ * ```tsx
+ * <SlideAgenda
+ *   items={[
+ *     { title: "Starting point", points: ["Growth has halved in four years"] },
+ *     { title: "Growth levers", points: ["Store refits, a compact format, the app and trade"] },
+ *   ]}
+ *   active="B"
+ * />
+ * ```
+ *
+ * Drawn on a fixed 1920×1080 canvas scaled to the container's width (ResizeObserver), like every Pane slide. Every
+ * word is plain data (`DEFAULT_SLIDE_AGENDA`); the shared chrome props are accepted and `page` is shown quietly.
+ */
 export function SlideAgenda({
-  heading = DEFAULT_SLIDE_AGENDA.heading,
+  title,
+  heading = title ?? DEFAULT_SLIDE_AGENDA.heading,
   kicker = DEFAULT_SLIDE_AGENDA.kicker,
   items = DEFAULT_SLIDE_AGENDA.items,
   closing = DEFAULT_SLIDE_AGENDA.closing,
-  active,
+  section,
+  active = section || undefined,
   page,
   className,
 }: SlideAgendaProps) {
@@ -183,7 +194,7 @@ export function SlideAgenda({
 
   const rows = items.slice(0, 4).map((it, i) => ({ ...it, letter: it.letter ?? LETTERS[i] }))
   const activeIndex =
-    active == null ? -1 : typeof active === "number" ? active : rows.findIndex((r) => r.letter.toLowerCase() === String(active).toLowerCase())
+    active == null ? -1 : typeof active === "number" ? active : rows.findIndex((r) => r.letter.toLowerCase() === String(active).trim().toLowerCase().split(/\s+/)[0])
 
   // The connecting line runs from the first circle's centre to the last row's centre, measured on the canvas.
   React.useLayoutEffect(() => {

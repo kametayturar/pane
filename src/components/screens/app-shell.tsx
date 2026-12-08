@@ -73,7 +73,7 @@ export const SHELL_CSS = `
   overflow: hidden;
   background: var(--as-bg);
   color: var(--as-text);
-  font-family: var(--as-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--as-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 1.4286;
   -webkit-font-smoothing: antialiased;

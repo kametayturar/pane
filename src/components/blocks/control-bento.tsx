@@ -107,7 +107,7 @@ const CSS = `
   --cbn-row: 168px;
   --cbn-gap: 12px;
   position: relative; container-type: inline-size; width: 100%;
-  font: 13px/20px var(--cbn-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--cbn-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--cbn-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 .cbn[data-density="compact"] { --cbn-row: 148px }

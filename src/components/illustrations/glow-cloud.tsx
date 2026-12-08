@@ -48,7 +48,7 @@ const CSS = `
   --gc-sky-bottom: color-mix(in oklab, var(--gc-ink) 5%, #fff);
   --gc-eye: color-mix(in oklab, var(--gc-accent) 22%, #0b1030);
   position: relative; width: 100%; max-width: ${W}px; aspect-ratio: ${W} / ${H};
-  font-family: var(--gc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--gc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .gc {

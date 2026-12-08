@@ -100,7 +100,7 @@ const CSS = `
   --gq-ease: cubic-bezier(.22, 1, .36, 1);
   --gq-radius: 20px;
   position: relative; container-type: inline-size; width: 100%; max-width: 1000px;
-  font: 13px/20px var(--gq-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--gq-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--gq-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .gq {

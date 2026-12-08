@@ -1,26 +1,5 @@
 "use client"
 
-/**
- * Glossary Term – the Learn layer of a report: terms in running text that open their plain definition.
- *
- * `GlossaryTerm` marks a word in a sentence with a dotted underline. Clicking it (or Enter / Space) opens a small
- * centred dialog: what the term means in plain words, where it appears in this change, and why it matters in
- * general. `Glossary` renders every term of the page as one alphabetical list, each row opening the same dialog.
- * Terms come from one data object, so a page defines them once: pass it to `GlossaryProvider` around the page, or
- * as `terms` to each piece.
- *
- * ```tsx
- * const TERMS = { idempotency: { term: "Idempotency", definition: "…", here: "…", why: "…" } }
- *
- * <GlossaryProvider terms={TERMS}>
- *   <p>The handler is now <GlossaryTerm id="idempotency">idempotent</GlossaryTerm>.</p>
- *   <Glossary title="Learn the terms" />
- * </GlossaryProvider>
- * ```
- *
- * `<Glossary />` and `<GlossaryTerm id="webhook" />` with no other props use a filled-in example.
- */
-
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { ChevronRight, X } from "lucide-react"
@@ -163,7 +142,7 @@ const CSS = `
   --gls-scrim: rgb(0 0 0 / .26);
   --gls-ease: cubic-bezier(.22, 1, .36, 1);
   --gls-radius: 14px; --gls-inner: 8px; --gls-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  font: 13px/20px var(--gls-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--gls-font, var(--pane-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, ui-sans-serif, system-ui, sans-serif));
   color: var(--gls-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .gls {
@@ -520,7 +499,30 @@ function toDetail(e: GlossaryEntry): Detail {
   }
 }
 
-/** A term inside running text. Inherits the sentence's type; a dotted underline marks it. */
+/**
+ * Glossary Term – the Learn layer of a report: terms in running text that open their plain definition.
+ *
+ * `GlossaryTerm` marks a word in a sentence with a dotted underline. Clicking it (or Enter / Space) opens a small
+ * centred dialog: what the term means in plain words, where it appears in this change, and why it matters in
+ * general. `Glossary` renders every term of the page as one alphabetical list, each row opening the same dialog.
+ * Terms come from one data object, so a page defines them once: pass it to `GlossaryProvider` around the page, or
+ * as `terms` to each piece.
+ *
+ * ```tsx
+ * const TERMS = { idempotency: { term: "Idempotency", definition: "…", here: "…", why: "…" } }
+ *
+ * <GlossaryProvider terms={TERMS}>
+ *   <p>The handler is now <GlossaryTerm id="idempotency">idempotent</GlossaryTerm>.</p>
+ *   <Glossary title="Learn the terms" />
+ * </GlossaryProvider>
+ * ```
+ *
+ * Heading: `Glossary` draws a heading only when `title` is passed (with an optional `description` line under it);
+ * `GlossaryTerm` sits inline in a sentence and draws none. `<Glossary />` and `<GlossaryTerm id="webhook" />`
+ * with no other props use a filled-in example.
+ *
+ * A term inside running text. Inherits the sentence's type; a dotted underline marks it.
+ */
 export function GlossaryTerm({ id, terms, children, className }: GlossaryTermProps) {
   const all = useTerms(terms)
   const entry = all[id]

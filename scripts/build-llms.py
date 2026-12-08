@@ -1,11 +1,10 @@
 """Writes public/llms.txt (the catalog an AI coding agent reads) and publishes the Pane skill under public/skills/.
 
 The catalog comes from the gallery's RAW_GROUPS in src/App.tsx, so it never drifts from the site.
-Run: python3 scripts/build-llms.py   (also runs before every deploy – see README)
+Run: python3 scripts/build-llms.py   (also the first step of `npm run build`, so every deploy publishes fresh guides)
 """
 import json
 import re
-import shutil
 from pathlib import Path
 
 SITE = "https://paneui.vercel.app"
@@ -17,8 +16,12 @@ PRIVATE = set(json.loads(Path("scripts/private.json").read_text())) if Path("scr
 TAGS = json.loads(Path("src/data/tags.json").read_text())["entries"]
 
 groups = []
+screens = []  # full app screens (entries written as `{ slug: … }` without a kind helper), listed in their own section
 for g in re.finditer(r'label: "([^"]+)",\s*entries: \[(.*?)\n    \],', block, re.S):
     label, body = g.group(1), g.group(2)
+    for m in re.finditer(r'\n\s*\{ slug: "([^"]+)",[^\n]*?name: "([^"]+)",[^\n]*?description: "((?:[^"\\]|\\.)*)"', body):
+        if m.group(1) not in PRIVATE and Path(f"src/components/screens/{m.group(1)}.tsx").exists():
+            screens.append(m.groups())
     rows = re.findall(r'(ui|ill|mo|bl)\(\{ slug: "([^"]+)",[^\n]*?name: "([^"]+)",[^\n]*?description: "((?:[^"\\]|\\.)*)"', body)
     # Public catalog: skip private pieces and anything whose files aren't here.
     rows = [r for r in rows if r[1] not in PRIVATE and Path(f"src/{FOLDER[r[0]]}/{r[1]}.tsx").exists() and Path(f"src/demos/{r[1]}.demo.tsx").exists()]
@@ -38,6 +41,10 @@ PLAYBOOK = [
     ("explainers", "reports, handoffs and explainer pages: visual first, details on click, the Learn layer"),
     ("sound", "UI sounds and film sound: cues, layering, loudness"),
     ("video", "product and explainer films in Remotion: beat grid, cursor and callouts, render and measure"),
+    ("spreadsheets", "Excel growth models and work plans behind a deck: inputs to outputs, scenario switch, checks, Gantt"),
+    ("prototypes", "clickable mock-ups and design-options pages: one HTML file or a Pane app, labelled sample data, scripted states"),
+    ("icons", "app icons, tab icons and marks: options drawn in code, judged at 16 px first, the whole file set"),
+    ("agentic-work", "how the owner runs agents: splitting a job, worker briefs, checking results, the handoff, git rules"),
 ]
 
 registry = {i["name"] for i in json.loads(Path("registry.json").read_text())["items"]}
@@ -45,7 +52,7 @@ count = 0
 lines = [
     "# Pane",
     "",
-    "> Open-source (MIT) React + Tailwind UI for AI products and agents: components, blocks, animated illustrations and",
+    "> Open-source (MIT) React UI for AI products and agents: components, blocks, animated illustrations and",
     "> motion effects. Each piece is ONE self-contained .tsx file (its own CSS and tokens, light + dark, reduced motion,",
     "> keyboard and screen reader support) with a built-in demo state so it works with no props, plus typed props for real data.",
     "",
@@ -56,15 +63,23 @@ lines = [
     f"- Easiest, works in any React project (no shadcn needed): `curl -sO {SITE}/add.mjs && node add.mjs <slug> [<slug>…]`.",
     "  It writes each piece to `src/components/...` (or `components/...`), creates `lib/utils.ts` if a piece needs it,",
     "  checks the `@/` alias and prints the npm packages to install (usually `lucide-react`).",
-    f"- In a project that already has shadcn set up (a `components.json`): `npx shadcn@latest add {SITE}/r/<slug>.json`.",
-    "  Without `components.json` the shadcn CLI stops at an interactive prompt – use add.mjs instead.",
+    f"- In a project that already has shadcn set up (a `components.json`): `npx shadcn@latest add {SITE}/r/<slug>.json -y --overwrite`.",
+    "  `--overwrite` is needed because Pane's `lib/utils.ts` (clsx + tailwind-merge) replaces shadcn's `export { cn } from \"cn\"`;",
+    "  without it the CLI stops at an overwrite prompt even with `-y` and writes nothing. It also overwrites piece files you edited,",
+    "  so re-add a customised piece with care. Without `components.json` the shadcn CLI stops at an interactive prompt – use add.mjs instead.",
+    "- No project yet? `npx shadcn@latest init -t vite -b radix -p nova -n <app> -y --no-monorepo && cd <app>` creates Vite + React +",
+    "  Tailwind v4 + shadcn with no prompts (`-b` picks the component library and `-p` the preset, the two questions init would",
+    "  otherwise ask). The template already points `@/` at `src/` in vite.config.ts and tsconfig.",
+    "- Glass outside the Pane site: `add.mjs` writes the Glass tokens to `pane-tokens.css` (import it once) and `components/glass-defs.tsx`",
+    "  for any piece that needs them; render `<GlassDefs />` once and set `data-style=\"glass\"` on `<html>`.",
     f"- By hand: fetch `{SITE}/r/<slug>.json` and write `files[0].content` to `<src>/` + `files[0].target`.",
     "",
     "### Project prerequisites",
     "",
     "- React 19 + react-dom. Many pieces use `lucide-react`. About half import `cn` from `@/lib/utils`.",
     "- The `@/` import alias must resolve to your source folder in BOTH the bundler and TypeScript:",
-    "  tsconfig `\"paths\": { \"@/*\": [\"./src/*\"] }` and (Vite) `resolve: { alias: { \"@\": path.resolve(__dirname, \"src\") } }`.",
+    "  tsconfig `\"paths\": { \"@/*\": [\"./src/*\"] }` and (Vite) `resolve: { alias: { \"@\": path.resolve(import.meta.dirname, \"src\") } }`.",
+    "  (`__dirname` is undefined in an ES-module Vite config; use `import.meta.dirname`.)",
     "- Pieces ship their own CSS (a `<style>` tag inside the file) – Tailwind is NOT required, and you don't need the demos.",
     "",
     "### Theming",
@@ -74,6 +89,7 @@ lines = [
     "- Brand colour: illustrations, motion pieces and many blocks take an `accent` prop – pass a CSS colour or a variable (`accent=\"var(--brand)\"`).",
     "  Every piece also exposes tokens on its root (`--<prefix>-accent`, `-ink`, `-surface`, `-font`, `-ease`). Override them with a selector",
     "  at least as specific as the piece's own dark rule, e.g. `html .aia, html.dark .aia { --aia-accent: #4f46e5; }` – a plain `.aia {}` loses in dark mode.",
+    "- Type: set `--pane-font` on `:root` to change the font of every piece at once (a piece's own `--<prefix>-font` still wins).",
     "  The prefix is the root class of the piece (open the file – it's the first selector in its CSS).",
     "- Tailwind v4: pieces' CSS is unlayered, so it beats Tailwind utilities (which live in `@layer`). Put layout classes on a wrapper",
     "  element around the piece instead of on the piece itself.",
@@ -125,8 +141,13 @@ for label, rows in groups:
 lines += [
     "## Screens",
     "",
-    "- **Agent Run** (`agent-run`) and **Agent Chat** (`agent-chat`) – full app screens built from the pieces above; "
-    f"see {SITE}/#/agent-run and {SITE}/#/agent-chat.",
+    "Full app screens built from the pieces above; keep the rail and top bar, replace the content with your data.",
+    "",
+    *[
+        f"- **{name}** (`{slug}`, screen) – {desc.replace(chr(92) + chr(39), chr(39))} File: `components/screens/{slug}.tsx`. "
+        f"Install: `node add.mjs {slug}`. Preview: {SITE}/#/{slug}"
+        for slug, name, desc in screens
+    ],
     "",
     "## Backdrop",
     "",
@@ -166,8 +187,24 @@ Path("api/_catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, sep
 Path("public/skills").mkdir(parents=True, exist_ok=True)
 # The Pane skill: a catalog snapshot inside it, and the whole skill published on the site for agents to read.
 Path("skills/pane/references/catalog.md").write_text("\n".join(lines))
-shutil.copy("skills/pane/SKILL.md", "public/skills/pane.md")
+
+
+# SKILL.md links its guides as `references/<topic>.md` and the guides link each other as `<topic>.md`. That works in
+# the repo, but on the site SKILL.md is /skills/pane.md, so a relative link would resolve to /skills/references/….
+# Published copies get absolute links instead (the MCP server serves these same files, so it gets them too).
+def absolute_links(text: str) -> str:
+    return re.sub(r"\]\((?:\./)?(?:references/)?([a-z0-9-]+\.md)\)", rf"]({SITE}/skills/pane/\1)", text)
+
+
+def publish(src: Path, dest: str) -> None:
+    Path(dest).write_text(absolute_links(src.read_text()))
+
+
+publish(Path("skills/pane/SKILL.md"), "public/skills/pane.md")
 Path("public/skills/pane").mkdir(parents=True, exist_ok=True)
 for ref in Path("skills/pane/references").glob("*.md"):
-    shutil.copy(ref, f"public/skills/pane/{ref.name}")
-print(f"wrote public/llms.txt ({count} pieces), skills/pane/references/catalog.md and public/skills/pane*")
+    publish(ref, f"public/skills/pane/{ref.name}")
+print(
+    f"wrote public/llms.txt ({count} pieces + {len(screens)} screens = {count + len(screens)}, the README's number), "
+    "skills/pane/references/catalog.md and public/skills/pane*"
+)

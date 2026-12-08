@@ -96,7 +96,8 @@ sheet: if a frame does not read there, it does not read on a phone. Three-second
 Read [sound.md](sound.md) for levels, layering and the cue table. From the films: the music shares the 120 bpm
 grid; hits land on story beats (the question, the reveal, the pull-back, the end card); a dead stop with one held
 tone before the payoff makes the payoff land; one soft click per cursor click, a soft lift per callout and a
-quieter settle when it drops; mix about -14 LUFS integrated, true peak below -1.5 dBTP, silence in the last 0.4 s.
+quieter settle when it drops; silence in the last 0.4 s. Loudness follows the one table in sound.md: -14 LUFS
+integrated (accept -15.5 to -14), true peak at or below -2 dBTP.
 
 ## Subtitles and voice
 
@@ -109,8 +110,9 @@ quieter settle when it drops; mix about -14 LUFS integrated, true peak below -1.
 
 ## Render and measure
 
-- Render stills of every beat while building (`node stills.mjs Scene:0,30,60`), tile them into a contact sheet,
-  and read them before rendering the film. Fix until each frame would pass as a frame of a professional film.
+- Render stills of every beat while building (`npx remotion still <Composition> out/s-030.png --frame=30`, one per
+  beat; for a film-kit piece on a web page, set its `time` prop and take a headless screenshot), tile them into a
+  contact sheet, and read them before rendering the film. Fix until each frame would pass as a frame of a professional film.
 - Render: h264, CRF 14–16, `yuv420p`, AAC 256 k, `+faststart`. Render the master, scale the 1080p copy with
   lanczos.
 - After rendering, sample one frame per second into labelled sheets and look at all of them; measure the audio
@@ -129,3 +131,46 @@ quieter settle when it drops; mix about -14 LUFS integrated, true peak below -1.
 - The first Pane film, a slideshow of clips in a white panel, was too flat: type-led, grounds that flip on the beat, one recurring object.
 - Never: gradients on objects, glows, sparkles, emoji, decorative icons, caption bars in a silent film, coloured
   pills, brand logos of others, invented metrics, self-praise lines.
+
+## The Pane film kit
+
+Four pieces in `src/components/ui/` carry the techniques above into a web page and into any Remotion project.
+Each is driven by one number, `time` in seconds, so the same component plays in two homes:
+
+- **Browser:** leave `time` out. The piece runs its own clock (one requestAnimationFrame loop that stops when
+  paused, off screen or in a hidden tab) and shows play / pause and a scrubber.
+- **Remotion:** pass `time={frame / fps}`. No timer runs and nothing depends on wall-clock time, so a frame
+  renders the same way every time (checked by rendering the same `time` twice and comparing DOM and pixels).
+
+| Piece | What it does | Main props |
+|---|---|---|
+| `KineticType` | Lines slam in on the beat: each rises out of its mask in 9 frames and settles in 24, condensed to wide on the `wdth` axis (letter-spacing without one). One accent word, a quieter second tone, optional drop-out. | `lines [{ text, at, accent, tone }]`, `beat`, `start`, `out`, `align`, `stretch`, `size` |
+| `CursorCallout` | The still window: a drawn cursor glides, rests 6 frames and presses; a callout lifts a crop of the same image to about 2×, dims the page to 55% and writes a caption above it. | `src`, `imageWidth/Height`, `cursor [{ at, x, y, click }]`, `callouts [{ from, to, rect, caption }]` (image px) |
+| `SubtitleTrack` | Burnt-in subtitles from SRT in one or two languages (English over Simplified Chinese), white with a thin edge or a soft plate, safe margins, two lines at most. Exports `parseSrt` and `toWebVtt`. | `srt`, `secondary`, `top`, `plate`, `background` |
+| `BeatTimeline` | The planning sheet: a 120 bpm / 60 fps grid with scenes and cues, a draggable playhead, cue sounds from UI Sounds while it plays, and the cue table copied as Markdown or `cues.json`. | `scenes`, `cues [{ frame, kind, label, sound, volume }]`, `bpm`, `fps` |
+
+In Remotion, set what a browser would measure (`stretch="width"` or `"tracking"`, an explicit `size`), load
+fonts before render, and pass `staticFile()` URLs:
+
+```tsx
+import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from "remotion"
+import { KineticType } from "./pane/kinetic-type"
+import { CursorCallout } from "./pane/cursor-callout"
+
+export function Product() {
+  const frame = useCurrentFrame()
+  const { fps } = useVideoConfig()
+  const time = frame / fps // the only input; scrub the timeline and every frame is exact
+  return (
+    <AbsoluteFill style={{ padding: 96, background: "#f6f6f7" }}>
+      <KineticType time={time} lines={[{ text: "Every answer, checked.", accent: "checked." }]} stretch="width" size={150} />
+      <CursorCallout time={time - 1.5} src={staticFile("img/runs@2x.png")} imageWidth={2880} imageHeight={1800}
+        cursor={[{ at: 0, x: 2200, y: 1400 }, { at: 0.5, x: 940, y: 662, click: true }]}
+        callouts={[{ from: 1, to: 3, rect: [2136, 552, 656, 336], caption: "Every answer shows its source" }]} />
+    </AbsoluteFill>
+  )
+}
+```
+
+Plan the film in `BeatTimeline` first, copy its cue table into `SCRIPT.md` and its `cues.json` into the build
+script, then write scenes whose `time` values are those frames divided by 60.

@@ -509,7 +509,7 @@ const CSS = `
   --arr-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; container-type: inline-size; container-name: arr; width: 100%; max-width: 680px; margin-inline: auto;
   background: var(--arr-surface); border: 1px solid var(--arr-line); border-radius: 34px; color: var(--arr-t1);
-  font-family: var(--arr-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--arr-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px; line-height: 19.6px; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .arr {

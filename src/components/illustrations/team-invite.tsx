@@ -80,7 +80,7 @@ const CSS = `
   --ti-ease: cubic-bezier(.22, 1, .36, 1);
   --ti-T: calc(10s / var(--ti-speed));
   position: relative; width: 100%; max-width: ${W}px; aspect-ratio: ${W} / ${H};
-  font-family: var(--ti-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--ti-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px; line-height: 20px; -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .ti {

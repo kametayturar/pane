@@ -83,7 +83,7 @@ const CSS = `
   --tcc-glint: rgb(255 255 255 / .82);
   --tcc-shadow: 0 0 0 .5px rgb(0 0 0 / .06), 0 1px 1px -1px rgb(0 0 0 / .1), 0 1px 2px 0 rgb(0 0 0 / .05);
   --tcc-ease: cubic-bezier(.22, 1, .36, 1);
-  font-family: var(--tcc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--tcc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 20px;
   color: var(--tcc-t1);

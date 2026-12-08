@@ -289,7 +289,7 @@ const CSS = `
   --cwk-ease: cubic-bezier(.22, 1, .36, 1);
   --cwk-pad: ${L.padX}px;
   position: relative; container-type: inline-size; width: 100%; max-width: 600px; padding: 28px 24px;
-  font: 13px/20px var(--cwk-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--cwk-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--cwk-t1); -webkit-font-smoothing: antialiased; text-align: left; overflow: hidden;
 }
 :is(.dark, [data-theme="dark"]) .cwk {

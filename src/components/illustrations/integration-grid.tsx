@@ -133,7 +133,7 @@ const CSS = `
   --ig-cycle: calc(5.6s / var(--ig-speed));
   --ig-scale: 1;
   position: relative; width: 100%; max-width: ${W}px; aspect-ratio: ${W} / ${H};
-  font-family: var(--ig-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--ig-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px; line-height: 20px; -webkit-font-smoothing: antialiased; color: var(--ig-t1);
 }
 :is(.dark, [data-theme="dark"]) .ig {

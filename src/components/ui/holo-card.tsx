@@ -46,7 +46,7 @@ const CSS = `
   --hc-i: 1;
   --hc-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; display: block; width: min(100%, 300px); aspect-ratio: 5 / 7;
-  container-type: inline-size; font-family: var(--hc-font, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  container-type: inline-size; font-family: var(--hc-font, var(--pane-font, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif));
   -webkit-tap-highlight-color: transparent; touch-action: pan-y;
 }
 :is(.dark, [data-theme="dark"]) .hc { --hc-ink: #fff; --hc-accent: #4d8dff }

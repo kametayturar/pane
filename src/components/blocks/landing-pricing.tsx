@@ -1,31 +1,5 @@
 "use client"
 
-/**
- * Landing Pricing – the pricing part of a landing page, in two layouts.
- *
- * - `layout="plans"` (default): a centred two-tone heading, an optional Monthly / Yearly switch with one plain
- *   line saying what yearly saves, then two to four plan cards in a row that stack on narrow containers.
- * - `layout="teaser"`: heading, paragraph and a link on the left, one plan card on the right (the `featured`
- *   plan, or the first one).
- *
- * A plan card holds a name, a price (the currency symbol small and raised, the number large with tabular
- * figures, then a unit such as "/ month"), an optional one-line description, up to six ticked features,
- * optional label / value detail rows and one full-width button. A `featured` plan gets the filled button and an
- * accent hairline, nothing louder. The switch is a native radio group; changing it rolls each price once to the
- * other period's number. The heading, switch and cards rise in once when the section scrolls into view.
- *
- * ```tsx
- * <LandingPricing
- *   layout="teaser"
- *   title="Free to start."
- *   titleMuted="Pay for answers, not seats."
- *   plans={[{ name: "Core", price: 0, features: ["Unlimited inboxes"], action: { label: "Start free", href: "/start" } }]}
- * />
- * ```
- *
- * Content is plain data (`DEFAULT_LANDING_PRICING`), so a page builder can edit and save it as JSON.
- */
-
 import * as React from "react"
 import { Check, ChevronRight } from "lucide-react"
 
@@ -176,7 +150,7 @@ const CSS = `
   width: 100%;
   container: lpr / inline-size;
   font-size: 14px; line-height: 22px;
-  font-family: var(--lpr-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--lpr-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--lpr-t1);
   text-align: left;
   -webkit-font-smoothing: antialiased;
@@ -538,6 +512,31 @@ function PlanCard({
 /*                                   Section                                  */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Landing Pricing – the pricing part of a landing page, in two layouts.
+ *
+ * - `layout="plans"` (default): a centred two-tone heading, an optional Monthly / Yearly switch with one plain
+ *   line saying what yearly saves, then two to four plan cards in a row that stack on narrow containers.
+ * - `layout="teaser"`: heading, paragraph and a link on the left, one plan card on the right (the `featured`
+ *   plan, or the first one).
+ *
+ * A plan card holds a name, a price (the currency symbol small and raised, the number large with tabular
+ * figures, then a unit such as "/ month"), an optional one-line description, up to six ticked features,
+ * optional label / value detail rows and one full-width button. A `featured` plan gets the filled button and an
+ * accent hairline, nothing louder. The switch is a native radio group; changing it rolls each price once to the
+ * other period's number. The heading, switch and cards rise in once when the section scrolls into view.
+ *
+ * ```tsx
+ * <LandingPricing
+ *   layout="teaser"
+ *   title="Free to start."
+ *   titleMuted="Pay for answers, not seats."
+ *   plans={[{ name: "Core", price: 0, features: ["Unlimited inboxes"], action: { label: "Start free", href: "/start" } }]}
+ * />
+ * ```
+ *
+ * Content is plain data (`DEFAULT_LANDING_PRICING`), so a page builder can edit and save it as JSON.
+ */
 export function LandingPricing({
   layout = DEFAULT_LANDING_PRICING.layout,
   title = DEFAULT_LANDING_PRICING.title,

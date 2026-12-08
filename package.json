@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "python3 scripts/build-llms.py && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -27,6 +27,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.88.0",
+    "pptxgenjs": "^4.0.1",
     "typescript": "~6.0.3",
     "vite": "^8.3.4"
   }

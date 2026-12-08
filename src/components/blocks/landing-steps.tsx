@@ -1,28 +1,5 @@
 "use client"
 
-/**
- * Landing Steps – "How it works" as a real sequence.
- *
- * A two-tone heading on the left, an optional side note and link on the right, then two to four step cards in a
- * row (stacked on phones). Each card is a soft dotted stage holding a small mock that plays, and under it the
- * step's number, title and two lines. The built-in mocks tell one story across the cards and play in order once
- * the section is in view, each starting as the previous one finishes: something arrives in an inbox, rows of a
- * table fill in, a person approves it (a fourth step shows the activity log). A thin line under the stages fills
- * as the story advances; the step that is playing keeps full-strength text while the others are muted, and when
- * the story ends all are full strength.
- *
- * ```tsx
- * <LandingSteps
- *   title="From ticket to reply." titleMuted="One person signs off."
- *   steps={[{ title: "A request comes in", body: "…" }, { title: "Atlas drafts the reply", body: "…" }, { title: "You approve it", body: "…" }]}
- * />
- * ```
- *
- * Every word is plain data (strings, numbers, arrays of those), so the section can be edited and saved as JSON;
- * `<LandingSteps />` alone renders `DEFAULT_LANDING_STEPS`. A step can bring its own `media` instead of a mock.
- * `replayOnHover` replays a card's mock when it is hovered or focused. Reduced motion shows every mock finished.
- */
-
 import * as React from "react"
 import { ArrowRight, Check, FileText } from "lucide-react"
 
@@ -176,7 +153,7 @@ const CSS = `
   --lst-ls-title: -.035em;
   position: relative; display: block; width: 100%;
   container: lst / inline-size;
-  font: 14px/22px var(--lst-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 14px/22px var(--lst-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--lst-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .lst {
@@ -609,6 +586,28 @@ type StoryState = "static" | "ready" | "running" | "ended"
 
 const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
 
+/**
+ * Landing Steps – "How it works" as a real sequence.
+ *
+ * A two-tone heading on the left, an optional side note and link on the right, then two to four step cards in a
+ * row (stacked on phones). Each card is a soft dotted stage holding a small mock that plays, and under it the
+ * step's number, title and two lines. The built-in mocks tell one story across the cards and play in order once
+ * the section is in view, each starting as the previous one finishes: something arrives in an inbox, rows of a
+ * table fill in, a person approves it (a fourth step shows the activity log). A thin line under the stages fills
+ * as the story advances; the step that is playing keeps full-strength text while the others are muted, and when
+ * the story ends all are full strength.
+ *
+ * ```tsx
+ * <LandingSteps
+ *   title="From ticket to reply." titleMuted="One person signs off."
+ *   steps={[{ title: "A request comes in", body: "…" }, { title: "Atlas drafts the reply", body: "…" }, { title: "You approve it", body: "…" }]}
+ * />
+ * ```
+ *
+ * Every word is plain data (strings, numbers, arrays of those), so the section can be edited and saved as JSON;
+ * `<LandingSteps />` alone renders `DEFAULT_LANDING_STEPS`. A step can bring its own `media` instead of a mock.
+ * `replayOnHover` replays a card's mock when it is hovered or focused. Reduced motion shows every mock finished.
+ */
 export function LandingSteps({
   title = DEFAULT_LANDING_STEPS.title,
   titleMuted = DEFAULT_LANDING_STEPS.titleMuted,

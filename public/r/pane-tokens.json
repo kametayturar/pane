@@ -1,0 +1,145 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pane-tokens",
+  "title": "Pane Tokens",
+  "description": "The html-level --pane-* tokens for the Glass style and the refraction filters (<GlassDefs />), so data-style=\"glass\" works outside the Pane site.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/glass-defs.tsx",
+      "content": "/* Pane Glass: the displacement filters behind true refraction (Tier 2 of the Glass style).\n *\n * Render <GlassDefs /> once, next to the app. It draws a hidden <svg> with eight filters: four size classes (tip, pill, menu,\n * card) x two colour schemes (-l light, -d dark), e.g. #pane-glass-menu-l. The Glass style in src/styles.css points menus,\n * popovers, tooltips, dialogs, dock and tab bars (and top-level cards, with the \"card\" map) at them:\n *\n *     backdrop-filter: url(#pane-glass-menu-l) saturate(…) brightness(…)\n *\n  * Why it looks like glass: the map is a per-pixel vector field – strong along the rim, flat in the middle – so the\n * backdrop bends at the edge (lensing) while the centre stays crisp and text stays readable. Vectors point INWARD\n * (an outward map samples outside the box and leaves a bright seam at the rim).\n *\n * The filter box is the element's own box (objectBoundingBox) and the map is stretched to it, so a handful of\n * size classes cover every surface in the library. Maps are painted on a canvas the first time Glass is on.\n *\n * Gating (set as <html data-refract>): Chromium only – Safari and Firefox keep the frosted + rim look (Tier 1) –\n * and never with reduced transparency, more contrast or forced colours. Do not use @supports for this: it\n * false-positives on Safari and Firefox.\n */\nimport * as React from \"react\"\n\ntype Spec = { id: string; w: number; h: number; r: number; bezel: number; scale: number; soft: number; dispersion: number }\n\n/** Size classes. The displacement must not fold the backdrop over itself (which garbles text behind the rim): the profile is\n *  (1 - t)^1.5 across the bezel, and the peak shift of the strongest channel (red: scale x (1 + dispersion) / 2) stays at or under\n *  about 0.65 x bezel.\n *  `scale` is the displacement at the rim in px × 2 (feDisplacementMap maps ±.5 of its scale); `soft` is the\n *  blur (px) of the flat centre, which keeps text behind the glass from competing with text on it. Tooltips, dock and tab bars,\n *  menus and dialogs each have one; every card-like surface (cards, panels, sheets) shares \"card\". */\n/** Prism spread: red bends (1 + d) x, green 1 x, blue (1 - d) x of `scale`. Kubai's reference uses +/-15%; 8% here (12% still left a faint trace at 390px), because 15% left a faint pink/cyan dashed fringe on the top rim over the dot grid. */\nconst DISPERSION = 0.08\n\nconst GLASS_SPECS: Spec[] = [\n  { id: \"tip\", w: 128, h: 40, r: 12, bezel: 14, scale: 15, soft: 2, dispersion: DISPERSION },\n  { id: \"pill\", w: 360, h: 64, r: 32, bezel: 34, scale: 38, soft: 2, dispersion: DISPERSION },\n  { id: \"menu\", w: 300, h: 260, r: 20, bezel: 40, scale: 44, soft: 3, dispersion: DISPERSION },\n  { id: \"card\", w: 520, h: 340, r: 28, bezel: 44, scale: 50, soft: 3, dispersion: DISPERSION },\n]\n\n/** Paint one map: R/G hold the inward vector (128 = no shift), B holds the rim mask (255 at the rim, 0 in the centre), A is opaque. */\nfunction paintMap({ w, h, r, bezel }: Spec): string {\n  const c = document.createElement(\"canvas\")\n  c.width = w\n  c.height = h\n  const ctx = c.getContext(\"2d\")\n  if (!ctx) return \"\"\n  const img = ctx.createImageData(w, h)\n  const hw = w / 2 - r\n  const hh = h / 2 - r\n  const field = new Float32Array(w * h * 2)\n  const mask = new Float32Array(w * h)\n  let max = 0\n  for (let y = 0; y < h; y++) {\n    for (let x = 0; x < w; x++) {\n      const px = x + 0.5 - w / 2\n      const py = y + 0.5 - h / 2\n      // Signed distance to the rounded rectangle and its outward gradient, analytically.\n      const qx = Math.abs(px) - hw\n      const qy = Math.abs(py) - hh\n      const ox = Math.max(qx, 0)\n      const oy = Math.max(qy, 0)\n      const out = Math.hypot(ox, oy)\n      const d = Math.min(Math.max(qx, qy), 0) + out - r\n      const depth = -d\n      let m = 0\n      const k = Math.min(1, Math.max(0, 1 - depth / (bezel * 1.1)))\n      mask[y * w + x] = k * k * (3 - 2 * k)\n      if (depth > 0 && depth < bezel) {\n        const t = depth / bezel\n        // A convex lens: the strongest bend at the rim, easing to nothing at the inner edge of the bezel.\n        m = (1 - t) ** 1.5 * Math.min(1, depth / 1.5)\n      }\n      let gx: number\n      let gy: number\n      if (out > 0) {\n        gx = ox / out\n        gy = oy / out\n      } else if (qx > qy) {\n        gx = 1\n        gy = 0\n      } else {\n        gx = 0\n        gy = 1\n      }\n      gx *= Math.sign(px) || 1\n      gy *= Math.sign(py) || 1\n      const i = (y * w + x) * 2\n      field[i] = -m * gx // inward = minus the outward normal\n      field[i + 1] = -m * gy\n      max = Math.max(max, Math.abs(field[i]), Math.abs(field[i + 1]))\n    }\n  }\n  max = max || 1\n  for (let i = 0; i < w * h; i++) {\n    img.data[i * 4] = Math.round(128 + (field[i * 2] / max) * 127)\n    img.data[i * 4 + 1] = Math.round(128 + (field[i * 2 + 1] / max) * 127)\n    img.data[i * 4 + 2] = Math.round(mask[i] * 255)\n    img.data[i * 4 + 3] = 255\n  }\n  ctx.putImageData(img, 0, 0)\n  return c.toDataURL(\"image/png\")\n}\n\nfunction canRefract(): boolean {\n  const brands = (navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } }).userAgentData?.brands\n  if (!brands?.some((b) => b.brand === \"Chromium\")) return false\n  const m = (q: string) => window.matchMedia(q).matches\n  return !(m(\"(prefers-reduced-transparency: reduce)\") || m(\"(prefers-contrast: more)\") || m(\"(forced-colors: active)\"))\n}\n\nexport function GlassDefs() {\n  const ref = React.useRef<SVGSVGElement>(null)\n  React.useEffect(() => {\n    const root = document.documentElement\n    const svg = ref.current\n    if (!svg) return\n    let painted = false\n    const sync = () => {\n      const on = root.dataset.style === \"glass\" && canRefract()\n      if (on && !painted) {\n        painted = true\n        for (const s of GLASS_SPECS) {\n          const href = paintMap(s)\n          for (const img of svg.querySelectorAll(`feImage[data-map=\"${s.id}\"]`)) img.setAttribute(\"href\", href)\n        }\n      }\n      if (on) root.dataset.refract = \"1\"\n      else delete root.dataset.refract\n    }\n    sync()\n    const mo = new MutationObserver(sync)\n    mo.observe(root, { attributes: true, attributeFilter: [\"data-style\"] })\n    const queries = [\"(prefers-reduced-transparency: reduce)\", \"(prefers-contrast: more)\", \"(forced-colors: active)\"].map((q) => window.matchMedia(q))\n    for (const q of queries) q.addEventListener(\"change\", sync)\n    return () => {\n      mo.disconnect()\n      for (const q of queries) q.removeEventListener(\"change\", sync)\n      delete root.dataset.refract\n    }\n  }, [])\n\n  return (\n    <svg ref={ref} aria-hidden=\"true\" focusable=\"false\" width=\"0\" height=\"0\" style={{ position: \"fixed\", left: 0, top: 0, pointerEvents: \"none\" }}>\n      <defs>\n        {GLASS_SPECS.flatMap((s) => ([\"l\", \"d\"] as const).map((m) => [s, m] as const)).map(([s, m]) => (\n          <filter key={`${s.id}-${m}`} id={`pane-glass-${s.id}-${m}`} filterUnits=\"objectBoundingBox\" x=\"0\" y=\"0\" width=\"1\" height=\"1\" colorInterpolationFilters=\"sRGB\">\n            <feImage data-map={s.id} preserveAspectRatio=\"none\" result=\"map\" />\n            {/* The rim mask lives in the map's blue channel: move it to alpha. */}\n            <feColorMatrix in=\"map\" type=\"matrix\" values=\"0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0\" result=\"mask\" />\n            <feGaussianBlur in=\"SourceGraphic\" stdDeviation={s.soft} result=\"soft\" />\n            {/* Chromatic fringe: red, green and blue bend by different amounts (dispersion +/-8%), so the rim splits light like a prism. */}\n            <feDisplacementMap in=\"SourceGraphic\" in2=\"map\" scale={s.scale * (1 + s.dispersion)} xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"dR\" />\n            <feColorMatrix in=\"dR\" type=\"matrix\" values=\"1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0\" result=\"cR\" />\n            <feDisplacementMap in=\"SourceGraphic\" in2=\"map\" scale={s.scale} xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"dG\" />\n            <feColorMatrix in=\"dG\" type=\"matrix\" values=\"0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0\" result=\"cG\" />\n            <feDisplacementMap in=\"SourceGraphic\" in2=\"map\" scale={s.scale * (1 - s.dispersion)} xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"dB\" />\n            <feColorMatrix in=\"dB\" type=\"matrix\" values=\"0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0\" result=\"cB\" />\n            <feComposite in=\"cR\" in2=\"cG\" operator=\"arithmetic\" k1=\"0\" k2=\"1\" k3=\"1\" k4=\"0\" result=\"cRG\" />\n            <feComposite in=\"cRG\" in2=\"cB\" operator=\"arithmetic\" k1=\"0\" k2=\"1\" k3=\"1\" k4=\"0\" result=\"lens\" />\n            <feGaussianBlur in=\"lens\" stdDeviation=\"1.5\" result=\"lensSoft\" />\n            {/* The rim also carries more colour and a different tone than the centre – lighter on dark glass, a touch deeper on light\n                glass – so the bevel reads even over a smooth backdrop. One filter per colour scheme (a filter cannot read CSS variables). */}\n            <feColorMatrix in=\"lensSoft\" type=\"saturate\" values={m === \"l\" ? \"2.2\" : \"1.5\"} result=\"lensSat\" />\n            <feComponentTransfer in=\"lensSat\" result=\"lensLit\">\n              <feFuncR type=\"linear\" slope={m === \"l\" ? 0.8 : 1.1} intercept={m === \"l\" ? 0 : 0.045} />\n              <feFuncG type=\"linear\" slope={m === \"l\" ? 0.8 : 1.1} intercept={m === \"l\" ? 0 : 0.045} />\n              <feFuncB type=\"linear\" slope={m === \"l\" ? 0.8 : 1.1} intercept={m === \"l\" ? 0 : 0.045} />\n            </feComponentTransfer>\n            <feComposite in=\"lensLit\" in2=\"mask\" operator=\"in\" result=\"rim\" />\n            <feComposite in=\"soft\" in2=\"mask\" operator=\"out\" result=\"core\" />\n            <feComposite in=\"rim\" in2=\"core\" operator=\"arithmetic\" k1=\"0\" k2=\"1\" k3=\"1\" k4=\"0\" />\n          </filter>\n        ))}\n      </defs>\n    </svg>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/glass-defs.tsx"
+    }
+  ],
+  "css": {
+    "html[data-style=\"glass\"]": {
+      "--pane-ink": "#0a0e1a",
+      "--pane-accent": "#0060e2",
+      "--pane-solid": "#fff",
+      "--pane-glint": "rgb(255 255 255 / .95)",
+      "--pane-shadow": "inset 0 0 0 .5px rgb(255 255 255 / .7), 0 0 0 .5px rgb(30 40 90 / .11), 0 1px 3px rgb(30 40 90 / .08)",
+      "--pane-card": "inset 0 0 0 1px rgb(255 255 255 / .4), inset 1.5px 1.5px 0 -.5px rgb(255 255 255 / 1), inset -1.5px -1.5px 0 -.5px rgb(255 255 255 / .55), inset 5px 5px 12px -5px rgb(255 255 255 / .85), inset -5px -5px 12px -5px rgb(255 255 255 / .4), inset 0 0 26px -6px rgb(255 255 255 / .22), inset 3px 3px 0 -2px rgb(255 255 255 / .35), inset -3px -3px 0 -2px rgb(255 255 255 / .18), 0 0 0 .5px rgb(30 40 90 / .14), 0 2px 6px rgb(30 40 90 / .1), 0 18px 44px -14px rgb(30 40 100 / .36)",
+      "--pane-pop": "inset 0 0 0 1px rgb(255 255 255 / .46), inset 2px 2px 0 -.5px rgb(255 255 255 / 1), inset -2px -2px 0 -.5px rgb(255 255 255 / .62), inset 7px 7px 14px -6px rgb(255 255 255 / .9), inset -7px -7px 14px -6px rgb(255 255 255 / .45), inset 0 0 32px -6px rgb(255 255 255 / .26), inset 3px 3px 0 -2px rgb(255 255 255 / .38), inset -3px -3px 0 -2px rgb(255 255 255 / .2), 0 0 0 .5px rgb(30 40 90 / .16), 0 3px 8px rgb(30 40 90 / .1), 0 26px 56px -14px rgb(30 40 100 / .42)",
+      "--pane-tint": "rgb(255 255 255 / .95)",
+      "--pane-tint-float": "rgb(255 255 255 / .97)",
+      "--pane-tint-nested": "rgb(255 255 255 / .95)",
+      "--pane-tint-over": "rgb(255 255 255 / .97)",
+      "--pane-sheen": "none",
+      "--pane-t1": "color-mix(in oklab, var(--pane-ink) 96%, transparent)",
+      "--pane-t2": "color-mix(in oklab, var(--pane-ink) 84%, transparent)",
+      "--pane-t3": "color-mix(in oklab, var(--pane-ink) 72%, transparent)",
+      "--pane-t4": "color-mix(in oklab, var(--pane-ink) 58%, transparent)",
+      "--pane-font": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, ui-sans-serif, system-ui, sans-serif",
+      "--pane-ease": "cubic-bezier(.22, 1, .36, 1)"
+    },
+    "html[data-style=\"glass\"].dark": {
+      "--pane-ink": "#fff",
+      "--pane-accent": "#4d8dff",
+      "--pane-solid": "#222227",
+      "--pane-glint": "rgb(255 255 255 / .9)",
+      "--pane-shadow": "inset 0 0 0 .5px rgb(255 255 255 / .16), 0 0 0 .5px rgb(0 0 0 / .5), 0 1px 3px rgb(0 0 0 / .4)",
+      "--pane-card": "inset 0 0 0 1px rgb(255 255 255 / .14), inset 1.5px 1.5px 0 -.5px rgb(255 255 255 / .62), inset -1.5px -1.5px 0 -.5px rgb(255 255 255 / .24), inset 5px 5px 12px -5px rgb(255 255 255 / .3), inset -5px -5px 12px -5px rgb(255 255 255 / .12), inset 0 0 26px -8px rgb(255 255 255 / .08), inset 3px 3px 0 -2px rgb(255 255 255 / .2), inset -3px -3px 0 -2px rgb(255 255 255 / .1), 0 0 0 .5px rgb(0 0 0 / .6), 0 2px 6px rgb(0 0 0 / .3), 0 20px 46px -14px rgb(0 0 0 / .7)",
+      "--pane-pop": "inset 0 0 0 1px rgb(255 255 255 / .18), inset 2px 2px 0 -.5px rgb(255 255 255 / .7), inset -2px -2px 0 -.5px rgb(255 255 255 / .28), inset 7px 7px 14px -6px rgb(255 255 255 / .34), inset -7px -7px 14px -6px rgb(255 255 255 / .14), inset 0 0 32px -8px rgb(255 255 255 / .09), inset 3px 3px 0 -2px rgb(255 255 255 / .22), inset -3px -3px 0 -2px rgb(255 255 255 / .11), 0 0 0 .5px rgb(0 0 0 / .65), 0 3px 8px rgb(0 0 0 / .35), 0 28px 58px -14px rgb(0 0 0 / .78)",
+      "--pane-tint": "rgb(32 32 38 / .96)",
+      "--pane-tint-float": "rgb(38 38 45 / .97)",
+      "--pane-tint-nested": "rgb(34 34 40 / .96)",
+      "--pane-tint-over": "rgb(38 38 45 / .97)",
+      "--pane-sheen": "none",
+      "--pane-t1": "color-mix(in oklab, var(--pane-ink) 96%, transparent)",
+      "--pane-t2": "color-mix(in oklab, var(--pane-ink) 80%, transparent)",
+      "--pane-t3": "color-mix(in oklab, var(--pane-ink) 68%, transparent)",
+      "--pane-t4": "color-mix(in oklab, var(--pane-ink) 54%, transparent)",
+      "--pane-font": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, ui-sans-serif, system-ui, sans-serif",
+      "--pane-ease": "cubic-bezier(.22, 1, .36, 1)"
+    },
+    "@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))": {
+      "html[data-style=\"glass\"]": {
+        "--pane-ink": "#0a0e1a",
+        "--pane-accent": "#0060e2",
+        "--pane-solid": "#fff",
+        "--pane-glint": "rgb(255 255 255 / .95)",
+        "--pane-shadow": "inset 0 0 0 .5px rgb(255 255 255 / .7), 0 0 0 .5px rgb(30 40 90 / .11), 0 1px 3px rgb(30 40 90 / .08)",
+        "--pane-card": "inset 0 0 0 1px rgb(255 255 255 / .4), inset 1.5px 1.5px 0 -.5px rgb(255 255 255 / 1), inset -1.5px -1.5px 0 -.5px rgb(255 255 255 / .55), inset 5px 5px 12px -5px rgb(255 255 255 / .85), inset -5px -5px 12px -5px rgb(255 255 255 / .4), inset 0 0 26px -6px rgb(255 255 255 / .22), inset 3px 3px 0 -2px rgb(255 255 255 / .35), inset -3px -3px 0 -2px rgb(255 255 255 / .18), 0 0 0 .5px rgb(30 40 90 / .14), 0 2px 6px rgb(30 40 90 / .1), 0 18px 44px -14px rgb(30 40 100 / .36)",
+        "--pane-pop": "inset 0 0 0 1px rgb(255 255 255 / .46), inset 2px 2px 0 -.5px rgb(255 255 255 / 1), inset -2px -2px 0 -.5px rgb(255 255 255 / .62), inset 7px 7px 14px -6px rgb(255 255 255 / .9), inset -7px -7px 14px -6px rgb(255 255 255 / .45), inset 0 0 32px -6px rgb(255 255 255 / .26), inset 3px 3px 0 -2px rgb(255 255 255 / .38), inset -3px -3px 0 -2px rgb(255 255 255 / .2), 0 0 0 .5px rgb(30 40 90 / .16), 0 3px 8px rgb(30 40 90 / .1), 0 26px 56px -14px rgb(30 40 100 / .42)",
+        "--pane-tint": "rgb(255 255 255 / .40)",
+        "--pane-tint-float": "rgb(255 255 255 / .38)",
+        "--pane-tint-nested": "rgb(255 255 255 / .76)",
+        "--pane-tint-over": "rgb(255 255 255 / .94)",
+        "--pane-sheen": "linear-gradient(135deg, rgb(255 255 255 / .55) 0%, rgb(255 255 255 / .1) 30%, rgb(255 255 255 / 0) 56%, rgb(255 255 255 / .28) 100%)",
+        "--pane-t1": "color-mix(in oklab, var(--pane-ink) 96%, transparent)",
+        "--pane-t2": "color-mix(in oklab, var(--pane-ink) 84%, transparent)",
+        "--pane-t3": "color-mix(in oklab, var(--pane-ink) 72%, transparent)",
+        "--pane-t4": "color-mix(in oklab, var(--pane-ink) 58%, transparent)"
+      },
+      "html[data-style=\"glass\"].dark": {
+        "--pane-ink": "#fff",
+        "--pane-accent": "#4d8dff",
+        "--pane-solid": "#222227",
+        "--pane-glint": "rgb(255 255 255 / .9)",
+        "--pane-shadow": "inset 0 0 0 .5px rgb(255 255 255 / .16), 0 0 0 .5px rgb(0 0 0 / .5), 0 1px 3px rgb(0 0 0 / .4)",
+        "--pane-card": "inset 0 0 0 1px rgb(255 255 255 / .14), inset 1.5px 1.5px 0 -.5px rgb(255 255 255 / .62), inset -1.5px -1.5px 0 -.5px rgb(255 255 255 / .24), inset 5px 5px 12px -5px rgb(255 255 255 / .3), inset -5px -5px 12px -5px rgb(255 255 255 / .12), inset 0 0 26px -8px rgb(255 255 255 / .08), inset 3px 3px 0 -2px rgb(255 255 255 / .2), inset -3px -3px 0 -2px rgb(255 255 255 / .1), 0 0 0 .5px rgb(0 0 0 / .6), 0 2px 6px rgb(0 0 0 / .3), 0 20px 46px -14px rgb(0 0 0 / .7)",
+        "--pane-pop": "inset 0 0 0 1px rgb(255 255 255 / .18), inset 2px 2px 0 -.5px rgb(255 255 255 / .7), inset -2px -2px 0 -.5px rgb(255 255 255 / .28), inset 7px 7px 14px -6px rgb(255 255 255 / .34), inset -7px -7px 14px -6px rgb(255 255 255 / .14), inset 0 0 32px -8px rgb(255 255 255 / .09), inset 3px 3px 0 -2px rgb(255 255 255 / .22), inset -3px -3px 0 -2px rgb(255 255 255 / .11), 0 0 0 .5px rgb(0 0 0 / .65), 0 3px 8px rgb(0 0 0 / .35), 0 28px 58px -14px rgb(0 0 0 / .78)",
+        "--pane-tint": "rgb(20 20 28 / .48)",
+        "--pane-tint-float": "rgb(22 22 30 / .46)",
+        "--pane-tint-nested": "rgb(22 22 30 / .84)",
+        "--pane-tint-over": "rgb(28 28 36 / .95)",
+        "--pane-sheen": "linear-gradient(135deg, rgb(255 255 255 / .16) 0%, rgb(255 255 255 / .03) 32%, rgb(255 255 255 / 0) 58%, rgb(255 255 255 / .07) 100%)",
+        "--pane-t1": "color-mix(in oklab, var(--pane-ink) 96%, transparent)",
+        "--pane-t2": "color-mix(in oklab, var(--pane-ink) 80%, transparent)",
+        "--pane-t3": "color-mix(in oklab, var(--pane-ink) 68%, transparent)",
+        "--pane-t4": "color-mix(in oklab, var(--pane-ink) 54%, transparent)"
+      },
+      "html[data-style=\"glass\"][data-refract]": {
+        "--pane-tint": "rgb(255 255 255 / .24)",
+        "--pane-tint-float": "rgb(255 255 255 / .22)",
+        "--pane-sheen": "linear-gradient(135deg, rgb(255 255 255 / .4) 0%, rgb(255 255 255 / .06) 30%, rgb(255 255 255 / 0) 56%, rgb(255 255 255 / .18) 100%)"
+      },
+      "html[data-style=\"glass\"].dark[data-refract]": {
+        "--pane-tint": "rgb(20 20 24 / .32)",
+        "--pane-tint-float": "rgb(22 22 26 / .3)",
+        "--pane-sheen": "linear-gradient(135deg, rgb(255 255 255 / .12) 0%, rgb(255 255 255 / .02) 32%, rgb(255 255 255 / 0) 58%, rgb(255 255 255 / .05) 100%)"
+      }
+    },
+    "@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)": {
+      "html[data-style=\"glass\"]": {
+        "--pane-ink": "#0a0e1a",
+        "--pane-accent": "#0060e2",
+        "--pane-solid": "#fff",
+        "--pane-glint": "rgb(255 255 255 / .95)",
+        "--pane-shadow": "inset 0 0 0 .5px rgb(255 255 255 / .7), 0 0 0 .5px rgb(30 40 90 / .11), 0 1px 3px rgb(30 40 90 / .08)",
+        "--pane-card": "inset 0 0 0 1px rgb(255 255 255 / .4), inset 1.5px 1.5px 0 -.5px rgb(255 255 255 / 1), inset -1.5px -1.5px 0 -.5px rgb(255 255 255 / .55), inset 5px 5px 12px -5px rgb(255 255 255 / .85), inset -5px -5px 12px -5px rgb(255 255 255 / .4), inset 0 0 26px -6px rgb(255 255 255 / .22), inset 3px 3px 0 -2px rgb(255 255 255 / .35), inset -3px -3px 0 -2px rgb(255 255 255 / .18), 0 0 0 .5px rgb(30 40 90 / .14), 0 2px 6px rgb(30 40 90 / .1), 0 18px 44px -14px rgb(30 40 100 / .36)",
+        "--pane-pop": "inset 0 0 0 1px rgb(255 255 255 / .46), inset 2px 2px 0 -.5px rgb(255 255 255 / 1), inset -2px -2px 0 -.5px rgb(255 255 255 / .62), inset 7px 7px 14px -6px rgb(255 255 255 / .9), inset -7px -7px 14px -6px rgb(255 255 255 / .45), inset 0 0 32px -6px rgb(255 255 255 / .26), inset 3px 3px 0 -2px rgb(255 255 255 / .38), inset -3px -3px 0 -2px rgb(255 255 255 / .2), 0 0 0 .5px rgb(30 40 90 / .16), 0 3px 8px rgb(30 40 90 / .1), 0 26px 56px -14px rgb(30 40 100 / .42)",
+        "--pane-tint": "rgb(255 255 255 / .95)",
+        "--pane-tint-float": "rgb(255 255 255 / .97)",
+        "--pane-tint-nested": "rgb(255 255 255 / .95)",
+        "--pane-tint-over": "rgb(255 255 255 / .97)",
+        "--pane-sheen": "none",
+        "--pane-t1": "color-mix(in oklab, var(--pane-ink) 96%, transparent)",
+        "--pane-t2": "color-mix(in oklab, var(--pane-ink) 84%, transparent)",
+        "--pane-t3": "color-mix(in oklab, var(--pane-ink) 72%, transparent)",
+        "--pane-t4": "color-mix(in oklab, var(--pane-ink) 58%, transparent)"
+      },
+      "html[data-style=\"glass\"].dark": {
+        "--pane-ink": "#fff",
+        "--pane-accent": "#4d8dff",
+        "--pane-solid": "#222227",
+        "--pane-glint": "rgb(255 255 255 / .9)",
+        "--pane-shadow": "inset 0 0 0 .5px rgb(255 255 255 / .16), 0 0 0 .5px rgb(0 0 0 / .5), 0 1px 3px rgb(0 0 0 / .4)",
+        "--pane-card": "inset 0 0 0 1px rgb(255 255 255 / .14), inset 1.5px 1.5px 0 -.5px rgb(255 255 255 / .62), inset -1.5px -1.5px 0 -.5px rgb(255 255 255 / .24), inset 5px 5px 12px -5px rgb(255 255 255 / .3), inset -5px -5px 12px -5px rgb(255 255 255 / .12), inset 0 0 26px -8px rgb(255 255 255 / .08), inset 3px 3px 0 -2px rgb(255 255 255 / .2), inset -3px -3px 0 -2px rgb(255 255 255 / .1), 0 0 0 .5px rgb(0 0 0 / .6), 0 2px 6px rgb(0 0 0 / .3), 0 20px 46px -14px rgb(0 0 0 / .7)",
+        "--pane-pop": "inset 0 0 0 1px rgb(255 255 255 / .18), inset 2px 2px 0 -.5px rgb(255 255 255 / .7), inset -2px -2px 0 -.5px rgb(255 255 255 / .28), inset 7px 7px 14px -6px rgb(255 255 255 / .34), inset -7px -7px 14px -6px rgb(255 255 255 / .14), inset 0 0 32px -8px rgb(255 255 255 / .09), inset 3px 3px 0 -2px rgb(255 255 255 / .22), inset -3px -3px 0 -2px rgb(255 255 255 / .11), 0 0 0 .5px rgb(0 0 0 / .65), 0 3px 8px rgb(0 0 0 / .35), 0 28px 58px -14px rgb(0 0 0 / .78)",
+        "--pane-tint": "rgb(32 32 38 / .96)",
+        "--pane-tint-float": "rgb(38 38 45 / .97)",
+        "--pane-tint-nested": "rgb(34 34 40 / .96)",
+        "--pane-tint-over": "rgb(38 38 45 / .97)",
+        "--pane-sheen": "none",
+        "--pane-t1": "color-mix(in oklab, var(--pane-ink) 96%, transparent)",
+        "--pane-t2": "color-mix(in oklab, var(--pane-ink) 80%, transparent)",
+        "--pane-t3": "color-mix(in oklab, var(--pane-ink) 68%, transparent)",
+        "--pane-t4": "color-mix(in oklab, var(--pane-ink) 54%, transparent)"
+      }
+    }
+  },
+  "type": "registry:item"
+}

@@ -1,30 +1,5 @@
 "use client"
 
-/**
- * Landing Audience – the "who it is for" section of a landing page.
- *
- * A two-line heading (the second line muted) with an optional side note, then one card per audience, side by
- * side: a small label ("For support agents"), an optional one-line promise, up to four ticked points and a
- * link. The cards are quiet surfaces inside one shared hairline frame, divided by a single rule rather than
- * floating apart, and they stack on narrow containers (two cards from 640px, three from 900px of the
- * section's own width). `highlight` gives one card the accent hairline and nothing more. The heading, note
- * and frame rise in once when the section scrolls into view, then each card's contents follow.
- *
- * ```tsx
- * <LandingAudience
- *   title="One queue,"
- *   titleMuted="two ways to work in it."
- *   audiences={[
- *     { label: "For support agents", points: ["Every ticket opens with a draft."], link: { label: "Start free", href: "/start" } },
- *     { label: "For support leads", points: ["The whole queue at a glance."], link: { label: "See the team plan", href: "/team" } },
- *   ]}
- *   highlight={0}
- * />
- * ```
- *
- * Content is plain data (`DEFAULT_LANDING_AUDIENCE`), so a page builder can edit and save it as JSON.
- */
-
 import * as React from "react"
 import { Check, ChevronRight } from "lucide-react"
 
@@ -122,7 +97,7 @@ const CSS = `
   width: 100%;
   container: lau / inline-size;
   font-size: 14px; line-height: 22px;
-  font-family: var(--lau-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--lau-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--lau-t1);
   text-align: left;
   -webkit-font-smoothing: antialiased;
@@ -311,6 +286,30 @@ type Heading = "h1" | "h2" | "h3" | "h4" | "h5"
 
 const step = (i: number) => ({ "--i": i }) as React.CSSProperties
 
+/**
+ * Landing Audience – the "who it is for" section of a landing page.
+ *
+ * A two-line heading (the second line muted) with an optional side note, then one card per audience, side by
+ * side: a small label ("For support agents"), an optional one-line promise, up to four ticked points and a
+ * link. The cards are quiet surfaces inside one shared hairline frame, divided by a single rule rather than
+ * floating apart, and they stack on narrow containers (two cards from 640px, three from 900px of the
+ * section's own width). `highlight` gives one card the accent hairline and nothing more. The heading, note
+ * and frame rise in once when the section scrolls into view, then each card's contents follow.
+ *
+ * ```tsx
+ * <LandingAudience
+ *   title="One queue,"
+ *   titleMuted="two ways to work in it."
+ *   audiences={[
+ *     { label: "For support agents", points: ["Every ticket opens with a draft."], link: { label: "Start free", href: "/start" } },
+ *     { label: "For support leads", points: ["The whole queue at a glance."], link: { label: "See the team plan", href: "/team" } },
+ *   ]}
+ *   highlight={0}
+ * />
+ * ```
+ *
+ * Content is plain data (`DEFAULT_LANDING_AUDIENCE`), so a page builder can edit and save it as JSON.
+ */
 export function LandingAudience({
   title = DEFAULT_LANDING_AUDIENCE.title,
   titleMuted = DEFAULT_LANDING_AUDIENCE.titleMuted,

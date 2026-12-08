@@ -61,7 +61,7 @@ const CSS = `
   --tb-line: color-mix(in oklab, var(--tb-ink) 16%, transparent);
   --tb-speed: 1; --tb-scale: 1;
   position: relative; width: 100%; max-width: ${W}px; aspect-ratio: ${W} / ${H};
-  font-family: var(--tb-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--tb-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px; line-height: 18px; color: var(--tb-t1); -webkit-font-smoothing: antialiased;
 }
 :is(.dark, [data-theme="dark"]) .tb { --tb-ink: #fff; --tb-surface: #19191d; --tb-dot: #a3b2dc; }

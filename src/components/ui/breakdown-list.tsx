@@ -1,30 +1,5 @@
 "use client"
 
-/**
- * Breakdown List – how a total splits into parts, and which parts are biggest.
- *
- * One share bar and one ranked list that are the same thing seen twice. The total sits on top in large type with its
- * unit ("$1,108 this week"); under it one thin bar split into segments by share, in steps of ink (no rainbow), with an
- * optional marker for a limit; under that the ranked rows (name, a hairline bar against the largest row, value and
- * share). Pointing at or focusing a row gives it and its segment the accent, dims the rest and rewrites the line under
- * the total as a sentence ("Nova 2 Pro: $612, 55% of the total"); pointing at a segment does the same to its row.
- * Rows past `max` fold into "5 more · $54", which opens in place. When the data changes, rows glide to their new rank and
- * bars and numbers settle to their new values once.
- *
- * ```tsx
- * <BreakdownList title="Cost by model" unit="this week" format="currency"
- *   items={[{ id: "nova", label: "Nova 2 Pro", value: 612 }, { id: "sage", label: "Sage Mini", value: 198 }]}
- *   limit={{ value: 1500, label: "budget" }} />
- *
- * // A context window: `total` is the window, so the unused space is an empty remainder.
- * <BreakdownList title="Context window" format="tokens" total={200_000} unit="of 200k tokens" shareOf="the window"
- *   limit={{ value: 160_000, label: "compaction point" }} items={parts} />
- * ```
- *
- * Keyboard: the list is one Tab stop; arrow keys move between rows (and the fold), Home and End jump, Enter or Space
- * opens the fold or calls `onSelect`, Escape clears the highlight or closes the fold.
- */
-
 import * as React from "react"
 import { ChevronDown } from "lucide-react"
 
@@ -113,7 +88,7 @@ const CSS = `
   --bkl-ease: cubic-bezier(.22, 1, .36, 1);
   --bkl-r: 22px;
   position: relative; container-type: inline-size; width: 100%; max-width: 480px;
-  font: 13px/20px var(--bkl-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--bkl-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--bkl-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .bkl {
@@ -339,6 +314,30 @@ type Seg = Part & { s: number; e: number }
 /*                                BreakdownList                               */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Breakdown List – how a total splits into parts, and which parts are biggest.
+ *
+ * One share bar and one ranked list that are the same thing seen twice. The total sits on top in large type with its
+ * unit ("$1,108 this week"); under it one thin bar split into segments by share, in steps of ink (no rainbow), with an
+ * optional marker for a limit; under that the ranked rows (name, a hairline bar against the largest row, value and
+ * share). Pointing at or focusing a row gives it and its segment the accent, dims the rest and rewrites the line under
+ * the total as a sentence ("Nova 2 Pro: $612, 55% of the total"); pointing at a segment does the same to its row.
+ * Rows past `max` fold into "5 more · $54", which opens in place. When the data changes, rows glide to their new rank and
+ * bars and numbers settle to their new values once.
+ *
+ * ```tsx
+ * <BreakdownList title="Cost by model" unit="this week" format="currency"
+ *   items={[{ id: "nova", label: "Nova 2 Pro", value: 612 }, { id: "sage", label: "Sage Mini", value: 198 }]}
+ *   limit={{ value: 1500, label: "budget" }} />
+ *
+ * // A context window: `total` is the window, so the unused space is an empty remainder.
+ * <BreakdownList title="Context window" format="tokens" total={200_000} unit="of 200k tokens" shareOf="the window"
+ *   limit={{ value: 160_000, label: "compaction point" }} items={parts} />
+ * ```
+ *
+ * Keyboard: the list is one Tab stop; arrow keys move between rows (and the fold), Home and End jump, Enter or Space
+ * opens the fold or calls `onSelect`, Escape clears the highlight or closes the fold.
+ */
 export function BreakdownList(props: BreakdownListProps) {
   const bare = props.items === undefined
   const {

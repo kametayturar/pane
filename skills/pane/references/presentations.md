@@ -1,8 +1,8 @@
 # Presentations – the consulting deck playbook
 
 How the owner builds a strategy deck: one message per page, one focal point, a strict grid, calm and high contrast.
-The style comes from his own deck design system (`deck-prompt.md` in his consulting track: a five-year growth
-strategy for a senior client, 15 minutes). Use invented companies (Northwind, Harbor & Finch), never a real client.
+The style comes from his own deck design system, built for a five-year growth strategy shown to a senior client in
+15 minutes. Use invented companies (Northwind, Harbor & Finch), never a real client.
 
 ## The slide system (shared by every Pane slide piece)
 
@@ -20,9 +20,27 @@ strategy for a senior client, 15 minutes). Use invented companies (Northwind, Ha
   left and the page number right.
 - **Cards only for separate objects**: hairline white cards, light grey cards, pale tint cards for sequences, one
   dark banner for the governing message. No gradients, no drop shadows, no stock images, no logos.
-- **Pieces**: `slide-cover`, `slide-agenda`, `slide-exec-summary`, `slide-chart`, `slide-waterfall`, `slide-matrix`, `slide-table`,
-  `slide-roadmap`, `slide-closing`, presented by `slide-deck`. Each exports its props type and `DEFAULT_<NAME>`, takes
-  all words as plain data, and accepts `section`, `sections`, `takeaway`, `source`, `page`.
+- **Pieces**: `slide-cover`, `slide-agenda`, `slide-exec-summary`, `slide-issue-tree`, `slide-chart`, `slide-waterfall`,
+  `slide-matrix`, `slide-table`, `slide-options`, `slide-roadmap`, `slide-workplan`, `slide-scorecard`, `slide-closing`,
+  presented by `slide-deck`. Each exports its props type and `DEFAULT_<NAME>`, takes all words as plain data, and
+  accepts the shared chrome props below. Usage notes sit in the JSDoc above each exported component.
+
+## Shared chrome props (every slide piece)
+
+| Prop | Type | What it does |
+| --- | --- | --- |
+| `title` | `string` | The action title. Cover also takes `string[]` (one line each); agenda treats it as `heading` |
+| `titleKey` | `string` | A phrase inside `title` set in the accent (cover: replaces the last-line accent) |
+| `takeaway` | `string \| { text, accent? }` | The takeaway bar; `accent` is a phrase inside `text` set in the accent |
+| `takeawayKey` | `string` | Same as `accent`, for a plain-string `takeaway`; wins if both are given |
+| `section` | `string` | The active section, by label (`"B Growth levers"`) or letter (`"B"`); on the agenda it lights that row |
+| `sections` | `string[]` | Labels for the pill tracker; `[]` hides it |
+| `source` | `string` | Footer source line, left |
+| `page` | `number \| string` | Footer page number, right |
+| `animate` | `boolean` | Build once on first view (default `true`); `false`, reduced motion or a `[data-slide-still]` ancestor show the finished page |
+
+A prop given replaces its default; giving `title` or `takeaway` also drops the default key phrase. Cover, agenda and
+closing are full-bleed pages: they accept every prop but draw only the title, key phrase and page they have room for.
 
 ## Action titles
 
@@ -56,20 +74,37 @@ How to write one:
 | Page | Use it for | Pane piece |
 | --- | --- | --- |
 | Cover | Title as three lines (last in the accent), kicker, two chips (status, month), abstract hero graphic in rings | `slide-cover` |
-| Agenda | Four lettered sections A–D and Q&A; with `active` it becomes each section's divider | `slide-agenda` |
+| Agenda | Four lettered sections A–D and Q&A; with `section` (or `active`) it becomes each section's divider | `slide-agenda` |
+| Issue tree | The key question split into 2–4 sub-questions and their hypotheses, each supported, open or rejected | `slide-issue-tree` |
 | Executive summary | The whole talk on one page, in SCQ form (below) | `slide-exec-summary` |
 | Status quo charts | Where the client stands: growth by year, concentration tiles, peers against the market | `slide-chart` |
 | Waterfall bridge | How today's number becomes the target, lever by lever; optional scenario lines | `slide-waterfall` |
 | 2×2 matrix | Choosing where to play (demand against supply, value against effort); dots plus one highlighted quadrant | `slide-matrix` |
 | Comparison table | Options or channels against criteria, with rating dots, one highlighted row, guardrails below | `slide-table` |
+| Options | Three strategic options side by side, rated on the same criteria, the recommended one ringed, a banner with why | `slide-options` |
 | Roadmap | Phases with gates, the investment, and the decisions needed now in a dark block | `slide-roadmap` |
+| Work plan | A Gantt of 4–8 workstreams with owners, milestones, a today line and one critical path | `slide-workplan` |
 | Risks table | Risk, early-warning metric, response; a guardrail strip under it | `slide-table` |
 | Closing | "Thank you" and "Questions", the cover's graphic cropped at the edge | `slide-closing` |
+| Scorecard (appendix) | 4–6 KPIs with value, target, trend, status by shape and the response; for a steering committee | `slide-scorecard` |
 
 **Executive summary with SCQ**: the action title states the answer; a dark banner carries the governing thought
 with its key phrase in the accent; three cards set it up as Situation (the stable facts), Complication (what changed
 or what threatens it) and Question (what the client must decide); three big numerals give today, the target and the
 growth a year; a short list of key lines points to the pages that prove each claim. Answer first, evidence after.
+
+**Issue tree, options, work plan, scorecard** (the working pages around the answer):
+- *Issue tree*: right after the agenda. The key question sits in the dark block; each sub-question gets at most three
+  hypotheses, each with a status shown as a shape and a word (dot supported, ring open, cross rejected), never a
+  coloured pill. Highlight the one branch the plan hinges on, and let the takeaway say how it will be settled.
+- *Options*: before the roadmap. Exactly three real options, the same 3–4 criteria in the same order (more dots is
+  always better), cost and impact under each. Only the recommended card changes: an accent ring and the plain word
+  "Recommended". The banner says why in one sentence.
+- *Work plan*: after the roadmap, for the first phase. Rows are workstreams, not tasks; initials on bars, a legend
+  that names the owners' roles, one critical path in the accent, milestones only where a decision or a handover
+  happens. Mark the dates as an assumption.
+- *Scorecard*: an appendix page showing how the plan will be governed. Status by shape first (dot on track, triangle
+  at risk, square off track); only off track takes the destructive tone. Every row says what is being done about it.
 
 ## Takeaway bar, sources, assumptions
 
@@ -119,8 +154,39 @@ Keys: Right/Space/PageDown next, Left/PageUp back, Home/End, `G` overview grid (
 
 - **Web deck**: compose the pieces in React as above; deploy like any page. Screenshot a slide at 1920 wide for a
   pixel-exact PNG (the canvas is 1920×1080, so a 1920px container is scale 1).
-- **Editable PowerPoint**: use the `pptx` skill. Rebuild each page natively, not as a picture: 16:9 slide, the same
-  tokens as theme colours, a PowerPoint-safe sans (Arial or Calibri on Windows and Mac), titles 28–32pt, body
-  12–14pt, numerals 44–60pt. Charts must be native and editable (waterfall as a stacked column with an invisible base,
-  matrix as a scatter, scenarios as lines), all text in real text boxes, speaker notes in the notes field, sources
-  in a footer text box. Check the export by rendering it to images and reading every page.
+- **Editable PowerPoint** (the consulting deliverable): the recipe below, proven on the Northwind deck.
+
+## Editable PowerPoint: `scripts/slides-to-pptx.mjs`
+
+```bash
+node scripts/slides-to-pptx.mjs docs/examples/northwind-deck.json output/<round>/<name>.pptx
+```
+
+- **Input** is JSON, because plain node cannot import the `DEFAULT_*` constants from `.tsx`:
+  `{ deck: { title, author, company, sections, accent? }, slides: [{ type, notes, ...props }] }`. `type` is the piece
+  name without `slide-` (`cover`, `agenda`, `exec-summary`, `chart`, `waterfall`, `matrix`, `table`, `roadmap`,
+  `closing`); the other fields are that piece's props, unchanged. The issue tree, options, work plan and scorecard
+  slides are not in the script yet: build those pages by hand in PowerPoint or ship them in the web deck. An agenda with `active` is a divider;
+  `deck.sections` feeds every pill tracker; `page: "auto"` uses PowerPoint's slide-number field. Copy
+  `docs/examples/northwind-deck.json` (the whole Northwind talk) and change the words and numbers.
+- **Output**: 13.33 × 7.5 in, one to one with the 1920 canvas (144 px per inch, so a Pane size in px is half of it
+  in pt). Arial throughout (in every Mac and Windows Office). Theme colours are the slide tokens; four layouts
+  (content, cover, agenda, closing) hold the title placeholder; sections follow A–D; every slide has its notes.
+  pptxgenjs is a devDependency of the repo, never imported by a piece.
+- **Native and editable** (data in an embedded workbook, right-click Edit Data): the column/bar chart (highlight bar
+  and its label in the accent); the waterfall as a stacked column with an invisible base series plus totals,
+  largest-lever and lever series; scenarios as a line chart; the 2×2 as a scatter with one series per group and
+  per-point label sides chosen to avoid collisions; the investment split as a one-row stacked bar; the comparison as
+  a real table with rating dots as `●` runs in the accent, ink or pale grey.
+- **Placed from the same numbers, not linked**: waterfall value labels and connectors, scenario end labels and
+  chart callouts are text boxes and lines (PowerPoint cannot put stacked-bar labels past the bar end; `outEnd`
+  corrupts the file). After Edit Data, move them by hand or rerun the script. Cover and closing art are shapes.
+- **Check it**: run the pptx skill's `validate.py`, then read a picture of every page. LibreOffice is not on this
+  Mac, and PowerPoint and Keynote stop on a file-access dialog when scripted from the sandbox, so: Quick Look
+  draws text, shapes and tables (`qlmanage -t -s 1920 -o <dir> one-slide.pptx`, first slide only, so render one
+  single-slide file per page) but leaves charts blank and ignores rotated text; draw each chart from its own XML
+  on top of that image. Open the file in PowerPoint once before it goes to a client.
+- **Limits found**: wrapping is only estimated, so keep titles to two lines (about 110 characters) and table
+  cells short (the script warns when the table pushes the guardrails into the takeaway). pptxgenjs has no bullet
+  colour or per-point label colour, and writes folder entries that break OneDrive co-editing; the script's post-pass
+  fixes all three.

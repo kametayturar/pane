@@ -144,7 +144,7 @@ const CSS = `
   padding: 0 12px;
   overflow: hidden;
   color: var(--tm-text);
-  font-family: var(--tm-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--tm-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 18.571px;
   -webkit-font-smoothing: antialiased;

@@ -1,27 +1,5 @@
 "use client"
 
-/**
- * Report Tiles – one tile per area of a change, for a handoff or review page.
- *
- * Each tile shows a small before → after strip (two short values, or a tiny screenshot on either side), a mono
- * path line, a title and one or two sentences. Clicking a tile (or Enter / Space on it) opens a small centred
- * dialog with the long story: the problem before, why it happened with file references, what changed, how it was
- * checked, evidence and screenshots, and a Learn part with why this happens in general and the lesson beyond this
- * codebase. Screenshots in the dialog open full screen with their caption.
- *
- * ```tsx
- * <ReportTiles label="What changed" tiles={[{
- *   id: "retries", title: "Webhook retries", path: "api/webhooks/payments.ts",
- *   summary: "A resent webhook no longer charges twice.",
- *   before: { value: "2 charges", note: "on a provider retry" }, after: { value: "1 charge", note: "retry skipped" },
- *   detail: { problem: "…", cause: "…", change: "…", checked: "…", why: "…", lesson: "…" },
- * }]} />
- * ```
- *
- * `<ReportTiles />` with no props shows a filled-in example. Columns follow the container's width, from one at
- * 360px to four or five on a wide page; `minTileWidth` sets where they wrap.
- */
-
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { ArrowRight, X } from "lucide-react"
@@ -88,9 +66,11 @@ export type ReportTile = {
 
 export type ReportTilesProps = {
   tiles?: ReportTile[]
-  /** Names the list for screen readers, e.g. "What changed". */
+  /** The section heading above the tiles; it also names the list for screen readers. Default "What changed". */
   label?: string
-  /** Narrowest a tile may get before the grid drops a column (px). Default 236. */
+  /** Keep `label` for screen readers only, when the page already has its own heading. */
+  hideLabel?: boolean
+  /** Narrowest a tile may get before the grid drops a column (px). Default 280: three tiles fill a 1080px row. */
   minTileWidth?: number
   /** Labels for the dialog's parts, if your page uses other words. */
   labels?: Partial<Record<"problem" | "cause" | "change" | "checked" | "evidence" | "files" | "learn" | "why" | "lesson", string>>
@@ -236,7 +216,7 @@ const CSS = `
   --rpt-scrim: rgb(0 0 0 / .26);
   --rpt-ease: cubic-bezier(.22, 1, .36, 1);
   --rpt-radius: 14px; --rpt-inner: 8px; --rpt-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  font: 13px/20px var(--rpt-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--rpt-font, var(--pane-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, ui-sans-serif, system-ui, sans-serif));
   color: var(--rpt-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .rpt {
@@ -284,7 +264,8 @@ html[data-style="glass"] .rpt-tile { background-color: var(--pane-tint); backgro
 /* The grid: columns follow the container, from one at 360px up */
 .rpt-root { container-type: inline-size; width: 100%; min-width: 0 }
 .rpt-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--rpt-min, 236px)), 1fr)) }
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--rpt-min, 280px)), 1fr)) }
+.rpt-label { margin: 0 0 12px; font-size: 15px; line-height: 22px; font-weight: 500; color: var(--rpt-t1); text-wrap: balance }
 .rpt-grid > li { display: flex; min-width: 0; animation: rpt-in .5s var(--rpt-ease) backwards; animation-delay: calc(var(--i) * 45ms) }
 
 .rpt-tile { position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0; border-radius: var(--rpt-radius);
@@ -594,8 +575,32 @@ function Side({ side, kind }: { side: TileSide; kind: "before" | "after" }) {
   )
 }
 
-export function ReportTiles({ tiles = DEFAULT_REPORT_TILES, label = "What changed", minTileWidth = 236, labels, onOpen, className }: ReportTilesProps) {
+/**
+ * Report Tiles – one tile per area of a change, for a handoff or review page.
+ *
+ * Each tile shows a small before → after strip (two short values, or a tiny screenshot on either side), a mono
+ * path line, a title and one or two sentences. Clicking a tile (or Enter / Space on it) opens a small centred
+ * dialog with the long story: the problem before, why it happened with file references, what changed, how it was
+ * checked, evidence and screenshots, and a Learn part with why this happens in general and the lesson beyond this
+ * codebase. Screenshots in the dialog open full screen with their caption.
+ *
+ * ```tsx
+ * <ReportTiles label="What changed" tiles={[{
+ *   id: "retries", title: "Webhook retries", path: "api/webhooks/payments.ts",
+ *   summary: "A resent webhook no longer charges twice.",
+ *   before: { value: "2 charges", note: "on a provider retry" }, after: { value: "1 charge", note: "retry skipped" },
+ *   detail: { problem: "…", cause: "…", change: "…", checked: "…", why: "…", lesson: "…" },
+ * }]} />
+ * ```
+ *
+ * Heading: draws its own section heading from `label` (default "What changed"), which also names the list for
+ * screen readers; pass `hideLabel` when the page already has a heading. `<ReportTiles />` with no props shows a
+ * filled-in example. Columns follow the container's width, from one at 360px up; the default `minTileWidth` of
+ * 280 puts three tiles in a 1080px row.
+ */
+export function ReportTiles({ tiles = DEFAULT_REPORT_TILES, label = "What changed", hideLabel, minTileWidth = 280, labels, onOpen, className }: ReportTilesProps) {
   const [openId, setOpenId] = React.useState<string | null>(null)
+  const headId = React.useId()
   const L = { ...LABELS, ...labels }
   const tile = tiles.find((t) => t.id === openId) ?? null
 
@@ -625,7 +630,12 @@ export function ReportTiles({ tiles = DEFAULT_REPORT_TILES, label = "What change
       <style href="report-tiles" precedence="default">
         {CSS}
       </style>
-      <ul className="rpt-grid" aria-label={label}>
+      {!hideLabel && (
+        <h3 className="rpt-label" id={headId}>
+          {label}
+        </h3>
+      )}
+      <ul className="rpt-grid" aria-label={hideLabel ? label : undefined} aria-labelledby={hideLabel ? undefined : headId}>
         {tiles.map((t, i) => (
           <li key={t.id} style={{ "--i": i } as React.CSSProperties}>
             <button

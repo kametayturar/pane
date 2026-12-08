@@ -45,7 +45,7 @@ const CSS = `
   --ec-edge: #e4e7ec;
   --ec-ease: cubic-bezier(.22, .61, .36, 1);
   position: relative; width: 100%; max-width: 560px; aspect-ratio: 3 / 2; overflow: hidden;
-  font-family: var(--ec-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--ec-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .ec {

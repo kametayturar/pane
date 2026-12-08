@@ -145,7 +145,7 @@ const CSS = `
   position: relative; display: flex; width: 100%; min-width: 0; height: var(--side-panel-height, 640px); max-height: 100%;
   overflow: hidden; container-type: inline-size; border-radius: 24px; border: 1px solid var(--asp-line); background: var(--asp-surface);
   color: var(--asp-t1);
-  font-family: var(--asp-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--asp-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px; line-height: 19.6px; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .asp {

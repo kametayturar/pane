@@ -89,7 +89,7 @@ const CSS = `
   -webkit-backdrop-filter: blur(28px) saturate(1.7); backdrop-filter: blur(28px) saturate(1.7);
   background: var(--ccn-panel);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 0 0 .5px rgb(255 255 255 / .35), 0 20px 48px rgb(0 0 0 / .2), 0 3px 10px rgb(0 0 0 / .08);
-  font-family: var(--ccn-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--ccn-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px; line-height: 20px; color: var(--ccn-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .ccn {

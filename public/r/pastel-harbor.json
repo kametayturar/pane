@@ -4,7 +4,9 @@
   "title": "Pastel Harbor",
   "description": "A harbour at first light drawn in oil pastel and crayon strokes: cranes, a ferry's lamps and long reflections on the water.",
   "dependencies": [],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "https://paneui.vercel.app/r/pane-tokens.json"
+  ],
   "files": [
     {
       "path": "src/components/illustrations/pastel-harbor.tsx",

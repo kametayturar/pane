@@ -1,27 +1,5 @@
 "use client"
 
-/**
- * Landing FAQ – the questions section of a landing page.
- *
- * The heading (with an optional muted second line, a short note and a link under it) sits on the left; the
- * questions sit on the right as an accordion separated by hairlines. On narrow containers the two stack.
- * Each question is a real button with `aria-expanded` and `aria-controls` pointing at its answer region; the
- * answer opens with one eased height change (grid rows 0fr → 1fr) while the plus turns into a minus by
- * rotating its vertical stroke, and closed answers are `inert`. Arrow keys move between questions, Home and
- * End jump to the first and last. `multiple` lets several answers stay open; otherwise opening one closes the
- * rest. Answers are plain strings, and a blank line starts a new paragraph.
- *
- * ```tsx
- * <LandingFaq
- *   title="Questions teams ask."
- *   items={[{ question: "Is there a free plan?", answer: "Yes.\n\nIt stays free for one seat." }]}
- *   defaultOpen={[0]}
- * />
- * ```
- *
- * Content is plain data (`DEFAULT_LANDING_FAQ`), so a page builder can edit and save it as JSON.
- */
-
 import * as React from "react"
 import { ChevronRight } from "lucide-react"
 
@@ -128,7 +106,7 @@ const CSS = `
   width: 100%;
   container: lfq / inline-size;
   font-size: 15px; line-height: 24px;
-  font-family: var(--lfq-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--lfq-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--lfq-t1);
   text-align: left;
   -webkit-font-smoothing: antialiased;
@@ -280,6 +258,27 @@ const paragraphs = (text: string) =>
     .map((p) => p.trim())
     .filter(Boolean)
 
+/**
+ * Landing FAQ – the questions section of a landing page.
+ *
+ * The heading (with an optional muted second line, a short note and a link under it) sits on the left; the
+ * questions sit on the right as an accordion separated by hairlines. On narrow containers the two stack.
+ * Each question is a real button with `aria-expanded` and `aria-controls` pointing at its answer region; the
+ * answer opens with one eased height change (grid rows 0fr → 1fr) while the plus turns into a minus by
+ * rotating its vertical stroke, and closed answers are `inert`. Arrow keys move between questions, Home and
+ * End jump to the first and last. `multiple` lets several answers stay open; otherwise opening one closes the
+ * rest. Answers are plain strings, and a blank line starts a new paragraph.
+ *
+ * ```tsx
+ * <LandingFaq
+ *   title="Questions teams ask."
+ *   items={[{ question: "Is there a free plan?", answer: "Yes.\n\nIt stays free for one seat." }]}
+ *   defaultOpen={[0]}
+ * />
+ * ```
+ *
+ * Content is plain data (`DEFAULT_LANDING_FAQ`), so a page builder can edit and save it as JSON.
+ */
 export function LandingFaq({
   title = DEFAULT_LANDING_FAQ.title,
   titleMuted = DEFAULT_LANDING_FAQ.titleMuted,

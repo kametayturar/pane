@@ -89,7 +89,7 @@ const CSS = `
   width: 100%;
   height: var(--mnv-bar-h);
   color: var(--mnv-t1);
-  font-family: var(--mnv-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--mnv-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -.01em;

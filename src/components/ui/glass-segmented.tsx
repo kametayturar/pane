@@ -57,7 +57,7 @@ const CSS = `
   -webkit-backdrop-filter: blur(24px) saturate(1.7); backdrop-filter: blur(24px) saturate(1.7);
   background: var(--gsg-glass);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), inset 0 0 14px rgb(255 255 255 / .22), 0 1px 2px rgb(0 0 0 / .06), 0 10px 28px -10px rgb(0 0 0 / .26);
-  font-family: var(--gsg-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--gsg-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: var(--gsg-fs); font-weight: 500; line-height: 20px; -webkit-font-smoothing: antialiased;
   touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }

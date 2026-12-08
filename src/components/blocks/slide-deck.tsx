@@ -1,31 +1,5 @@
 "use client"
 
-/**
- * Slide Deck – the presenter that turns Pane slides into a talk.
- *
- * A stage shows the current slide scaled to fit, with a thin progress line, a slide counter, a presenter timer
- * against the talk's length, speaker notes per slide (N), an overview grid of thumbnails (G) with arrow-key
- * navigation, and fullscreen (F). Left/Right, Space, PageUp/PageDown, Home and End move through the talk; each move
- * is a fast cross-cut (an instant cut with reduced motion) and is announced as "Slide 3 of 10: <title>".
- *
- * ```tsx
- * <SlideDeck
- *   label="Northwind five-year plan"
- *   minutes={15}
- *   slides={[
- *     { title: "Northwind Home: from $1.2B to $2B", content: <SlideCover />, notes: "Open with the ask." },
- *     { title: "Agenda", content: <SlideAgenda /> },
- *     { title: "Four levers add $0.8B", kicker: "B Growth levers", points: ["Refit existing stores +$0.28B"] },
- *   ]}
- * />
- * ```
- *
- * A slide is `{ title, notes, content }`, where `content` is any slide element (a Pane slide scales itself to the
- * stage). Without `content` the deck draws a plain text slide from `kicker`, `title` and `points` on the same
- * 1920×1080 system, so `DEFAULT_SLIDE_DECK` (plain data) is a complete outline of a 15-minute Northwind talk.
- * Thumbnails render inside `[data-slide-still]`, which tells Pane slides to skip their entrance build.
- */
-
 import * as React from "react"
 import { ChevronLeft, ChevronRight, LayoutGrid, Maximize, Minimize, Pause, Play, RotateCcw, StickyNote } from "lucide-react"
 
@@ -83,6 +57,12 @@ export const DEFAULT_SLIDE_DECK = {
       notes: "Twenty seconds. Four parts, then questions. Tell the room the decisions come last, so they listen for them.",
     },
     {
+      title: "Four questions decide whether Northwind reaches $2.0B, and compact-store payback is the one to test",
+      kicker: "The question",
+      points: ["Can the big-box stores grow again? Yes, with refits", "Where to open next? Six metros; payback still open", "How to keep customers? Through the app", "Who else could buy? Hotels and offices, through a trade desk"],
+      notes: "Forty-five seconds. Read the key question on the left, then run down the four branches. Stop on the highlighted one: payback is the open question, and the pilot exists to answer it.",
+    },
+    {
       title: "Northwind can reach $2.0B by FY31, about 11% a year, by refitting its stores and adding a compact format.",
       kicker: "Executive summary",
       points: ["$1.2B today, $2.0B target, about 11% a year (assumptions)", "Growth has halved in four years", "Six metros fit a compact store", "A 90-day pilot of two compact stores comes first"],
@@ -119,16 +99,40 @@ export const DEFAULT_SLIDE_DECK = {
       notes: "Two minutes. Read the highlighted row, then the guardrail strip: these five limits are what the board is asked to approve.",
     },
     {
+      title: "Of three ways to grow, only refitting and expanding reaches $2.0B by FY31 while holding margin",
+      kicker: "D  Plan and decisions",
+      points: ["Defend the core: $0.10B in, $1.7B in FY31 (assumptions)", "Refit and expand: $0.24B in, $2.0B in FY31 (assumptions)", "Go online-first: $0.09B in, $1.8B in FY31, margin falls (assumptions)"],
+      notes: "One minute. Show that we looked at the alternatives. Point at the ringed card, then read the banner: only B reaches the target at today's margin, and the pilot caps the downside.",
+    },
+    {
       title: "A 90-day pilot of two compact stores comes before the roll-out, and the board decides two things today.",
       kicker: "D  Plan and decisions",
       points: ["Pilot: Boise and Richmond, 90 days", "Refit, expand, scale: FY27–FY31", "$0.24B over five years (assumption)", "Decide now: the pilot and the guardrails"],
-      notes: "Two minutes. End on the two decisions. Say them, then stop and let the room answer.",
+      notes: "One and a half minutes. End on the two decisions. Say them, then stop and let the room answer.",
+    },
+    {
+      title: "The first year runs in six workstreams, and the pilot readout in month 3 gates the first refit wave",
+      kicker: "D  Plan and decisions",
+      points: ["Pilot in months 1–3, readout at the end of month 3", "Refit wave 1: 20 stores, months 4–10", "App, trade desk and data platform run alongside"],
+      notes: "Forty-five seconds. Follow the blue line: pilot, readout, refits. If the pilot slips, everything on that line slips, which is why it gets the first hires.",
     },
     {
       title: "Thank you",
       kicker: "Questions",
       dark: true,
-      notes: "Take questions. The executive summary is two keys away (Home, then Right twice) for the first one.",
+      notes: "Take questions. The executive summary is slide 4 (Home, then Right three times) for the first one.",
+    },
+    {
+      title: "Appendix",
+      kicker: "Backup pages",
+      dark: true,
+      notes: "Not presented. Backup for questions on how the pilot will be tracked.",
+    },
+    {
+      title: "Every two weeks the steering committee sees five pilot numbers against target, and each miss comes with a response",
+      kicker: "Appendix",
+      points: ["Sales per sq ft: at risk", "App repeat rate: on track", "Sales made at a discount: off track", "Gross margin: on track", "Trade desk pipeline: at risk"],
+      notes: "Only if asked how the pilot will be governed. The values are illustrative; the point is the rhythm: every two weeks, and anything off track twice goes to the board.",
     },
   ],
 } satisfies SlideDeckProps
@@ -149,9 +153,9 @@ const CSS = `
   --sldk-shadow: 0 0 0 .5px rgb(0 0 0 / .06), 0 1px 1px -1px rgb(0 0 0 / .1), 0 1px 2px 0 rgb(0 0 0 / .05);
   --sldk-ease: cubic-bezier(.22, 1, .36, 1);
   --sldk-radius: 16px;
-  --sldk-num: var(--sldk-font, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  --sldk-num: var(--sldk-font, var(--pane-font, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif));
   position: relative; container: sldk / inline-size; width: 100%; min-width: 0; outline: none;
-  font: 13px/20px var(--sldk-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--sldk-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--sldk-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .sldk {
@@ -394,6 +398,31 @@ function TimerClock({ base, since, minutes }: { base: number; since: number | nu
 /*                                  Component                                 */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Slide Deck – the presenter that turns Pane slides into a talk.
+ *
+ * A stage shows the current slide scaled to fit, with a thin progress line, a slide counter, a presenter timer
+ * against the talk's length, speaker notes per slide (N), an overview grid of thumbnails (G) with arrow-key
+ * navigation, and fullscreen (F). Left/Right, Space, PageUp/PageDown, Home and End move through the talk; each move
+ * is a fast cross-cut (an instant cut with reduced motion) and is announced as "Slide 3 of 10: <title>".
+ *
+ * ```tsx
+ * <SlideDeck
+ *   label="Northwind five-year plan"
+ *   minutes={15}
+ *   slides={[
+ *     { title: "Northwind Home: from $1.2B to $2B", content: <SlideCover />, notes: "Open with the ask." },
+ *     { title: "Agenda", content: <SlideAgenda /> },
+ *     { title: "Four levers add $0.8B", kicker: "B Growth levers", points: ["Refit existing stores +$0.28B"] },
+ *   ]}
+ * />
+ * ```
+ *
+ * A slide is `{ title, notes, content }`, where `content` is any slide element (a Pane slide scales itself to the
+ * stage). Without `content` the deck draws a plain text slide from `kicker`, `title` and `points` on the same
+ * 1920×1080 system, so `DEFAULT_SLIDE_DECK` (plain data) is a complete outline of a 15-minute Northwind talk.
+ * Thumbnails render inside `[data-slide-still]`, which tells Pane slides to skip their entrance build.
+ */
 export function SlideDeck({
   slides = DEFAULT_SLIDE_DECK.slides,
   label = DEFAULT_SLIDE_DECK.label,

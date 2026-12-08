@@ -71,7 +71,7 @@ const CSS = `
   --swr-radius: 24px;
   --swr-row: 68px;
   position: relative; container-type: inline-size; width: 100%; max-width: 400px;
-  font: 13px/20px var(--swr-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--swr-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--swr-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .swr {

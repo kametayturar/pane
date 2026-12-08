@@ -52,7 +52,9 @@ by side or one over another, never a blended gradient. Shadows are a cooler colo
 ### Engineering rules in Pane
 - **One file**: `src/components/illustrations/<slug>.tsx` with a named export taking `StudioPieceProps`, a demo
   `src/demos/<slug>.demo.tsx`, and a Studio spec `src/studio/pieces/<slug>.studio.ts`. Copy the structure of
-  `gouache-lake.tsx` and its spec.
+  `pastel-harbor.tsx` and `pastel-harbor.studio.ts` (dry media, a pure exported `draw`, a short spec). Do not start from
+  `gouache-lake`: it is wet media (opaque brush dabs) with an interactive boat, so its structure carries more than a
+  still drawing needs.
 - **A pure draw.** Export `draw(ctx, w, h, t, values)`. Same seed and values → same picture, at any size. Use `rng` from
   `src/studio/schema.ts` (one stream per layer, so adding stars does not move the waves); never `Math.random` or `Date.now`.
 - **Place marks in normalised coordinates** (0–1 of width and height), so 16:9, 1:1 and 9:16 are composed, not stretched.
@@ -159,7 +161,8 @@ over my lap. I was late for breakfast and did not care.
 ```
 
 ### Worked examples in Pane
-Three pieces were drawn with this method. Each names its tools and the feeling it was briefed with; none shows it.
+Four pieces sit in the playbook's hand-drawn group. Three follow this dry-media method exactly; each names its tools
+and the feeling it was briefed with, and none shows it.
 
 - [`pastel-harbor`](https://paneui.vercel.app/#/pastel-harbor) – oil pastel, wax crayon, coloured pencil and white chalk
   on cream. Feeling: the morning after a long-awaited yes.
@@ -167,6 +170,11 @@ Three pieces were drawn with this method. Each names its tools and the feeling i
   chalk on off-white. Feeling: being six and lost in a new game.
 - [`chalk-observatory`](https://paneui.vercel.app/#/chalk-observatory) – chalk, pastel pencil, charcoal and a white pencil
   on dark indigo. Feeling: watching the first replies arrive after posting your work.
+
+The fourth, [`gouache-lake`](https://paneui.vercel.app/#/gouache-lake), is the wet-media counterpart: a hillside and its
+reflection built from opaque gouache brush dabs instead of dry strokes, with a small boat you can steer. The paper,
+pass order, normalised coordinates, baking and the slow live layer above apply to it unchanged; the tools do not (dabs
+cover the tooth instead of catching it). Look at it for a painted, not drawn, picture.
 
 Open any of them in the Studio (`https://paneui.vercel.app/#/studio/<slug>`) to change the seed, palette and tooth, and
 read `draw` in its file to see the passes.

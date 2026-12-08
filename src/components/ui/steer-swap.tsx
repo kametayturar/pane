@@ -60,7 +60,7 @@ const CSS = `
   --swp-ease: cubic-bezier(.22, 1, .36, 1);
   --swp-hw: 600; --swp-hls: -.03em; --swp-radius: 28px; --swp-hit-radius: 16px;
   position: relative; container-type: inline-size; width: 100%; max-width: 448px;
-  font: 13px/20px var(--swp-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--swp-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--swp-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .swp {

@@ -1,6 +1,6 @@
 # Pane
 
-**209 pieces of UI for AI products, made with taste.** Components, full screens, illustrations and motion – streamed
+**217 pieces of UI for AI products, made with taste.** Components, full screens, illustrations and motion – streamed
 answers with sources, agents you can approve and steer, tactile controls, real glass, and animated scenes for your
 landing page. One file each, calm motion, dark mode built in. Open source (MIT).
 
@@ -11,7 +11,7 @@ landing page. One file each, calm motion, dark mode built in. Open source (MIT).
 **Let your agent do it.** Open Claude Code, Cursor or Codex in your project and paste the prompt from the
 [overview](https://paneui.vercel.app/#/browse) – it reads the catalog, picks the pieces that fit your site and builds them in with your content.
 
-**Install a piece yourself** (any React + Tailwind v4 project, no setup needed):
+**Install a piece yourself** (any React 19 project; Tailwind not required, each piece brings its own CSS):
 
 ```bash
 curl -sO https://paneui.vercel.app/add.mjs && node add.mjs ai-answer approval-card model-arena
@@ -124,13 +124,17 @@ and descriptions, tolerates typos, and every piece page links its tags and relat
 | [**Slide Deck**](https://paneui.vercel.app/#/slide-deck) · [source](src/components/blocks/slide-deck.tsx) | Presenter for Pane slides: fit-to-stage, keyboard, overview grid, speaker notes, timer, fullscreen and live announcements. | `presentation` `keyboard` `navigation` `progress` |
 | [**Slide Cover**](https://paneui.vercel.app/#/slide-cover) · [source](src/components/blocks/slide-cover.tsx) | The first page of a deck: a kicker, a three-line title ending in the accent, two plain chips and a ringed graphic of rising bars that draws once. | `presentation` `hero` `marketing` |
 | [**Slide Agenda**](https://paneui.vercel.app/#/slide-agenda) · [source](src/components/blocks/slide-agenda.tsx) | The contents page as a lettered timeline of sections ending in Q&A; set one section active and the same page becomes its divider. | `presentation` `navigation` `timeline` |
+| [**Slide Issue Tree**](https://paneui.vercel.app/#/slide-issue-tree) · [source](src/components/blocks/slide-issue-tree.tsx) | The key question in a dark block, split into sub-questions and their hypotheses; status is a shape and a word, and one branch carries the accent. | `presentation` `hierarchy` `diagram` |
 | [**Slide Executive Summary**](https://paneui.vercel.app/#/slide-exec-summary) · [source](src/components/blocks/slide-exec-summary.tsx) | The page a senior reader keeps: the governing thought in a dark banner, situation, complication and question, three big numbers and key lines. | `presentation` `kpi` `card` |
 | [**Slide Chart**](https://paneui.vercel.app/#/slide-chart) · [source](src/components/blocks/slide-chart.tsx) | A data page: column or bar chart drawn to scale with one highlighted bar, direct labels and one callout, beside tiles or one big stat. | `presentation` `chart` `ranking` |
 | [**Slide Waterfall**](https://paneui.vercel.app/#/slide-waterfall) · [source](src/components/blocks/slide-waterfall.tsx) | Consulting deck page: a revenue bridge through four levers with the biggest highlighted, plus a current-path/target/upside scenario chart. | `presentation` `chart` `finance` `forecast` |
 | [**Slide Matrix**](https://paneui.vercel.app/#/slide-matrix) · [source](src/components/blocks/slide-matrix.tsx) | A 2×2 page: labelled axes, four named quadrants with one highlighted, dots placed by score with labels that avoid each other, and takeaways. | `presentation` `chart` `diagram` |
-| [**Slide Table**](https://paneui.vercel.app/#/slide-table) · [source](src/components/blocks/slide-table.tsx) | A designed comparison table: options as rows, text and 0–4 rating dots as columns, one highlighted row and an optional strip of guardrails. | `presentation` `table` `ranking` |
+| [**Slide Table**](https://paneui.vercel.app/#/slide-table) · [source](src/components/blocks/slide-table.tsx) | A designed comparison table: options as rows, text and 0–4 rating dots as columns, one highlighted row and an optional strip of guardrails. | `presentation` `table` `ranking` `comparison` |
+| [**Slide Options**](https://paneui.vercel.app/#/slide-options) · [source](src/components/blocks/slide-options.tsx) | Three strategic options side by side, rated with dots on the same criteria, cost and impact below, the recommended one ringed and a banner saying why. | `presentation` `comparison` `ranking` |
 | [**Slide Roadmap**](https://paneui.vercel.app/#/slide-roadmap) · [source](src/components/blocks/slide-roadmap.tsx) | Three or four phases on a timeline that draws once, an investment card that splits the total in a thin bar, and the decisions needed now. | `presentation` `timeline` `progress` `finance` |
+| [**Slide Work Plan**](https://paneui.vercel.app/#/slide-workplan) · [source](src/components/blocks/slide-workplan.tsx) | A Gantt of workstreams with owner initials in the bars, diamond milestones, a today line and one critical path in the accent. | `presentation` `timeline` `progress` |
 | [**Slide Closing**](https://paneui.vercel.app/#/slide-closing) · [source](src/components/blocks/slide-closing.tsx) | The last page: Thank you and Questions in large type, a contact line, and the cover's ringed graphic cropped at the edge, so the talk ends where it began. | `presentation` `marketing` |
+| [**Slide Scorecard**](https://paneui.vercel.app/#/slide-scorecard) · [source](src/components/blocks/slide-scorecard.tsx) | An appendix page of KPIs: value against target, a sparkline with the target as a dashed hairline, status by shape and what the team is doing about it. | `presentation` `kpi` `progress` `chart` |
 
 ### Explainers
 
@@ -146,6 +150,15 @@ and descriptions, tolerates typos, and every piece page links its tags and relat
 | Piece | What it does | Tags |
 | --- | --- | --- |
 | [**UI Sounds**](https://paneui.vercel.app/#/ui-sounds) · [source](src/components/ui/ui-sounds.tsx) | A sound kit synthesised in the browser: sounds by family with their waveform, master volume, mute, a short UI story and a WAV download per sound. | `sound` `media` `feedback` `button` |
+
+### Film
+
+| Piece | What it does | Tags |
+| --- | --- | --- |
+| [**Kinetic Type**](https://paneui.vercel.app/#/kinetic-type) · [source](src/components/ui/kinetic-type.tsx) | Lines of display type slam in on the beat, rising out of a mask and opening from condensed to wide; one accent word and a quieter second line. | `film` `text-effect` `media` |
+| [**Cursor Callout**](https://paneui.vercel.app/#/cursor-callout) · [source](src/components/ui/cursor-callout.tsx) | A still product screen with a drawn cursor that glides, rests and presses; the detail that matters lifts out at 2× with a caption while the page dims. | `film` `pointer-follow` `media` `marketing` |
+| [**Subtitle Track**](https://paneui.vercel.app/#/subtitle-track) · [source](src/components/ui/subtitle-track.tsx) | Burnt-in film subtitles from SRT in one or two languages, white with a thin edge, safe margins and two lines at most; exports parseSrt and toWebVtt. | `film` `media` `voice` |
+| [**Beat Timeline**](https://paneui.vercel.app/#/beat-timeline) · [source](src/components/ui/beat-timeline.tsx) | Plan a film on its 120 bpm grid: scenes and cues on a ruler of bars and beats, a draggable playhead, and the cue table copied as Markdown or cues.json. | `film` `timeline` `sound` `scrub` |
 
 ### Chat
 

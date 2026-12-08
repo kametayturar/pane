@@ -1,28 +1,5 @@
 "use client"
 
-/**
- * Step Diagram – an architecture or process explainer that steps through one stage at a time.
- *
- * Boxes and arrows are drawn in SVG from data: nodes with a label and an optional mono file name, edges with an
- * optional label, laid out in a row, a column or a simple grid. Next / Back and a scrubber move through the
- * steps: the active node and the edge coming into it take the accent, earlier stages stay half visible and later
- * ones are dimmed, and the caption for that step sits under the drawing. Replay plays the steps once. Nodes a
- * change added carry a hairline accent outline and the word "new".
- *
- * ```tsx
- * <StepDiagram layout="row"
- *   nodes={[
- *     { id: "provider", label: "Payment provider", caption: "The provider posts an event." },
- *     { id: "handler", label: "Webhook handler", file: "api/webhooks/payments.ts", caption: "…" },
- *     { id: "seen", label: "Processed events", file: "processed_events", changed: true, caption: "…" },
- *   ]}
- *   edges={[{ from: "provider", to: "handler", label: "POST event" }, { from: "handler", to: "seen" }]} />
- * ```
- *
- * `<StepDiagram />` with no props shows a filled-in example. When a row does not fit the container it wraps into
- * a grid, and into a column on a phone, so the text never shrinks below a readable size.
- */
-
 import * as React from "react"
 import { ChevronLeft, ChevronRight, Pause, RotateCcw } from "lucide-react"
 
@@ -146,8 +123,8 @@ const CSS = `
   --sdg-shadow: 0 0 0 .5px rgb(0 0 0 / .07), 0 1px 1px -1px rgb(0 0 0 / .1), 0 1px 2px 0 rgb(0 0 0 / .05);
   --sdg-ease: cubic-bezier(.22, 1, .36, 1);
   --sdg-radius: 16px; --sdg-node-r: 10px; --sdg-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  font: 13px/20px var(--sdg-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
-  color: var(--sdg-t1); -webkit-font-smoothing: antialiased; text-align: left;
+  font: 13px/20px var(--sdg-font, var(--pane-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, ui-sans-serif, system-ui, sans-serif));
+  color: var(--sdg-t1); -webkit-font-smoothing: antialiased; text-align: left; margin: 0;
 }
 :is(.dark, [data-theme="dark"]) .sdg {
   --sdg-ink: #fff; --sdg-surface: #1c1c1e; --sdg-accent: #4d8dff;
@@ -200,9 +177,9 @@ html[data-style="glass"] .sdg-root { background-color: var(--pane-tint); backgro
 .sdg-node rect { fill: var(--sdg-fill); stroke: var(--sdg-line); stroke-width: 1; transition: fill .3s var(--sdg-ease), stroke .3s var(--sdg-ease) }
 .sdg-node[data-new] rect { stroke: color-mix(in oklab, var(--sdg-accent) 70%, transparent) }
 .sdg-node[data-on] rect { fill: var(--sdg-on); stroke: var(--sdg-accent); stroke-width: 1.5 }
-.sdg-node text { fill: var(--sdg-t1); font: 500 13px var(--sdg-font, Inter, ui-sans-serif, system-ui, sans-serif) }
+.sdg-node text { fill: var(--sdg-t1); font: 500 13px var(--sdg-font, var(--pane-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, ui-sans-serif, system-ui, sans-serif)) }
 .sdg-node .sdg-file { fill: var(--sdg-t3); font: 400 11.5px var(--sdg-mono) }
-.sdg-node .sdg-new { fill: var(--sdg-accent); font: 500 11px var(--sdg-font, Inter, ui-sans-serif, system-ui, sans-serif) }
+.sdg-node .sdg-new { fill: var(--sdg-accent); font: 500 11px var(--sdg-font, var(--pane-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, ui-sans-serif, system-ui, sans-serif)) }
 .sdg-node[data-dim] { opacity: .5 }
 .sdg-node[data-past] { opacity: .72 }
 
@@ -357,6 +334,31 @@ function route(a: Box, b: Box, H: number, cols: number) {
 /*                                 Component                                  */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Step Diagram – an architecture or process explainer that steps through one stage at a time.
+ *
+ * Boxes and arrows are drawn in SVG from data: nodes with a label and an optional mono file name, edges with an
+ * optional label, laid out in a row, a column or a simple grid. Next / Back and a scrubber move through the
+ * steps: the active node and the edge coming into it take the accent, earlier stages stay half visible and later
+ * ones are dimmed, and the caption for that step sits under the drawing. Replay plays the steps once. Nodes a
+ * change added carry a hairline accent outline and the word "new".
+ *
+ * ```tsx
+ * <StepDiagram layout="row"
+ *   nodes={[
+ *     { id: "provider", label: "Payment provider", caption: "The provider posts an event." },
+ *     { id: "handler", label: "Webhook handler", file: "api/webhooks/payments.ts", caption: "…" },
+ *     { id: "seen", label: "Processed events", file: "processed_events", changed: true, caption: "…" },
+ *   ]}
+ *   edges={[{ from: "provider", to: "handler", label: "POST event" }, { from: "handler", to: "seen" }]} />
+ * ```
+ *
+ * Heading: draws a heading only when `title` is passed (the no-props example passes one); `label` names the
+ * drawing for screen readers and defaults to the title.
+ *
+ * `<StepDiagram />` with no props shows a filled-in example. When a row does not fit the container it wraps into
+ * a grid, and into a column on a phone, so the text never shrinks below a readable size.
+ */
 export function StepDiagram({
   nodes = DEFAULT_STEP_DIAGRAM.nodes,
   edges = nodes === DEFAULT_STEP_DIAGRAM.nodes ? DEFAULT_STEP_DIAGRAM.edges : [],

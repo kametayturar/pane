@@ -75,7 +75,7 @@ const CSS = `
   --odm-ease: cubic-bezier(.22, 1, .36, 1);
   --odm-pad: 24px;
   position: relative; container-type: inline-size; width: 100%; max-width: 360px;
-  font: 13px/20px var(--odm-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--odm-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--odm-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .odm {

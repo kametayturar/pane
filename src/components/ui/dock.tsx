@@ -75,7 +75,7 @@ const CSS = `
   max-width: 100%;
   padding-top: calc(var(--dkm-b) * (var(--dkm-mag) - 1) + 44px);
   color: var(--dkm-t1);
-  font-family: var(--dkm-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--dkm-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

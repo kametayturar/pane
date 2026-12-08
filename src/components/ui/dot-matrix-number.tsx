@@ -95,7 +95,7 @@ const CSS = `
 .vc { --vc-t1: color-mix(in oklab, var(--dmn-ink) 86%, transparent); --vc-t2: color-mix(in oklab, var(--dmn-ink) 55%, transparent);
   --vc-t3: color-mix(in oklab, var(--dmn-ink) 38%, transparent); --vc-line: color-mix(in oklab, var(--dmn-ink) 22%, transparent);
   position: relative; width: 100%; max-width: 296px; padding: 14px 16px 16px; border-radius: 22px; color: var(--vc-t1);
-  font-family: var(--vc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); font-size: 13px; line-height: 18px;
+  font-family: var(--vc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif)); font-size: 13px; line-height: 18px;
   -webkit-font-smoothing: antialiased;
   background: linear-gradient(160deg, rgb(255 255 255 / .56), rgb(255 255 255 / .34));
   -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);

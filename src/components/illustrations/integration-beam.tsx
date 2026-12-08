@@ -147,7 +147,7 @@ const CSS = `
   position: relative;
   width: 100%;
   max-width: 680px;
-  font-family: var(--ib-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--ib-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   -webkit-font-smoothing: antialiased;
 }
 :is(.dark, [data-theme="dark"]) .ib {

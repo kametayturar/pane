@@ -148,7 +148,7 @@ const CSS = `
   display: flex;
   flex-direction: column;
   gap: 20px;
-  font-family: var(--ufc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--ufc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

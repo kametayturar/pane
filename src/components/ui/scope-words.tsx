@@ -75,7 +75,7 @@ const CSS = `
   position: relative; container-type: inline-size; width: 100%; max-width: 420px;
   display: grid; grid-template-columns: minmax(0, 1fr); align-content: center;
   min-height: var(--scw-hold, 0px); transition: min-height .4s var(--scw-ease);
-  font: 13px/20px var(--scw-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--scw-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--scw-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .scw {

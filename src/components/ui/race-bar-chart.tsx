@@ -91,7 +91,7 @@ const CSS = `
   background: var(--rbc-surface);
   box-shadow: var(--rbc-shadow);
   color: var(--rbc-t1);
-  font-family: var(--rbc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--rbc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

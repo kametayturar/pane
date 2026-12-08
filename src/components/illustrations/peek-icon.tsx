@@ -451,7 +451,7 @@ const CSS = `
   --pki-drop: drop-shadow(0 .5px 0 rgb(0 0 0 / .1)) drop-shadow(0 10px 14px rgb(0 0 0 / .16));
   --pki-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; container-type: inline-size; width: 100%; max-width: 640px;
-  font: 13px/20px var(--pki-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--pki-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--pki-t1); -webkit-font-smoothing: antialiased; text-align: center;
 }
 :is(.dark, [data-theme="dark"]) .pki {

@@ -1,25 +1,5 @@
 "use client"
 
-/**
- * Check Grid – one square per check, grouped in labelled rows, for a test or verification report.
- *
- * A sentence in large type says the result ("44 of 48 checks passed"), a summary bar splits the total by state
- * with a count per state, and a legend names each state by its shape. Every square is one check: passed is a
- * solid square, passed in automated tests only is half filled, not tested is hollow, failed is a hollow square
- * with an X in the destructive colour, so state never rests on colour alone. Hovering or focusing a square shows
- * a one-line tip; clicking it (or Enter / Space) opens a small centred dialog with what was checked, how, the
- * observed value, evidence and screenshots. The squares are one Tab stop: arrows move between them.
- *
- * ```tsx
- * <CheckGrid groups={[{ label: "Webhook retries", note: "api/webhooks", checks: [
- *   { id: "dup", title: "A resent event books one charge", state: "passed",
- *     how: "Replayed evt_7Q2 five times with the provider CLI", observed: "1 payment row, 4 × 200 duplicate" },
- * ] }]} />
- * ```
- *
- * `<CheckGrid />` with no props shows a filled-in example.
- */
-
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { X } from "lucide-react"
@@ -183,7 +163,7 @@ const CSS = `
   --ckg-scrim: rgb(0 0 0 / .26);
   --ckg-ease: cubic-bezier(.22, 1, .36, 1);
   --ckg-radius: 14px; --ckg-inner: 8px; --ckg-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  font: 13px/20px var(--ckg-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--ckg-font, var(--pane-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, ui-sans-serif, system-ui, sans-serif));
   color: var(--ckg-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .ckg {
@@ -550,6 +530,27 @@ const STATE_LABELS: Record<CheckState, string> = {
 
 type Tip = { text: string; state: string; x: number; y: number }
 
+/**
+ * Check Grid – one square per check, grouped in labelled rows, for a test or verification report.
+ *
+ * A sentence in large type says the result ("44 of 48 checks passed"), a summary bar splits the total by state
+ * with a count per state, and a legend names each state by its shape. Every square is one check: passed is a
+ * solid square, passed in automated tests only is half filled, not tested is hollow, failed is a hollow square
+ * with an X in the destructive colour, so state never rests on colour alone. Hovering or focusing a square shows
+ * a one-line tip; clicking it (or Enter / Space) opens a small centred dialog with what was checked, how, the
+ * observed value, evidence and screenshots. The squares are one Tab stop: arrows move between them.
+ *
+ * ```tsx
+ * <CheckGrid groups={[{ label: "Webhook retries", note: "api/webhooks", checks: [
+ *   { id: "dup", title: "A resent event books one charge", state: "passed",
+ *     how: "Replayed evt_7Q2 five times with the provider CLI", observed: "1 payment row, 4 × 200 duplicate" },
+ * ] }]} />
+ * ```
+ *
+ * Heading: draws no title of its own. Its top line is the result sentence (`summary`, hidden with `hideSummary`),
+ * and `label` only names the grid for screen readers, so put a section heading above it on the page.
+ * `<CheckGrid />` with no props shows a filled-in example.
+ */
 export function CheckGrid({ groups = DEFAULT_CHECK_GRID, summary, stateLabels, hideSummary, label = "Checks", onOpen, className }: CheckGridProps) {
   const S = { ...STATE_LABELS, ...stateLabels }
   const flat = React.useMemo(() => groups.flatMap((g, gi) => g.checks.map((c, ci) => ({ c, g, gi, ci }))), [groups])

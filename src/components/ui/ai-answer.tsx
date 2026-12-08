@@ -240,7 +240,7 @@ const CSS = `
   background: var(--aia-surface);
   box-shadow: var(--aia-shadow);
   color: var(--aia-t1);
-  font-family: var(--aia-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--aia-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

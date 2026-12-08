@@ -88,7 +88,7 @@ const STYLES = `
   --fil-ease: cubic-bezier(.22, 1, .36, 1);
   --fil-fs: 22px; --fil-lh: 36px;
   position: relative; container-type: inline-size; width: 100%; max-width: 520px;
-  font-family: var(--fil-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--fil-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px; line-height: 20px; color: var(--fil-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .fil {

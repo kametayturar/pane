@@ -209,7 +209,7 @@ const CSS = `
   --pc-speed: 1;
   --pc-scale: 1;
   margin: 0; width: 100%; max-width: ${W}px; display: block; text-align: left;
-  font-family: var(--pc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--pc-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px; line-height: 20px; -webkit-font-smoothing: antialiased; color: var(--pc-t1);
 }
 :is(.dark, [data-theme="dark"]) .pc {

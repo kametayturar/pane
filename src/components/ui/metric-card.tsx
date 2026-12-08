@@ -1,27 +1,5 @@
 "use client"
 
-/**
- * Metric Card – a dashboard KPI written as a sentence.
- *
- * One big number, and under it how it moved against the previous period in words:
- * "Up 12% on last week, mostly Sage Mini calls". The underlined reason is a button that opens, in place,
- * the two or three drivers behind the move as a short ranked list with their own numbers. When the value
- * changes the digits roll once and settle; an optional hairline spark line draws the period with the
- * previous one fainter behind it. Moves are neutral text unless `goodWhen` says this one is bad – then the
- * change is written in the destructive tone.
- *
- * ```tsx
- * <MetricGrid label="Harbor & Finch AI usage, this week">
- *   <MetricCard label="Model calls" value={48210} previous={43050} reason="mostly Sage Mini calls"
- *     drivers={[{ label: "Sage Mini", value: 4120 }, { label: "Nova 2 Pro", value: 1480 }]} spark={[...]} />
- *   <MetricCard label="Median latency" format="duration" value={840} previous={712} goodWhen="down" />
- * </MetricGrid>
- * ```
- *
- * `<MetricCard />` with no props shows a filled-in example. `MetricGrid` lays several cards out with shared
- * hairlines instead of separate boxes and wraps from four columns down to one at 360px.
- */
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -118,7 +96,7 @@ const CSS = `
   --mtc-radius: 16px;
   --mtc-num: clamp(28px, 12.5cqw, 40px);
   --mtc-ls: -.025em;
-  font: 13px/20px var(--mtc-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--mtc-font, var(--pane-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, ui-sans-serif, system-ui, sans-serif));
   color: var(--mtc-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) :is(.mtc, .mtc-grid) {
@@ -427,6 +405,27 @@ const EXAMPLE: MetricCardProps = {
   sparkPrevious: [5980, 6210, 6330, 6280, 6150, 6040, 6060],
 }
 
+/**
+ * Metric Card – a dashboard KPI written as a sentence.
+ *
+ * One big number, and under it how it moved against the previous period in words:
+ * "Up 12% on last week, mostly Sage Mini calls". The underlined reason is a button that opens, in place,
+ * the two or three drivers behind the move as a short ranked list with their own numbers. When the value
+ * changes the digits roll once and settle; an optional hairline spark line draws the period with the
+ * previous one fainter behind it. Moves are neutral text unless `goodWhen` says this one is bad – then the
+ * change is written in the destructive tone.
+ *
+ * ```tsx
+ * <MetricGrid label="Harbor & Finch AI usage, this week">
+ *   <MetricCard label="Model calls" value={48210} previous={43050} reason="mostly Sage Mini calls"
+ *     drivers={[{ label: "Sage Mini", value: 4120 }, { label: "Nova 2 Pro", value: 1480 }]} spark={[...]} />
+ *   <MetricCard label="Median latency" format="duration" value={840} previous={712} goodWhen="down" />
+ * </MetricGrid>
+ * ```
+ *
+ * `<MetricCard />` with no props shows a filled-in example. `MetricGrid` lays several cards out with shared
+ * hairlines instead of separate boxes and wraps from four columns down to one at 360px.
+ */
 export function MetricCard(props: MetricCardProps) {
   const bare = props.label === undefined && props.value === undefined
   const p = bare ? { ...EXAMPLE, ...props } : props

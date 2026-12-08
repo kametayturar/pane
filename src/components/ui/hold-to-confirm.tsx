@@ -66,7 +66,7 @@ const CSS = `
   --hcn-pad: 24px;
   --hcn-p: 0;
   position: relative; container-type: inline-size; width: 100%; max-width: 380px;
-  font: 13px/20px var(--hcn-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--hcn-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--hcn-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .hcn {

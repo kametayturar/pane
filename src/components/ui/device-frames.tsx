@@ -101,7 +101,7 @@ const CSS = `
   --dfr-wall: #dedee2;
   --dfr-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; container-type: inline-size; width: 100%; box-sizing: border-box;
-  font: 13px/20px var(--dfr-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--dfr-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--dfr-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .dfr:not([data-t="light"]), .dfr[data-t="dark"] {

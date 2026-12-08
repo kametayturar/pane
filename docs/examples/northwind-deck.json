@@ -1,0 +1,259 @@
+{
+  "deck": {
+    "title": "Northwind Home five-year plan",
+    "author": "Northwind strategy team",
+    "company": "Northwind Home",
+    "minutes": 15,
+    "sections": ["A Starting point", "B Growth levers", "C Channels", "D Plan"]
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "notes": "Thirty seconds. Say who we are and the two things we will ask for at the end: fund a 90-day pilot and approve the guardrails.",
+      "kicker": "Northwind Home · Five-year plan FY27–FY31",
+      "title": ["Northwind Home:", "from $1.2B to $2B,", "store by store"],
+      "chips": ["Draft for discussion", "December 2026"],
+      "note": "Prepared for the Northwind board. Figures marked assumption are illustrative.",
+      "graphic": "bars"
+    },
+    {
+      "type": "agenda",
+      "notes": "Twenty seconds. Four parts, then questions. Tell the room the decisions come last, so they listen for them.",
+      "heading": "Agenda",
+      "kicker": "Northwind Home · Five-year plan FY27–FY31",
+      "items": [
+        { "title": "Starting point", "points": ["Growth has halved in four years", "140 big-box stores carry most sales"] },
+        { "title": "Growth levers", "points": ["Store refits, a compact format, the app and trade", "Six metros ready for compact stores"] },
+        { "title": "Channels and guardrails", "points": ["One job for each channel", "Limits on discounts and margin"] },
+        { "title": "Plan and decisions", "points": ["A 90-day pilot of two compact stores", "Two decisions for the board"] }
+      ],
+      "closing": "Q&A"
+    },
+    {
+      "type": "exec-summary",
+      "notes": "Two minutes. This page is the whole talk. Read the banner, then the three numbers, then stop. If the board remembers one page, it should be this one.",
+      "title": "Northwind can reach $2.0B by FY31, about 11% a year, by refitting its stores and adding a compact format.",
+      "banner": { "text": "Refit before expanding: the stores Northwind already has pay for the new format.", "accent": "Refit before expanding" },
+      "cards": [
+        { "label": "Situation", "text": "Northwind sells about $1.2B a year of home goods through 140 big-box stores and online; growth has slowed to 6%." },
+        { "label": "Complication", "text": "The stores are ageing, a third of online orders go through marketplaces, and hotels and offices have no one to serve them." },
+        { "label": "Question", "text": "Which moves add $0.8B in five years while holding operating margin at today's level?" }
+      ],
+      "numbers": [
+        { "value": "$1.2B", "label": "Revenue today, FY26", "assumption": true },
+        { "value": "$2.0B", "label": "Target, FY31", "assumption": true },
+        { "value": "~11%", "label": "Growth a year", "assumption": true }
+      ],
+      "linesLabel": "What the next pages show",
+      "lines": [
+        { "text": "Growth has halved in four years", "page": 2 },
+        { "text": "Four levers add $0.8B", "page": 3 },
+        { "text": "Six metros fit a compact store", "page": 4 },
+        { "text": "Each channel gets one job", "page": 5 },
+        { "text": "A 90-day pilot comes first", "page": 6 }
+      ],
+      "takeaway": { "text": "Start with the store refits, test the compact format in two metros, and move new marketing spend into the app.", "accent": "test the compact format in two metros" },
+      "source": "Source: Northwind plan model; team analysis. Invented example; figures marked assumption are illustrative.",
+      "page": 1
+    },
+    {
+      "type": "chart",
+      "notes": "One and a half minutes. Point at the last bar. The stores still make money; the problem is that they can no longer carry the growth alone.",
+      "section": "A",
+      "title": "Northwind's growth has halved in four years because 140 ageing big-box stores still carry four fifths of sales",
+      "titleKey": "has halved in four years",
+      "takeaway": "The stores still earn well, but on their own they cannot take Northwind to $2.0B.",
+      "takeawayKey": "cannot take Northwind to $2.0B",
+      "source": "Source: Northwind annual reports FY22–FY26; team analysis. Invented example.",
+      "page": 2,
+      "kind": "column",
+      "chartTitle": "Revenue growth by year, %",
+      "data": [
+        { "label": "FY22", "value": 13 },
+        { "label": "FY23", "value": 11 },
+        { "label": "FY24", "value": 9 },
+        { "label": "FY25", "value": 8 },
+        { "label": "FY26", "value": 6 }
+      ],
+      "highlight": 4,
+      "callout": "Slowest in five years",
+      "prefix": "",
+      "suffix": "%",
+      "decimals": 0,
+      "signed": true,
+      "assumption": false,
+      "tilesTitle": "Why growth is slowing",
+      "tiles": [
+        { "value": "140", "label": "big-box stores, on average 14 years since the last refit" },
+        { "value": "81%", "label": "of sales still go through those stores" },
+        { "value": "1 in 3", "label": "online orders arrive through marketplaces", "note": "not Northwind's own app" },
+        { "value": "4%", "label": "of sales come from trade buyers", "note": "no dedicated team yet" }
+      ]
+    },
+    {
+      "type": "agenda",
+      "notes": "Ten seconds. Divider: the agenda again with B lit. Say \"so where does the $0.8B come from\" and move on.",
+      "heading": "Agenda",
+      "kicker": "Northwind Home · Five-year plan FY27–FY31",
+      "items": [
+        { "title": "Starting point", "points": ["Growth has halved in four years", "140 big-box stores carry most sales"] },
+        { "title": "Growth levers", "points": ["Store refits, a compact format, the app and trade", "Six metros ready for compact stores"] },
+        { "title": "Channels and guardrails", "points": ["One job for each channel", "Limits on discounts and margin"] },
+        { "title": "Plan and decisions", "points": ["A 90-day pilot of two compact stores", "Two decisions for the board"] }
+      ],
+      "closing": "Q&A",
+      "active": "B"
+    },
+    {
+      "type": "waterfall",
+      "notes": "Two minutes. Walk the bridge left to right and stop on the refit bar. Then the small chart: today's path reaches $1.7B, the plan $2.0B. Every number is an assumption; say so once.",
+      "section": "B",
+      "title": "Refitting the existing stores is the largest of four levers that add $0.8B and take Northwind to $2.0B by FY31",
+      "titleKey": "$2.0B by FY31",
+      "takeaway": "Refits pay back fastest, so they go first and help fund the compact format.",
+      "takeawayKey": "go first",
+      "source": "Source: Northwind plan model; team analysis. Invented example.",
+      "page": 3,
+      "chartTitle": "Revenue bridge FY26 to FY31, $B",
+      "start": { "label": "FY26", "value": 1.2 },
+      "levers": [
+        { "label": "Refit existing stores", "value": 0.28 },
+        { "label": "Compact stores in new metros", "value": 0.24 },
+        { "label": "Online and the app", "value": 0.18 },
+        { "label": "Trade sales to hotels and offices", "value": 0.1 }
+      ],
+      "end": { "label": "FY31 target", "value": 2.0 },
+      "prefix": "$",
+      "suffix": "B",
+      "decimals": 2,
+      "callout": "35% of the uplift",
+      "assumption": true,
+      "scenarioTitle": "Paths to FY31, $B",
+      "scenarioYears": ["FY26", "FY27", "FY28", "FY29", "FY30", "FY31"],
+      "scenarios": [
+        { "name": "Upside", "note": "≈14% a year", "values": [1.2, 1.37, 1.56, 1.78, 2.03, 2.31] },
+        { "name": "Target", "note": "≈11% a year", "values": [1.2, 1.33, 1.47, 1.63, 1.81, 2.0] },
+        { "name": "Current path", "note": "≈7% a year", "values": [1.2, 1.28, 1.37, 1.47, 1.58, 1.7] }
+      ],
+      "scenarioHighlight": 1
+    },
+    {
+      "type": "matrix",
+      "notes": "One and a half minutes. Only the top-right quadrant matters. Name Boise and Richmond, the two pilot metros.",
+      "section": "B",
+      "title": "Six metros have both the online demand and the floor space for a compact Northwind store; the rest are served from hubs",
+      "titleKey": "Six metros",
+      "takeaway": "Open compact stores only where online demand is proven, and deliver everywhere else from regional hubs.",
+      "takeawayKey": "online demand is proven",
+      "source": "Source: Northwind online orders by metro; commercial space listings; team scoring. Invented example.",
+      "page": 4,
+      "chartTitle": "Metro scoring, 0–100",
+      "xAxis": { "label": "Mid-size retail space available", "low": "Scarce", "high": "Plenty" },
+      "yAxis": { "label": "Online orders per household", "low": "Low", "high": "High" },
+      "quadrants": ["Deliver from hubs", "Open compact stores", "Leave for now", "Watch rents"],
+      "highlight": 1,
+      "groups": ["Big-box metros today", "Compact candidates"],
+      "points": [
+        { "label": "Minneapolis", "x": 80, "y": 88, "group": 0 },
+        { "label": "Philadelphia", "x": 58, "y": 92, "group": 0 },
+        { "label": "San Diego", "x": 66, "y": 76, "group": 0 },
+        { "label": "St. Louis", "x": 90, "y": 74, "group": 0 },
+        { "label": "Boise", "x": 54, "y": 62, "group": 1 },
+        { "label": "Richmond", "x": 66, "y": 55, "group": 1 },
+        { "label": "Omaha", "x": 97, "y": 62, "group": 1 },
+        { "label": "Madison", "x": 78, "y": 65, "group": 1 },
+        { "label": "Tucson", "x": 86, "y": 53, "group": 1 },
+        { "label": "Greenville", "x": 94, "y": 95, "group": 1 },
+        { "label": "Spokane", "x": 28, "y": 82, "group": 1 },
+        { "label": "Fresno", "x": 38, "y": 60, "group": 1 },
+        { "label": "Tulsa", "x": 74, "y": 34, "group": 1 },
+        { "label": "El Paso", "x": 60, "y": 20, "group": 1 },
+        { "label": "Wichita", "x": 22, "y": 30, "group": 1 }
+      ],
+      "split": 50,
+      "assumption": true,
+      "sideTitle": "Compact store economics",
+      "takeaways": [
+        { "figure": "~45", "text": "compact stores by FY31" },
+        { "figure": "$1.1M", "text": "fit-out and stock per store" },
+        { "figure": "<24 mo", "text": "payback before the next wave" }
+      ]
+    },
+    {
+      "type": "table",
+      "notes": "Two minutes. Read the highlighted row, then the guardrail strip: these five limits are what the board is asked to approve.",
+      "section": "C",
+      "title": "Each channel gets one job, and new spend goes to the app, where Northwind keeps the customer relationship",
+      "titleKey": "new spend goes to the app",
+      "takeaway": "The app takes the extra marketing money; marketplaces stay for first-time buyers only.",
+      "takeawayKey": "first-time buyers only",
+      "source": "Source: Northwind channel results FY26; team analysis. Ratings are team judgement. Invented example.",
+      "page": 5,
+      "columns": [
+        { "label": "Channel", "width": 1.5 },
+        { "label": "Its job", "width": 2.1 },
+        { "label": "Measured by", "width": 1.6 },
+        { "label": "What changes", "width": 2.1 },
+        { "label": "Margin", "kind": "rating", "width": 1 },
+        { "label": "Repeat buying", "kind": "rating", "width": 1.1 }
+      ],
+      "rows": [
+        ["Big-box stores", "Show whole rooms", "Sales per visit", "Refit 60 stores by FY29", 3, 2],
+        ["Compact stores", "Bring Northwind to new metros", "Sales per sq ft", "Six metros first, then by payback", 3, 3],
+        ["Own site and app", "Keep customers between visits", "Repeat rate", "Gets 25% of marketing spend", 4, 4],
+        ["Marketplaces", "Find first-time buyers", "Cost per new buyer", "Bestsellers only, not the full range", 1, 0],
+        ["Trade desk", "Furnish hotels, offices, rentals", "Contract margin", "A team of 12 by FY28", 3, 3],
+        ["Clearance events", "Sell end-of-line stock", "Stock cleared", "Two weekends a year", 1, 1]
+      ],
+      "highlightRow": 2,
+      "assumption": false,
+      "guardrailTitle": "Guardrails, proposed and to be calibrated",
+      "guardrails": [
+        { "figure": "≤ 10%", "label": "Sales made at a discount" },
+        { "figure": "≥ 40%", "label": "Gross margin" },
+        { "figure": "≥ 9%", "label": "Operating margin" },
+        { "figure": "< 24 mo", "label": "Compact-store payback" },
+        { "figure": "≤ 15%", "label": "Marketplace share of online" }
+      ]
+    },
+    {
+      "type": "roadmap",
+      "notes": "Two minutes. End on the two decisions. Say them, then stop and let the room answer.",
+      "section": "D",
+      "title": "A 90-day pilot of two compact stores comes before the roll-out, and the board decides two things today",
+      "titleKey": "two things today",
+      "takeaway": "Every wave waits for the last one's payback, so the board funds results rather than plans.",
+      "takeawayKey": "funds results",
+      "source": "Source: Northwind plan model; team analysis. Invented example.",
+      "page": 6,
+      "phases": [
+        { "period": "Days 1–90", "name": "Pilot", "items": ["Compact stores in Boise and Richmond", "App relaunch with saved rooms", "Trade desk, first three hires"] },
+        { "period": "FY27", "name": "Refit", "items": ["First 20 big-box refits", "Data platform live"] },
+        { "period": "FY28–FY29", "name": "Expand", "items": ["23 compact stores", "40 more refits", "Trade desk at full strength"] },
+        { "period": "FY30–FY31", "name": "Scale", "items": ["Last 20 compact stores", "Trade desk in every region"] }
+      ],
+      "investmentTitle": "Investment over five years",
+      "investmentTotal": "$0.24B",
+      "investmentNote": "about 3% of revenue over the period",
+      "investmentParts": [
+        { "label": "Store refits", "value": "$0.10B", "amount": 0.1 },
+        { "label": "App and data", "value": "$0.06B", "amount": 0.06 },
+        { "label": "Compact stores", "value": "$0.05B", "amount": 0.05 },
+        { "label": "Trade desk", "value": "$0.03B", "amount": 0.03 }
+      ],
+      "assumption": true,
+      "decisionsTitle": "Decisions for the board today",
+      "decisions": ["Fund the 90-day pilot in Boise and Richmond", "Approve the margin and discount guardrails"],
+      "decisionKeys": ["90-day pilot", "guardrails"]
+    },
+    {
+      "type": "closing",
+      "notes": "Take questions. The executive summary is two keys away (Home, then Right twice) for the first one.",
+      "kicker": "Northwind Home · Five-year plan FY27–FY31",
+      "title": "Thank you",
+      "subtitle": "Questions",
+      "contact": "Northwind strategy team · strategy@northwind.example",
+      "graphic": "bars"
+    }
+  ]
+}

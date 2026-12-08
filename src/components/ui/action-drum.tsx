@@ -109,7 +109,7 @@ const CSS = `
   --adr-pad: 24px;
   --adr-chip-room: 64px;
   position: relative; container-type: inline-size; width: 100%; max-width: 400px;
-  font-family: var(--adr-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--adr-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: var(--adr-s3); line-height: 20px; color: var(--adr-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .adr {

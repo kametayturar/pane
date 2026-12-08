@@ -689,7 +689,7 @@ const CSS = `
   --aor-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; container-type: inline-size; container-name: aor; width: 100%; max-width: 1080px; margin-inline: auto;
   background: var(--aor-surface); border: 1px solid var(--aor-line); border-radius: 26px; color: var(--aor-t1);
-  font-family: var(--aor-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--aor-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px; line-height: 20px; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .aor {

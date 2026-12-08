@@ -108,7 +108,7 @@ const CSS = `
   max-width: 1040px;
   margin: 0;
   color: var(--dgd-t1);
-  font-family: var(--dgd-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--dgd-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

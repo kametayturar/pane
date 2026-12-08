@@ -26,7 +26,10 @@ the three styles (Classic, Mono, Glass) only override tokens.
 - 13px/20px body, 12–12.5px meta, 14–15px titles (500), big numbers 19–24px with `tabular-nums`.
 - Display serif only for editorial pieces (`"Instrument Serif", Georgia, serif`); monospace only for code, tool names and telemetry.
 - Radii: 6–8 for chips and buttons, 10–12 for cards, 16–24 for stages. Cards: surface + `--xx-shadow`, no borders.
-- Status colours are tints, not fills: running = accent on 10% accent, done = green on 10% green, failed = red on 10% red, waiting = amber.
+- Status is said in words and shape, in muted ink: "Running", "Done 2m ago", "Waiting for you", with at most a plain line
+  icon or a small dot. Routine states get no colour (no green ticks, amber "waiting", tinted pills or rows). The accent
+  marks the one live or selected thing; the destructive red is only for a real error the user must act on, as text,
+  not a filled box. Colour otherwise appears only where the data means something (a balance going down, a chart series).
 
 ### Motion
 - **One curve everywhere:** `cubic-bezier(.22, 1, .36, 1)` – starts fast, settles gently. Durations 160–560ms.

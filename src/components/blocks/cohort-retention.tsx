@@ -169,7 +169,7 @@ const CSS = `
   border: 1px solid color-mix(in oklab, var(--chr-ink) 7.5%, transparent);
   border-radius: 16px;
   padding: 16px 20px 18px;
-  font-family: var(--chr-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--chr-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

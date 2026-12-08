@@ -383,7 +383,7 @@ const CSS = `
   --aap-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; container-type: inline-size; container-name: aap; width: 100%; max-width: 640px; margin-inline: auto;
   background: var(--aap-surface); border: 1px solid var(--aap-line); border-radius: 24px; color: var(--aap-t1);
-  font-family: var(--aap-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--aap-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px; line-height: 19.6px; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .aap {

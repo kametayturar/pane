@@ -1,31 +1,5 @@
 "use client"
 
-/**
- * Landing CTA – the closing band of a product landing page.
- *
- * A large rounded panel with a fine dotted texture holds a two-line headline (the second line muted), one
- * paragraph, a primary and a secondary button, a small reassurance line and an optional row of two to four
- * small text links. On the right sits the media slot. With no `media`, it shows a small card with three
- * setup rows that tick themselves off one after another when the band scrolls into view, then settle.
- *
- * ```tsx
- * <LandingCta
- *   headline={["Monday's queue,", "already drafted."]}
- *   description="Connect your support inbox. Atlas drafts every reply and waits for your approval."
- *   primaryAction={{ label: "Start free", href: "/signup" }}
- *   secondaryAction={{ label: "Book a demo", href: "/demo" }}
- *   reassurance="No card needed."
- *   links={[{ label: "For support leads", href: "/leads" }]}
- *   tone="accent" layout="split"
- * />
- * ```
- *
- * `tone` picks the panel: the accent colour, near-black ink, or a soft neutral panel with dark text. `layout`
- * "centered" drops the media and centres the copy. Every text colour on every tone keeps a 4.5:1 contrast
- * ratio in Classic, Mono and Glass, light and dark. Content is plain data (`DEFAULT_LANDING_CTA`), so a page
- * builder can edit and save it as JSON. The band rises in once; `reveal={false}` or reduced motion shows it still.
- */
-
 import * as React from "react"
 import { Check } from "lucide-react"
 
@@ -453,7 +427,31 @@ function ChecklistMock({ mock, animate, start }: { mock: LandingCtaMock; animate
 /*                                     CTA                                    */
 /* -------------------------------------------------------------------------- */
 
-/** The closing band of a landing page: a two-tone headline, a paragraph and two buttons on a dotted panel, beside a small checklist that completes itself. */
+/**
+ * Landing CTA – the closing band of a product landing page.
+ *
+ * A large rounded panel with a fine dotted texture holds a two-line headline (the second line muted), one
+ * paragraph, a primary and a secondary button, a small reassurance line and an optional row of two to four
+ * small text links. On the right sits the media slot. With no `media`, it shows a small card with three
+ * setup rows that tick themselves off one after another when the band scrolls into view, then settle.
+ *
+ * ```tsx
+ * <LandingCta
+ *   headline={["Monday's queue,", "already drafted."]}
+ *   description="Connect your support inbox. Atlas drafts every reply and waits for your approval."
+ *   primaryAction={{ label: "Start free", href: "/signup" }}
+ *   secondaryAction={{ label: "Book a demo", href: "/demo" }}
+ *   reassurance="No card needed."
+ *   links={[{ label: "For support leads", href: "/leads" }]}
+ *   tone="accent" layout="split"
+ * />
+ * ```
+ *
+ * `tone` picks the panel: the accent colour, near-black ink, or a soft neutral panel with dark text. `layout`
+ * "centered" drops the media and centres the copy. Every text colour on every tone keeps a 4.5:1 contrast
+ * ratio in Classic, Mono and Glass, light and dark. Content is plain data (`DEFAULT_LANDING_CTA`), so a page
+ * builder can edit and save it as JSON. The band rises in once; `reveal={false}` or reduced motion shows it still.
+ */
 export function LandingCta({
   headline = DEFAULT_LANDING_CTA.headline as [string, string?],
   description = DEFAULT_LANDING_CTA.description,

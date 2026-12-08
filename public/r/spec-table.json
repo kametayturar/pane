@@ -5,7 +5,7 @@
   "description": "A precise data table: sorting, selection, dither score bars, sticky headers and a readout footer.",
   "dependencies": [],
   "registryDependencies": [
-    "utils"
+    "https://paneui.vercel.app/r/utils.json"
   ],
   "files": [
     {

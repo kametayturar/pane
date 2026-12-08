@@ -75,7 +75,7 @@ const CSS = `
   --gmn-sep: color-mix(in oklab, var(--gmn-ink) 9%, transparent);
   --gmn-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative; display: inline-block; vertical-align: top; max-width: 100%;
-  font-family: var(--gmn-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--gmn-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px; line-height: 20px; font-weight: 400; color: var(--gmn-t1); -webkit-font-smoothing: antialiased;
 }
 :is(.dark, [data-theme="dark"]) .gmn {

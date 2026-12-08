@@ -1,26 +1,5 @@
 "use client"
 
-/**
- * Terminal Transcript – an agent's shell session as blocks with real semantics, not a typing animation.
- *
- * Each command is one block: the command line in mono, its output under it with standard error set apart in type
- * (stronger ink and a hairline rule, never a red wall), and how it ended written as words on the right
- * ("done in 2.1 s", "failed, exit 1", "running 3.2 s"). Long finished output folds itself into one sentence that
- * counts what is inside ("48 lines, 2 warnings") and keeps the warnings and errors visible while folded. A failed
- * command is the only thing that takes colour. Copy and Re-run are plain text actions that appear on hover and focus.
- * While a command runs, lines land at the bottom and the view follows, unless the reader has scrolled up: then a
- * quiet "3 new lines" button appears instead.
- *
- * Usage:
- *   <TerminalTranscript />                                  // plays the built-in Atlas session
- *   <TerminalTranscript blocks={blocks} onRerun={...} />    // your data, rendered as it is (update it as lines arrive)
- *   <TerminalTranscript blocks={script} streaming />        // plays your blocks over time, as if live
- *
- * Keyboard: Tab reaches the current command; Up/Down (and Page Up/Down, Home/End) move between commands;
- * Enter or Space folds and opens long output; C copies the command and its output; R runs it again; Escape
- * goes from an action back to its command, or folds open output.
- */
-
 import * as React from "react"
 import { ArrowDown, ChevronRight } from "lucide-react"
 
@@ -108,7 +87,7 @@ const CSS = `
   --trx-mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --trx-r: 20px; --trx-rb: 12px; --trx-px: 20px;
   position: relative; container-type: inline-size; width: 100%; max-width: 640px;
-  font: 13px/20px var(--trx-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--trx-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--trx-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .trx {
@@ -636,6 +615,26 @@ const BlockView = React.memo(function BlockView({ b, index, count, showCwd, open
 /*                             TerminalTranscript                             */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Terminal Transcript – an agent's shell session as blocks with real semantics, not a typing animation.
+ *
+ * Each command is one block: the command line in mono, its output under it with standard error set apart in type
+ * (stronger ink and a hairline rule, never a red wall), and how it ended written as words on the right
+ * ("done in 2.1 s", "failed, exit 1", "running 3.2 s"). Long finished output folds itself into one sentence that
+ * counts what is inside ("48 lines, 2 warnings") and keeps the warnings and errors visible while folded. A failed
+ * command is the only thing that takes colour. Copy and Re-run are plain text actions that appear on hover and focus.
+ * While a command runs, lines land at the bottom and the view follows, unless the reader has scrolled up: then a
+ * quiet "3 new lines" button appears instead.
+ *
+ * Usage:
+ *   <TerminalTranscript />                                  // plays the built-in Atlas session
+ *   <TerminalTranscript blocks={blocks} onRerun={...} />    // your data, rendered as it is (update it as lines arrive)
+ *   <TerminalTranscript blocks={script} streaming />        // plays your blocks over time, as if live
+ *
+ * Keyboard: Tab reaches the current command; Up/Down (and Page Up/Down, Home/End) move between commands;
+ * Enter or Space folds and opens long output; C copies the command and its output; R runs it again; Escape
+ * goes from an action back to its command, or folds open output.
+ */
 export function TerminalTranscript(props: TerminalTranscriptProps) {
   const { blocks, lineInterval = 36, agent = "Atlas", title, foldAt = 12, maxHeight = 440, onRerun, onCopy, agentId, className } = props
   const streaming = props.streaming ?? blocks === undefined

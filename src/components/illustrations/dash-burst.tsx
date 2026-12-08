@@ -254,7 +254,7 @@ const CSS = `
   --dbu-ease: cubic-bezier(.22, 1, .36, 1);
   --dbu-s: 100cqw;
   position: relative; container-type: inline-size; width: 100%; max-width: 560px; margin-inline: auto;
-  font: 13px/20px var(--dbu-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--dbu-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--dbu-t1); -webkit-font-smoothing: antialiased;
 }
 :is(.dark, [data-theme="dark"]) .dbu { --dbu-ink: #fff; --dbu-surface: #1c1c1e; --dbu-accent: #4d8dff; --dbu-t1: color-mix(in oklab, var(--dbu-ink) 90%, transparent); --dbu-t2: color-mix(in oklab, var(--dbu-ink) 62%, transparent); --dbu-t3: color-mix(in oklab, var(--dbu-ink) 46%, transparent); --dbu-line: color-mix(in oklab, var(--dbu-ink) 16%, transparent) }

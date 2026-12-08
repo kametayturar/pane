@@ -154,7 +154,7 @@ const CSS = `
   --dtf-shadow: 0 0 0 .5px rgb(0 0 0 / .06), 0 1px 1px -1px rgb(0 0 0 / .1), 0 2px 6px -2px rgb(0 0 0 / .06);
   --dtf-scale: 1;
   margin: 0; width: 100%; max-width: ${W}px; text-align: left;
-  font-family: var(--dtf-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--dtf-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px; line-height: 20px; -webkit-font-smoothing: antialiased; color: var(--dtf-t1);
 }
 :is(.dark, [data-theme="dark"]) .dtf {

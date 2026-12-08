@@ -1,29 +1,5 @@
 "use client"
 
-/**
- * Diff Review – review the code changes a coding agent proposes, one hunk at a time.
- *
- * Built for deciding, not for displaying a diff. The header carries a big count ("5 changes left") that goes down as
- * you work. One hunk is open at a time: A accepts it, R rejects it, J/K or the arrows move, U undoes the last
- * decision. A decided hunk folds to one line ("Accepted: rename fetchUser to loadUser, 2 lines"; a rejected one is
- * struck) and the next undecided hunk opens. When none are left the header becomes a sentence ("4 accepted,
- * 1 rejected") with one Apply button. Additions and removals are marked in type (a leading + or −, weight, strike)
- * and only quietly tinted, so the piece reads the same in Mono.
- *
- * ```tsx
- * <DiffReview />                                   // Atlas's built-in change, opens with one hunk accepted
- * <DiffReview
- *   agent="Atlas"
- *   hunks={hunks}                                  // { id?, file, header, summary, lines: { kind, text, oldNo?, newNo? }[] }[]
- *   onDecide={(id, decision, all) => save(all)}    // decision is "accept" | "reject" | null (undecided again)
- *   onApply={(accepted, all) => write(accepted)}
- * />
- * ```
- *
- * Decisions are uncontrolled by default (`defaultDecisions`); pass `decisions` to control them. Line numbers are
- * taken from each line, or counted from the hunk header (`@@ -12,7 +12,9 @@`) when a line has none.
- */
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -111,7 +87,7 @@ const CSS = `
   --drv-ease: cubic-bezier(.22, 1, .36, 1);
   --drv-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   position: relative; container-type: inline-size; width: 100%; max-width: 640px;
-  font: 14px/22px var(--drv-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 14px/22px var(--drv-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--drv-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .drv {
@@ -509,6 +485,29 @@ function useAgentNode(el: React.RefObject<Element | null>, node: AgentNode) {
 type Step = { id: string; prev: DiffReviewDecision | null }
 type Phase = "review" | "done" | "applied"
 
+/**
+ * Diff Review – review the code changes a coding agent proposes, one hunk at a time.
+ *
+ * Built for deciding, not for displaying a diff. The header carries a big count ("5 changes left") that goes down as
+ * you work. One hunk is open at a time: A accepts it, R rejects it, J/K or the arrows move, U undoes the last
+ * decision. A decided hunk folds to one line ("Accepted: rename fetchUser to loadUser, 2 lines"; a rejected one is
+ * struck) and the next undecided hunk opens. When none are left the header becomes a sentence ("4 accepted,
+ * 1 rejected") with one Apply button. Additions and removals are marked in type (a leading + or −, weight, strike)
+ * and only quietly tinted, so the piece reads the same in Mono.
+ *
+ * ```tsx
+ * <DiffReview />                                   // Atlas's built-in change, opens with one hunk accepted
+ * <DiffReview
+ *   agent="Atlas"
+ *   hunks={hunks}                                  // { id?, file, header, summary, lines: { kind, text, oldNo?, newNo? }[] }[]
+ *   onDecide={(id, decision, all) => save(all)}    // decision is "accept" | "reject" | null (undecided again)
+ *   onApply={(accepted, all) => write(accepted)}
+ * />
+ * ```
+ *
+ * Decisions are uncontrolled by default (`defaultDecisions`); pass `decisions` to control them. Line numbers are
+ * taken from each line, or counted from the hunk header (`@@ -12,7 +12,9 @@`) when a line has none.
+ */
 export function DiffReview(props: DiffReviewProps) {
   const { agent = "Atlas", hunks: hunksProp, decisions: decisionsProp, defaultDecisions, onDecide, onApply, applyLabel = "Apply", agentId, className } = props
   const bare = hunksProp === undefined && decisionsProp === undefined && defaultDecisions === undefined && onDecide === undefined && onApply === undefined

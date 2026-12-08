@@ -5,18 +5,6 @@ import { Menu, Moon, Sun, X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-/**
- * Landing Nav – the slim top bar of a landing page.
- *
- * Brand mark and name on the left, three to five centred links, and on the right an optional text link,
- * an optional theme toggle and one filled action. Sticky by default: once the page (or the nearest scrolling
- * parent) has scrolled a little, the bar gains a hairline and a solid background in one eased change.
- * Below 720px of its own width the links fold into a menu button that opens a full-width panel under the bar
- * (a disclosure: `aria-expanded`, focus moves in, Escape or an outside click closes it, focus returns).
- *
- * Content is plain data (`DEFAULT_LANDING_NAV`), so a page builder can edit and save it as JSON.
- */
-
 /* -------------------------------------------------------------------------- */
 /*                                   Types                                    */
 /* -------------------------------------------------------------------------- */
@@ -99,7 +87,7 @@ const CSS = `
   display: block;
   width: 100%;
   container: lnv / inline-size;
-  font: 14px/20px var(--lnv-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 14px/20px var(--lnv-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--lnv-t1);
   text-align: left;
   -webkit-font-smoothing: antialiased;
@@ -288,6 +276,17 @@ const isCurrent = (link: LandingNavLink, current?: string) => !!current && (link
 /*                                  Component                                 */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Landing Nav – the slim top bar of a landing page.
+ *
+ * Brand mark and name on the left, three to five centred links, and on the right an optional text link,
+ * an optional theme toggle and one filled action. Sticky by default: once the page (or the nearest scrolling
+ * parent) has scrolled a little, the bar gains a hairline and a solid background in one eased change.
+ * Below 720px of its own width the links fold into a menu button that opens a full-width panel under the bar
+ * (a disclosure: `aria-expanded`, focus moves in, Escape or an outside click closes it, focus returns).
+ *
+ * Content is plain data (`DEFAULT_LANDING_NAV`), so a page builder can edit and save it as JSON.
+ */
 export function LandingNav({
   brand = DEFAULT_LANDING_NAV.brand,
   brandHref = DEFAULT_LANDING_NAV.brandHref,

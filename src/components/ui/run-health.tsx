@@ -1,26 +1,5 @@
 "use client"
 
-/**
- * Run Health – how a recurring thing has been doing, as quiet squares and a sentence.
- *
- * One small square per run or per day. Periods that went fine stay neutral ink; only a failed period takes the
- * destructive tone, and a degraded one is a half-filled neutral square, so the row also reads in Mono. Above the
- * row, large type states the result ("176 of 179 runs passed") and a second line names the last problem. Moving
- * along the squares by pointer or arrow keys swaps that line for the period under the cursor; Enter or a click
- * selects it and calls `onSelect`, so a product can open that run. When a new run arrives, its square lands at the
- * right end and the row shifts by one.
- *
- * ```tsx
- * <RunHealth />                                     // three agents' nightly runs, built in
- * <RunHealth runs={uptime} unit="days" verb="healthy" title="Billing API" span="90 days" />
- * <RunHealth rows={[{ id: "atlas", name: "Atlas", runs }, …]} limit={60} onSelect={(run, row) => open(run.id)} />
- * ```
- *
- * Rows align from the right: the last run of every row sits in the last column and shares its date, so give the
- * rows the same periods (status "none" marks a period with no run). Keyboard: one Tab stop for all squares,
- * ←/→ move along a row, ↑/↓ move between rows in the same column, Home/End jump, Enter or Space selects, Escape clears.
- */
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -127,7 +106,7 @@ const CSS = `
   --rnh-ease: cubic-bezier(.22, 1, .36, 1);
   --rnh-pad: 28px;
   position: relative; container-type: inline-size; width: 100%; max-width: 720px;
-  font: 13px/20px var(--rnh-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--rnh-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--rnh-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .rnh {
@@ -459,6 +438,26 @@ type Cell = { key: string; run: RunHealthRun | null }
 type Pos = { r: number; c: number }
 const cellKey = (rowId: string, k: string) => `${rowId}\u0001${k}`
 
+/**
+ * Run Health – how a recurring thing has been doing, as quiet squares and a sentence.
+ *
+ * One small square per run or per day. Periods that went fine stay neutral ink; only a failed period takes the
+ * destructive tone, and a degraded one is a half-filled neutral square, so the row also reads in Mono. Above the
+ * row, large type states the result ("176 of 179 runs passed") and a second line names the last problem. Moving
+ * along the squares by pointer or arrow keys swaps that line for the period under the cursor; Enter or a click
+ * selects it and calls `onSelect`, so a product can open that run. When a new run arrives, its square lands at the
+ * right end and the row shifts by one.
+ *
+ * ```tsx
+ * <RunHealth />                                     // three agents' nightly runs, built in
+ * <RunHealth runs={uptime} unit="days" verb="healthy" title="Billing API" span="90 days" />
+ * <RunHealth rows={[{ id: "atlas", name: "Atlas", runs }, …]} limit={60} onSelect={(run, row) => open(run.id)} />
+ * ```
+ *
+ * Rows align from the right: the last run of every row sits in the last column and shares its date, so give the
+ * rows the same periods (status "none" marks a period with no run). Keyboard: one Tab stop for all squares,
+ * ←/→ move along a row, ↑/↓ move between rows in the same column, Home/End jump, Enter or Space selects, Escape clears.
+ */
 export function RunHealth(props: RunHealthProps) {
   const {
     rows: rowsProp,

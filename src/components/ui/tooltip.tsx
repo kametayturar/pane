@@ -129,7 +129,7 @@ html[data-style="glass"] .tlt-card { background-color: var(--pane-tint); backgro
 }
 
 /* The tip. It lives in a portal, so it carries its own tokens and a fixed position. */
-.tlt-tip { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; font: 13px/18px var(--tlt-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); -webkit-font-smoothing: antialiased }
+.tlt-tip { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; font: 13px/18px var(--tlt-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif)); -webkit-font-smoothing: antialiased }
 .tlt-tip *, .tlt-tip *::before, .tlt-tip *::after { box-sizing: border-box }
 .tlt-body {
   display: flex; align-items: center; gap: 8px; width: max-content; max-width: min(280px, calc(100vw - 16px)); padding: 5px 8px; border-radius: var(--tlt-tipr);
@@ -150,7 +150,7 @@ html[data-style="glass"] .tlt-card { background-color: var(--pane-tint); backgro
 @keyframes tlt-out { to { opacity: 0; transform: scale(.98) } }
 
 /* The built-in toolbar */
-.tlt { position: relative; container-type: inline-size; width: 100%; max-width: 360px; font: 13px/20px var(--tlt-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); color: var(--tlt-t1); -webkit-font-smoothing: antialiased; text-align: left }
+.tlt { position: relative; container-type: inline-size; width: 100%; max-width: 360px; font: 13px/20px var(--tlt-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif)); color: var(--tlt-t1); -webkit-font-smoothing: antialiased; text-align: left }
 .tlt *, .tlt *::before, .tlt *::after { box-sizing: border-box }
 :where(.tlt) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer }
 :where(.tlt) p { margin: 0 }

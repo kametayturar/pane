@@ -90,7 +90,7 @@ const CSS = `
   --dre-line: color-mix(in oklab, var(--dre-ink) 9%, transparent); --dre-fill: color-mix(in oklab, var(--dre-ink) 4%, transparent);
   container-type: inline-size; width: 100%; max-width: 398px; margin-inline: auto; background: var(--dre-surface); color: var(--dre-ink);
   border: 1px solid var(--dre-line); border-radius: 34px;
-  font-family: var(--dre-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif); -webkit-font-smoothing: antialiased; letter-spacing: -.01em }
+  font-family: var(--dre-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif)); -webkit-font-smoothing: antialiased; letter-spacing: -.01em }
 :is(.dark, [data-theme="dark"]) .dre { --dre-ink: oklch(.97 0 0); --dre-surface: #171717; --dre-accent: oklch(.97 0 0); --dre-line: color-mix(in oklab, var(--dre-ink) 12%, transparent); --dre-fill: color-mix(in oklab, var(--dre-ink) 7%, transparent) }
 .dre *, .dre *::before, .dre *::after { box-sizing: border-box }
 .dre button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent }

@@ -94,12 +94,12 @@ in its own layer so the visual summary stays scannable.
 
 ## Building one fast
 
-**With Pane pieces** (a React page or a Pane-based Artifact):
+**With Pane pieces** (a React page, or an Artifact built from one: see the route below):
 
 ```tsx
 <GlossaryProvider terms={TERMS}>
   <header>…facts line, title, lede…</header>
-  <MetricGrid label="At a glance">…</MetricGrid>
+  <dl className="stats">…three or four figures: the number over a one-line label…</dl>
   <ReportTiles label="What changed" tiles={TILES} />
   <StepDiagram title="How a payment webhook is handled now" layout="grid" nodes={NODES} edges={EDGES} />
   <CheckGrid groups={CHECKS} />
@@ -120,11 +120,57 @@ in its own layer so the visual summary stays scannable.
 
 All four take plain JSON, so an agent can write the data straight from its notes: one array per section.
 
+Which pieces draw a title, so a heading is never doubled:
+
+- `ReportTiles` draws its `label` as the section heading (default "What changed"). Don't add your own heading above
+  it; pass `hideLabel` when the page already has one. `minTileWidth` defaults to 280.
+- `CheckGrid` draws no title. Put the heading on the page; its top line is the result sentence.
+- `StepDiagram` and `Glossary` draw `title` only when you pass it.
+- `GlossaryTerm` is inline and draws none.
+
+The stat row at the top is plain HTML, not a piece: a `<dl className="stats">` of three or four figures, each a
+number in large tabular type (`font-variant-numeric: tabular-nums`) over a one-line label, with hairline separators
+between them.
+
+**From pieces to one Artifact file.** An Artifact is a single HTML page, so build the page in a small Vite project and
+inline the bundle. This route was run end to end with all four pieces (one 307 KB file that opens from `file://`;
+tiles, squares and glossary rows open their popups, Esc closes them, no console errors, no Tailwind needed):
+
+```bash
+npm create vite@latest report -- --template react-ts && cd report && npm i
+curl -sO https://paneui.vercel.app/add.mjs && node add.mjs report-tiles check-grid step-diagram glossary-term
+npm i lucide-react clsx tailwind-merge          # what add.mjs prints; clsx and tailwind-merge are for lib/utils.ts
+```
+
+1. Point `@/` at `src/` in `vite.config.ts` and `tsconfig.app.json` (add.mjs checks this and says what is missing),
+   and set the build to one chunk with assets inlined:
+   `build: { assetsInlineLimit: 100_000_000, cssCodeSplit: false, modulePreload: false, rollupOptions: { output: { inlineDynamicImports: true } } }`.
+2. Replace the template's `src/index.css` with a small reset and delete `App.css` (the template centres the body).
+   Add `figure { margin: 0 }` for your own figures: without Tailwind's preflight a `<figure>` keeps the browser's
+   40px side margins (`step-diagram` already zeroes its own).
+3. Write the page in `src/App.tsx` from the skeleton above, with the data as arrays at the top of the file.
+4. `npx vite build`, then inline the one script and stylesheet into the HTML with a ten-line Node script:
+
+```js
+// inline.mjs – writes dist/report.html with the built JS and CSS inside it
+import { readFileSync, writeFileSync } from "node:fs"
+let html = readFileSync("dist/index.html", "utf8")
+html = html.replace(/<script type="module" crossorigin src="([^"]+)"><\/script>/g, (_, src) =>
+  `<script type="module">${readFileSync("dist" + src, "utf8").replaceAll("</script", "<\\/script")}</script>`)
+html = html.replace(/<link rel="stylesheet" crossorigin href="([^"]+)">/g, (_, href) =>
+  `<style>${readFileSync("dist" + href, "utf8")}</style>`)
+writeFileSync("dist/report.html", html)
+```
+
+5. Open `dist/report.html` from disk, click a tile and a square, press Esc, then publish that file as the Artifact.
+   Screenshots go in as files next to it (or as data URLs if the Artifact must be one file).
+   No Artifact tool in your setup? Deploy the same single HTML file (for example to Vercel) and hand over its URL.
+
 **As a plain HTML Artifact** (no React): follow the same rules by hand. One calm column (max about 1080px), a
 `<button>` per tile and per square, one hidden dialog element filled from a data array on click, one full-screen
 image viewer, SVG diagrams with a stage index that sets an `on` class on one node and its incoming edge, `aria-live`
-on the caption. The handoff page in Pane's round eight was built this way; the four pieces are that page made
-reusable.
+on the caption. The four pieces above are a hand-built page of exactly this kind, made reusable, so their files are
+the reference for the markup and CSS.
 
 ## Before you publish
 

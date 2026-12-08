@@ -45,7 +45,7 @@ const CSS = `
   max-width: 420px;
   aspect-ratio: 420 / 400;
   color: var(--vo-t2);
-  font-family: var(--vo-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--vo-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 13px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

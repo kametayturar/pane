@@ -4,7 +4,9 @@
   "title": "Pencil Greenhouse",
   "description": "A glass greenhouse after rain in coloured pencil and chalk: hatched leaves, wet panes and light falling through the roof.",
   "dependencies": [],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "https://paneui.vercel.app/r/pane-tokens.json"
+  ],
   "files": [
     {
       "path": "src/components/illustrations/pencil-greenhouse.tsx",

@@ -1,5 +1,13 @@
 # Instrument – the look of the Meridian screens and the Instrument kit
 
+> **A deliberate exception, used only when asked for.** Instrument is a self-contained alternative look with its own
+> rules: its two easing curves, one italic serif word in a display line, small uppercase tracked mono labels and one
+> pulsing signal dot are part of this look and are allowed **only** inside it – when you extend a Meridian screen, add
+> a piece to the "Instrument" group, or the person asks for the Instrument look by name. Everywhere else the
+> playbook's general rules apply ([look.md](look.md), [build.md](build.md), the slop list in
+> [playbook.md](playbook.md)): one easing curve, no italic accent words, no uppercase tracked labels, no pulses. Do not
+> mix the two looks on one page.
+
 Interfaces for AI that feel like precision instruments: you can read them, trust them and see where every number
 came from. Paper and ink, one signal colour, editorial type, measured motion. Where most AI UI is glossy and vague,
 Instrument is exact and calm – a field notebook crossed with an oscilloscope.

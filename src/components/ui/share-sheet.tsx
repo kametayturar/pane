@@ -79,7 +79,7 @@ const CSS = `
   --ss-btn: oklch(.15 0 0); --ss-btn-fg: #fff;
   --ss-shadow: 0 20px 48px 0 rgb(0 0 0 / .105), 0 3px 10px 0 rgb(0 0 0 / .045), 0 0 0 .5px rgb(0 0 0 / .05);
   --ss-ease: cubic-bezier(.22, 1, .36, 1);
-  font-family: var(--ss-font, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif); font-size: 14px; line-height: 20px; color: var(--ss-t1);
+  font-family: var(--ss-font, var(--pane-font, Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif)); font-size: 14px; line-height: 20px; color: var(--ss-t1);
   -webkit-font-smoothing: antialiased;
 }
 :is(.dark, [data-theme="dark"]) .ss {

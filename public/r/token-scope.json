@@ -5,7 +5,7 @@
   "description": "An oscilloscope for a live model stream: tokens per second, latency, stalls and tool calls.",
   "dependencies": [],
   "registryDependencies": [
-    "utils"
+    "https://paneui.vercel.app/r/utils.json"
   ],
   "files": [
     {

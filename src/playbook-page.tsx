@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowUpRight, Check, Copy } from "lucide-react"
 const SITE = "https://paneui.vercel.app"
 const MCP_LINE = `claude mcp add --transport http pane ${SITE}/api/mcp`
 const PROMPT = `Before you design or build anything, read the Pane playbook and follow it over your own defaults.
-- If the Pane MCP server is connected, call get_guide with topic "playbook" for the index, then get_guide with the topic for this job (landing, presentations, explainers, sound, video, look, build, glass or hand-drawn).
+- If the Pane MCP server is connected, call get_guide with topic "playbook" for the index, then get_guide with the topic for this job (landing, presentations, explainers, sound, video, spreadsheets, prototypes, icons, agentic-work, look, build, glass or hand-drawn).
 - Otherwise fetch ${SITE}/skills/pane/playbook.md and the guide it points to (${SITE}/skills/pane/<topic>.md). The piece catalog is ${SITE}/llms.txt.
 Use a Pane piece wherever one fits, use invented example content rather than real brands, and before you hand over, take screenshots in light and dark at desktop width and 390px, read them and fix what looks unfinished.`
 
@@ -22,6 +22,10 @@ const TOPICS: Topic[] = [
   { id: "explainers", title: "Reports and explainers", file: "/skills/pane/explainers.md", line: "Visual first, details on click, the Learn layer." },
   { id: "sound", title: "Sound", file: "/skills/pane/sound.md", line: "UI sounds, film sound, loudness." },
   { id: "video", title: "Video", file: "/skills/pane/video.md", line: "Beat grid, type-led scenes, cursor and callouts." },
+  { id: "spreadsheets", title: "Spreadsheets and models", file: "/skills/pane/spreadsheets.md", line: "Inputs to outputs, one scenario switch, checks." },
+  { id: "prototypes", title: "Prototypes", file: "/skills/pane/prototypes.md", line: "Clickable mock-ups and numbered design options." },
+  { id: "icons", title: "Icons", file: "/skills/pane/icons.md", line: "Options in code, judged at 16 px first." },
+  { id: "agentic-work", title: "Agentic work", file: "/skills/pane/agentic-work.md", line: "Splitting a job, worker briefs, checking results." },
   { id: "look", title: "Look", file: "/skills/pane/look.md", line: "Tokens, type, one easing, art." },
   { id: "build", title: "Build", file: "/skills/pane/build.md", line: "How a piece is made; the done-checklist." },
   { id: "glass", title: "Glass", file: "/skills/pane/glass.md", line: "The Liquid Glass recipe in three tiers." },
@@ -77,7 +81,11 @@ const CRAFTS: Craft[] = [
       piece("slide-waterfall", "Waterfall"),
       piece("slide-matrix", "Matrix"),
       piece("slide-table", "Table"),
+      piece("slide-issue-tree", "Issue tree"),
+      piece("slide-options", "Options"),
       piece("slide-roadmap", "Roadmap"),
+      piece("slide-workplan", "Work plan"),
+      piece("slide-scorecard", "Scorecard"),
     ],
     guides: ["presentations"],
   },
@@ -100,7 +108,7 @@ const CRAFTS: Craft[] = [
     rules: [
       "Send, receive, finish, fail, approve. Never hover, scroll, navigation or streaming tokens.",
       "Far below media: a limiter at -1.5 dBFS, a visible mute switch, muted by default under reduced motion.",
-      "In a film, hits land on the beat and on story moments; the mix measures about -14 LUFS.",
+      "In a film, hits land on the beat and on story moments; the mix measures -14 LUFS with true peak at or below -2 dBTP.",
     ],
     pieces: [piece("ui-sounds", "UI sounds")],
     guides: ["sound"],
@@ -114,8 +122,62 @@ const CRAFTS: Craft[] = [
       "The product stays still; a cursor uses it and callouts lift the real pixels. No drifting screenshots.",
       "Type is the main visual, one recurring object carries the story, transitions are shapes.",
     ],
-    pieces: [{ label: "Studio", href: "#/studio" }],
+    pieces: [
+      piece("kinetic-type", "Kinetic type"),
+      piece("cursor-callout", "Cursor callout"),
+      piece("subtitle-track", "Subtitle track"),
+      piece("beat-timeline", "Beat timeline"),
+      { label: "Studio", href: "#/studio" },
+    ],
     guides: ["video"],
+  },
+  {
+    id: "spreadsheets",
+    title: "Spreadsheets and models",
+    purpose: "The Excel growth model and work plan behind a deck, built by a script so anyone can trace and rebuild them.",
+    rules: [
+      "Every number is a blue input with a unit and a source, or a formula that points to one. Nothing typed on a calculation sheet.",
+      "The deck copies its numbers from one Outputs sheet, and a Checks sheet must read OK against every printed number.",
+      "One scenario switch picks current path, target or upside; the three are computed side by side, never in copies.",
+    ],
+    pieces: [],
+    guides: ["spreadsheets"],
+  },
+  {
+    id: "prototypes",
+    title: "Prototypes",
+    purpose: "A product that does not exist yet as something a reader can click, and design options laid side by side for one decision.",
+    rules: [
+      "One self-contained HTML file when it has to travel; a Pane app when it lives in a repo or becomes the product.",
+      "Sample data is believable and labelled as sample, kept apart from real facts with their sources.",
+      "Every view and demo step can be entered cold, so captures and walkthroughs repeat exactly.",
+    ],
+    pieces: [{ label: "Screens", href: "#/browse/Screens" }],
+    guides: ["prototypes"],
+  },
+  {
+    id: "icons",
+    title: "Icons",
+    purpose: "App icons, tab icons and marks that still read at 16 px, chosen from numbered options.",
+    rules: [
+      "Draw the options with a script and number them; three when the direction is clear, many when it is a search.",
+      "Judge every option at 16, 32 and 48 px on light and dark before anyone sees it large; drop what fails.",
+      "One drawing, two cuts: fewer, thicker parts below 48 px, the full drawing from 96 px.",
+    ],
+    pieces: [],
+    guides: ["icons"],
+  },
+  {
+    id: "agentic-work",
+    title: "Agentic work",
+    purpose: "How a job is split across agents, briefed, checked and handed over.",
+    rules: [
+      "Fix the shared interfaces first, then give one area to each worker with a full brief.",
+      "A worker's report is a claim: read the diff, rerun its checks and open its screenshots before the next task.",
+      "Nothing is committed, merged or deployed without the owner's say-so.",
+    ],
+    pieces: [],
+    guides: ["agentic-work"],
   },
   {
     id: "look",
@@ -784,14 +846,16 @@ function Index() {
                   <li key={r}>{r}</li>
                 ))}
               </ul>
-              <dl className="pbk-pieces">
-                <dt>{c.pieces.length === 1 && !c.pieces[0].href.startsWith("#/studio") ? "Piece" : c.pieces.every((p) => p.href === "#/studio") ? "Tool" : "Pieces"}</dt>
-                {c.pieces.map((p) => (
-                  <dd key={p.href}>
-                    <a href={p.href}>{p.label}</a>
-                  </dd>
-                ))}
-              </dl>
+              {c.pieces.length > 0 && (
+                <dl className="pbk-pieces">
+                  <dt>{c.pieces.length === 1 && !c.pieces[0].href.startsWith("#/studio") ? "Piece" : c.pieces.every((p) => p.href === "#/studio") ? "Tool" : "Pieces"}</dt>
+                  {c.pieces.map((p) => (
+                    <dd key={p.href}>
+                      <a href={p.href}>{p.label}</a>
+                    </dd>
+                  ))}
+                </dl>
+              )}
             </div>
           </section>
         ))}

@@ -1,27 +1,5 @@
 "use client"
 
-/**
- * Slide Executive Summary – the one page a senior reader keeps.
- *
- * The governing thought sits in a dark banner with its key phrase in the accent. Under it, three cards set up the
- * story as Situation, Complication and Question; three big numerals give today, the target and the growth a year
- * (each marked "assumption" when it is illustrative); and a short list of key lines points to the pages that prove
- * them. Around it, the shared content chrome: the section tracker, an action title, the takeaway bar and a footer
- * with the source and the page number.
- *
- * ```tsx
- * <SlideExecSummary
- *   title="Northwind can reach $2.0B by FY31 by refitting its stores and adding a compact format."
- *   banner={{ text: "Refit before expanding.", accent: "Refit before expanding" }}
- *   numbers={[{ value: "$1.2B", label: "Revenue today, FY26", assumption: true }, { value: "$2.0B", label: "Target, FY31", assumption: true }]}
- *   source="Source: Northwind plan model" page={1}
- * />
- * ```
- *
- * Drawn on a fixed 1920×1080 canvas scaled to its container (ResizeObserver), so it is identical in a gallery
- * tile, a deck and a screenshot. Every word is plain data (`DEFAULT_SLIDE_EXEC_SUMMARY`).
- */
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -41,7 +19,7 @@ export type SlideChromeProps = {
   sections?: string[]
   /** One-sentence takeaway; `accent` names a phrase inside `text` to set in the accent. */
   takeaway?: SlideMarkedText
-  /** A phrase inside a plain-string `takeaway` to set in the accent (same as `{ text, accent }`). */
+  /** A phrase inside `takeaway` to set in the accent (same as `{ text, accent }`; wins if both are given). */
   takeawayKey?: string
   /** Source line for the footer. */
   source?: string
@@ -263,6 +241,27 @@ function isActive(label: string, section?: string) {
 /*                                  Component                                 */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Slide Executive Summary – the one page a senior reader keeps.
+ *
+ * The governing thought sits in a dark banner with its key phrase in the accent. Under it, three cards set up the
+ * story as Situation, Complication and Question; three big numerals give today, the target and the growth a year
+ * (each marked "assumption" when it is illustrative); and a short list of key lines points to the pages that prove
+ * them. Around it, the shared content chrome: the section tracker, an action title, the takeaway bar and a footer
+ * with the source and the page number.
+ *
+ * ```tsx
+ * <SlideExecSummary
+ *   title="Northwind can reach $2.0B by FY31 by refitting its stores and adding a compact format."
+ *   banner={{ text: "Refit before expanding.", accent: "Refit before expanding" }}
+ *   numbers={[{ value: "$1.2B", label: "Revenue today, FY26", assumption: true }, { value: "$2.0B", label: "Target, FY31", assumption: true }]}
+ *   source="Source: Northwind plan model" page={1}
+ * />
+ * ```
+ *
+ * Drawn on a fixed 1920×1080 canvas scaled to its container (ResizeObserver), so it is identical in a gallery
+ * tile, a deck and a screenshot. Every word is plain data (`DEFAULT_SLIDE_EXEC_SUMMARY`).
+ */
 export function SlideExecSummary({
   section,
   sections = DEFAULT_SLIDE_EXEC_SUMMARY.sections,
@@ -347,7 +346,7 @@ export function SlideExecSummary({
 
         {takeaway ? (
           <p className="slex-take">
-            <Marked value={typeof takeaway === "string" && takeawayKey ? { text: takeaway, accent: takeawayKey } : takeaway} />
+            <Marked value={takeawayKey ? { text: typeof takeaway === "string" ? takeaway : takeaway.text, accent: takeawayKey } : takeaway} />
           </p>
         ) : null}
         <footer className="slex-foot">

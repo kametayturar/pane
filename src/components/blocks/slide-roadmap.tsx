@@ -1,28 +1,5 @@
 "use client"
 
-/**
- * Slide Roadmap – a consulting deck page with three or four phases on a horizontal timeline, an investment card
- * (the total and its parts) and a dark block with the decisions needed now.
- *
- * Built on the Pane slide system: a fixed 1920×1080 canvas scaled to its container, with the shared chrome
- * (pill-tab section tracker, action title, takeaway bar, footer with source and page number).
- *
- * Phases are numbered circles joined by a hairline with a thin chevron between each pair, because they are a
- * real sequence; under each circle sit the period (small, warm), the phase name and up to three lines of what
- * happens. The investment card leads with the total as the page's one big numeral and splits it in a thin
- * stacked bar with direct labels. The decisions block is the dark governing-message banner, numbered because
- * the decisions are taken in order. The timeline draws once, left to right, the first time the slide appears.
- *
- * ```tsx
- * <SlideRoadmap
- *   phases={[{ period: "Days 1–90", name: "Pilot", items: ["Two compact stores"] }]}
- *   decisions={["Fund the 90-day pilot"]}
- * />
- * ```
- *
- * All words and numbers are plain data (`DEFAULT_SLIDE_ROADMAP`).
- */
-
 import * as React from "react"
 
 /* -------------------------------------------------------------------------- */
@@ -52,7 +29,8 @@ export type SlideRoadmapProps = {
   sections?: string[]
   title?: string
   titleKey?: string
-  takeaway?: string
+  /** One sentence; as `{ text, accent }` the accent phrase is set in the accent (same as `takeawayKey`). */
+  takeaway?: string | { text: string; accent?: string }
   takeawayKey?: string
   source?: string
   page?: number | string
@@ -296,7 +274,12 @@ function isActive(label: string, section?: string) {
   return l === s || l.split(/\s+/)[0] === s
 }
 
-type Chrome = Pick<SlideRoadmapProps, "section" | "sections" | "title" | "titleKey" | "takeaway" | "takeawayKey" | "source" | "page">
+/** A takeaway given as a plain string or as `{ text, accent }`. */
+type Takeaway = string | { text: string; accent?: string }
+const takeawayText = (t?: Takeaway) => (typeof t === "string" ? t : t?.text)
+const takeawayAccent = (t?: Takeaway) => (typeof t === "string" ? undefined : t?.accent)
+
+type Chrome = Omit<Pick<SlideRoadmapProps, "section" | "sections" | "title" | "titleKey" | "takeaway" | "takeawayKey" | "source" | "page">, "takeaway"> & { takeaway?: string }
 
 function Slide({ chrome, animate, className, children }: { chrome: Chrome; animate: boolean; className?: string; children: React.ReactNode }) {
   const fitRef = React.useRef<HTMLDivElement>(null)
@@ -363,6 +346,28 @@ function Chevron() {
   )
 }
 
+/**
+ * Slide Roadmap – a consulting deck page with three or four phases on a horizontal timeline, an investment card
+ * (the total and its parts) and a dark block with the decisions needed now.
+ *
+ * Built on the Pane slide system: a fixed 1920×1080 canvas scaled to its container, with the shared chrome
+ * (pill-tab section tracker, action title, takeaway bar, footer with source and page number).
+ *
+ * Phases are numbered circles joined by a hairline with a thin chevron between each pair, because they are a
+ * real sequence; under each circle sit the period (small, warm), the phase name and up to three lines of what
+ * happens. The investment card leads with the total as the page's one big numeral and splits it in a thin
+ * stacked bar with direct labels. The decisions block is the dark governing-message banner, numbered because
+ * the decisions are taken in order. The timeline draws once, left to right, the first time the slide appears.
+ *
+ * ```tsx
+ * <SlideRoadmap
+ *   phases={[{ period: "Days 1–90", name: "Pilot", items: ["Two compact stores"] }]}
+ *   decisions={["Fund the 90-day pilot"]}
+ * />
+ * ```
+ *
+ * All words and numbers are plain data (`DEFAULT_SLIDE_ROADMAP`).
+ */
 export function SlideRoadmap(props: SlideRoadmapProps) {
   const d = DEFAULT_SLIDE_ROADMAP
   const {
@@ -383,8 +388,8 @@ export function SlideRoadmap(props: SlideRoadmapProps) {
     sections: props.sections ?? d.sections,
     title: props.title ?? d.title,
     titleKey: props.titleKey ?? (props.title ? undefined : d.titleKey),
-    takeaway: props.takeaway ?? d.takeaway,
-    takeawayKey: props.takeawayKey ?? (props.takeaway ? undefined : d.takeawayKey),
+    takeaway: takeawayText(props.takeaway ?? d.takeaway),
+    takeawayKey: props.takeawayKey ?? (props.takeaway ? takeawayAccent(props.takeaway) : d.takeawayKey),
     source: props.source ?? d.source,
     page: props.page ?? d.page,
   }

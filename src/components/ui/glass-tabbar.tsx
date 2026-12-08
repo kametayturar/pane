@@ -57,7 +57,7 @@ const CSS = `
   --gtb-solid: #f6f6f8;
   --gtb-slot: 78px; --gtb-bh: 62px; --gtb-c: 0; --lift: 0;
   display: flex; justify-content: center; align-items: center; gap: 8px; pointer-events: none;
-  font-family: var(--gtb-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--gtb-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 12px; line-height: 16px; font-weight: 500; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none;
 }
 :where(.gtb) { position: absolute; left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 5 }

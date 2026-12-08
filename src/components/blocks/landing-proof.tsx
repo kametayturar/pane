@@ -1,28 +1,5 @@
 "use client"
 
-/**
- * Landing Proof – social proof without logos.
- *
- * A short heading (with an optional muted second line), then a row of two to four figures, each a large number
- * with tabular digits over a one-line label, separated by hairlines, with an optional source line under them.
- * Under that, one or two quotes: a short paragraph in larger type in plain quotation marks, and the person's
- * name, role and company in muted text beside a monogram circle drawn from their initials (no photos).
- *
- * ```tsx
- * <LandingProof
- *   title="Customers hear back sooner."
- *   figures={[{ value: 4, suffix: " min", label: "median time to a first reply" }]}
- *   quotes={[{ text: "Atlas has a draft waiting on every ticket.", name: "Maya Lindqvist", role: "Support lead", company: "Harbor & Finch" }]}
- *   show="both" align="left"
- * />
- * ```
- *
- * Each number counts up once from zero when the figures enter the viewport, on the house easing curve, while
- * an invisible copy of the final value holds the width so nothing shifts. Screen readers get the final value
- * straight away. With reduced motion or `reveal={false}` the numbers are simply there. Content is plain data
- * (`DEFAULT_LANDING_PROOF`), so a page builder can edit and save it as JSON.
- */
-
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -345,7 +322,28 @@ function CountUp({ figure, start, delay }: { figure: LandingProofFigure; start: 
 /*                                    Proof                                   */
 /* -------------------------------------------------------------------------- */
 
-/** Social proof without logos: a short heading, two to four figures that count up once, and one or two quotes with monograms. */
+/**
+ * Landing Proof – social proof without logos.
+ *
+ * A short heading (with an optional muted second line), then a row of two to four figures, each a large number
+ * with tabular digits over a one-line label, separated by hairlines, with an optional source line under them.
+ * Under that, one or two quotes: a short paragraph in larger type in plain quotation marks, and the person's
+ * name, role and company in muted text beside a monogram circle drawn from their initials (no photos).
+ *
+ * ```tsx
+ * <LandingProof
+ *   title="Customers hear back sooner."
+ *   figures={[{ value: 4, suffix: " min", label: "median time to a first reply" }]}
+ *   quotes={[{ text: "Atlas has a draft waiting on every ticket.", name: "Maya Lindqvist", role: "Support lead", company: "Harbor & Finch" }]}
+ *   show="both" align="left"
+ * />
+ * ```
+ *
+ * Each number counts up once from zero when the figures enter the viewport, on the house easing curve, while
+ * an invisible copy of the final value holds the width so nothing shifts. Screen readers get the final value
+ * straight away. With reduced motion or `reveal={false}` the numbers are simply there. Content is plain data
+ * (`DEFAULT_LANDING_PROOF`), so a page builder can edit and save it as JSON.
+ */
 export function LandingProof({
   title = DEFAULT_LANDING_PROOF.title,
   titleMuted = DEFAULT_LANDING_PROOF.titleMuted,

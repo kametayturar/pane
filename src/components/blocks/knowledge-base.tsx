@@ -179,7 +179,7 @@ const CSS = `
   border: 1px solid var(--kb-line);
   background: var(--kb-surface);
   color: var(--kb-t1);
-  font-family: var(--kb-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--kb-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   -webkit-font-smoothing: antialiased;

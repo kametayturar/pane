@@ -1,7 +1,7 @@
 # The Pane playbook
 
-This is the owner's playbook for agentic work: how he wants landing pages, decks, reports, sound, films and
-interfaces made. If you were handed Pane as a reference, start here, pick the guide for the job in front of you,
+This is the owner's playbook for agentic work: how he runs agents and how he wants landing pages, decks, models,
+prototypes, reports, icons, sound, films and interfaces made. If you were handed Pane as a reference, start here, pick the guide for the job in front of you,
 read it whole, and follow it over your own defaults. Every guide is one markdown file.
 
 How to read a guide:
@@ -27,6 +27,10 @@ How to read a guide:
 | `explainers` | A report, handoff or explainer page: visual first, details on click, the Learn layer. |
 | `sound` | Sound in an interface (the `ui-sounds` kit) or a product film: cues, layering, loudness. |
 | `video` | A product or explainer film in Remotion: beat grid, type-led scenes, cursor and callouts, render and measure. |
+| `spreadsheets` | An Excel growth model or work plan behind a deck: inputs to outputs, scenario switch, checks, Gantt. |
+| `prototypes` | A clickable mock-up or a design-options page: one HTML file or a Pane app, labelled sample data, scripted states. |
+| `icons` | An app icon, tab icon or mark: options drawn in code, judged at 16 px first, two cuts, the whole file set. |
+| `agentic-work` | Before you split a job across workers: briefs, checking results, verification passes, versions, the handoff, git rules. |
 | `catalog` | Every piece with tags and install commands, plus recipes per page type. |
 
 ## Rules that hold across every guide
@@ -38,3 +42,7 @@ How to read a guide:
   or boxes around everything.
 - Real content or plainly labelled sample data; never invented metrics or real brands you were not given.
 - Verify like a designer: screenshots at desktop and 390 px, light and dark, read and fixed before handing over.
+- The one exception is the Instrument look (`instrument`): its two easing curves, one italic serif word in a display
+  line, small uppercase tracked mono labels, status dots and one pulsing signal dot are allowed only inside it, when
+  you extend a Meridian screen, add to the Instrument group or are asked for it by name. Never mix the two looks on
+  one page.

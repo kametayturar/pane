@@ -171,7 +171,7 @@ function InstallPill({ slugs, className, size = "md" }: { slugs: string[]; class
   const prefix = "npx shadcn@latest add"
   const base = `${SITE}/r/`
   // Shown and copied from the same parts. Below md the command stacks on three lines, so a long piece name is never clipped.
-  const cmd = `${prefix} ${base}${name}.json`
+  const cmd = `${prefix} ${base}${name}.json --overwrite`
   return (
     <button
       type="button"
@@ -980,7 +980,7 @@ function WorksWith({ find, groups }: { find: (s: string) => LandingEntry | undef
             Sits beside the components you already have.
           </h2>
           <p className="mt-4 max-w-md text-[16px] leading-7 text-neutral-500 dark:text-neutral-400">
-            Pane installs through the shadcn registry with <span className="font-mono text-[14px] whitespace-nowrap text-neutral-700 dark:text-neutral-300">npx shadcn@latest add</span>. Each piece lands in the same folder as your shadcn/ui components, uses the same Tailwind and adds no extra dependency.
+            Pane installs through the shadcn registry with <span className="font-mono text-[14px] whitespace-nowrap text-neutral-700 dark:text-neutral-300">npx shadcn@latest add</span>. Each piece lands in the same folder as your shadcn/ui components, carries its own CSS and needs no Tailwind of its own.
           </p>
         </Reveal>
         <Reveal delay={100}>

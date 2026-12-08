@@ -121,7 +121,7 @@ const CSS = `
   --rbar-r: 24px; --rbar-pr: 14px; --rbar-dr: 10px;
   --rbar-fs: calc(clamp(22px, 4.4cqw + 6px, 34px) * var(--rbar-scale, 1));
   position: relative; container-type: inline-size; width: 100%; max-width: 760px;
-  font: 13px/20px var(--rbar-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font: 13px/20px var(--rbar-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   color: var(--rbar-t1); -webkit-font-smoothing: antialiased; text-align: left;
 }
 :is(.dark, [data-theme="dark"]) .rbar {

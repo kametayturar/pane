@@ -1085,6 +1085,15 @@ html[data-style="mono"] .ibs {
   --ibs-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
+html[data-style="mono"] .btl {
+  --btl-ink: #000;
+  --btl-surface: #fff;
+  --btl-accent: #111;
+  --btl-shadow: 0 0 0 1px rgb(0 0 0 / .14);
+  --btl-ease: cubic-bezier(.2, .9, .1, 1);
+  --btl-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
 html[data-style="mono"] .bkl {
   --bkl-ink: #000;
   --bkl-surface: #fff;
@@ -1185,6 +1194,15 @@ html[data-style="mono"] .ccn {
   --ccn-accent: #111;
   --ccn-ease: cubic-bezier(.2, .9, .1, 1);
   --ccn-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html[data-style="mono"] .ccl {
+  --ccl-ink: #000;
+  --ccl-surface: #fff;
+  --ccl-accent: #111;
+  --ccl-shadow: 0 0 0 1px rgb(0 0 0 / .14);
+  --ccl-ease: cubic-bezier(.2, .9, .1, 1);
+  --ccl-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 html[data-style="mono"] .dgd {
@@ -1406,6 +1424,14 @@ html[data-style="mono"] .kck {
   --kck-accent: #111;
   --kck-ease: cubic-bezier(.2, .9, .1, 1);
   --kck-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html[data-style="mono"] .knt {
+  --knt-ink: #000;
+  --knt-surface: #fff;
+  --knt-accent: #111;
+  --knt-ease: cubic-bezier(.2, .9, .1, 1);
+  --knt-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 html[data-style="mono"] .ltb {
@@ -1858,6 +1884,15 @@ html[data-style="mono"] .stg {
   --stg-shadow: 0 0 0 1px rgb(0 0 0 / .14);
   --stg-ease: cubic-bezier(.2, .9, .1, 1);
   --stg-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html[data-style="mono"] .sbt {
+  --sbt-ink: #000;
+  --sbt-surface: #fff;
+  --sbt-accent: #111;
+  --sbt-shadow: 0 0 0 1px rgb(0 0 0 / .14);
+  --sbt-ease: cubic-bezier(.2, .9, .1, 1);
+  --sbt-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 html[data-style="mono"] .sbu {
@@ -3314,6 +3349,15 @@ html[data-style="mono"].dark .ibs {
   --ibs-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
+html[data-style="mono"].dark .btl {
+  --btl-ink: #fff;
+  --btl-surface: #0a0a0a;
+  --btl-accent: #f2f2f2;
+  --btl-shadow: 0 0 0 1px rgb(255 255 255 / .16);
+  --btl-ease: cubic-bezier(.2, .9, .1, 1);
+  --btl-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
 html[data-style="mono"].dark .bkl {
   --bkl-ink: #fff;
   --bkl-surface: #0a0a0a;
@@ -3414,6 +3458,15 @@ html[data-style="mono"].dark .ccn {
   --ccn-accent: #f2f2f2;
   --ccn-ease: cubic-bezier(.2, .9, .1, 1);
   --ccn-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html[data-style="mono"].dark .ccl {
+  --ccl-ink: #fff;
+  --ccl-surface: #0a0a0a;
+  --ccl-accent: #f2f2f2;
+  --ccl-shadow: 0 0 0 1px rgb(255 255 255 / .16);
+  --ccl-ease: cubic-bezier(.2, .9, .1, 1);
+  --ccl-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 html[data-style="mono"].dark .dgd {
@@ -3635,6 +3688,14 @@ html[data-style="mono"].dark .kck {
   --kck-accent: #f2f2f2;
   --kck-ease: cubic-bezier(.2, .9, .1, 1);
   --kck-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html[data-style="mono"].dark .knt {
+  --knt-ink: #fff;
+  --knt-surface: #0a0a0a;
+  --knt-accent: #f2f2f2;
+  --knt-ease: cubic-bezier(.2, .9, .1, 1);
+  --knt-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 html[data-style="mono"].dark .ltb {
@@ -4087,6 +4148,15 @@ html[data-style="mono"].dark .stg {
   --stg-shadow: 0 0 0 1px rgb(255 255 255 / .16);
   --stg-ease: cubic-bezier(.2, .9, .1, 1);
   --stg-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html[data-style="mono"].dark .sbt {
+  --sbt-ink: #fff;
+  --sbt-surface: #0a0a0a;
+  --sbt-accent: #f2f2f2;
+  --sbt-shadow: 0 0 0 1px rgb(255 255 255 / .16);
+  --sbt-ease: cubic-bezier(.2, .9, .1, 1);
+  --sbt-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 html[data-style="mono"].dark .sbu {
@@ -5599,6 +5669,15 @@ html[data-style="glass"] .ibs {
   --ibs-font: var(--pane-font);
 }
 
+html[data-style="glass"] .btl {
+  --btl-ink: var(--pane-ink);
+  --btl-surface: var(--pane-solid);
+  --btl-accent: var(--pane-accent);
+  --btl-shadow: var(--pane-shadow);
+  --btl-ease: var(--pane-ease);
+  --btl-font: var(--pane-font);
+}
+
 html[data-style="glass"] .bkl {
   --bkl-ink: var(--pane-ink);
   --bkl-surface: var(--pane-solid);
@@ -5699,6 +5778,15 @@ html[data-style="glass"] .ccn {
   --ccn-accent: var(--pane-accent);
   --ccn-ease: var(--pane-ease);
   --ccn-font: var(--pane-font);
+}
+
+html[data-style="glass"] .ccl {
+  --ccl-ink: var(--pane-ink);
+  --ccl-surface: var(--pane-solid);
+  --ccl-accent: var(--pane-accent);
+  --ccl-shadow: var(--pane-shadow);
+  --ccl-ease: var(--pane-ease);
+  --ccl-font: var(--pane-font);
 }
 
 html[data-style="glass"] .dgd {
@@ -5920,6 +6008,14 @@ html[data-style="glass"] .kck {
   --kck-accent: var(--pane-accent);
   --kck-ease: var(--pane-ease);
   --kck-font: var(--pane-font);
+}
+
+html[data-style="glass"] .knt {
+  --knt-ink: var(--pane-ink);
+  --knt-surface: var(--pane-solid);
+  --knt-accent: var(--pane-accent);
+  --knt-ease: var(--pane-ease);
+  --knt-font: var(--pane-font);
 }
 
 html[data-style="glass"] .ltb {
@@ -6374,6 +6470,15 @@ html[data-style="glass"] .stg {
   --stg-font: var(--pane-font);
 }
 
+html[data-style="glass"] .sbt {
+  --sbt-ink: var(--pane-ink);
+  --sbt-surface: var(--pane-solid);
+  --sbt-accent: var(--pane-accent);
+  --sbt-shadow: var(--pane-shadow);
+  --sbt-ease: var(--pane-ease);
+  --sbt-font: var(--pane-font);
+}
+
 html[data-style="glass"] .sbu {
   --sbu-ink: var(--pane-ink);
   --sbu-surface: var(--pane-solid);
@@ -6670,6 +6775,13 @@ html[data-style="glass"] .bkl {
   --bkl-t4: var(--pane-t4);
 }
 
+html[data-style="glass"] .btl {
+  --btl-t1: var(--pane-t1);
+  --btl-t2: var(--pane-t2);
+  --btl-t3: var(--pane-t3);
+  --btl-t4: var(--pane-t4);
+}
+
 html[data-style="glass"] .btn {
   --btn-t1: var(--pane-t1);
   --btn-t2: var(--pane-t2);
@@ -6699,6 +6811,13 @@ html[data-style="glass"] .ccb {
   --ccb-t1: var(--pane-t1);
   --ccb-t2: var(--pane-t2);
   --ccb-t3: var(--pane-t3);
+}
+
+html[data-style="glass"] .ccl {
+  --ccl-t1: var(--pane-t1);
+  --ccl-t2: var(--pane-t2);
+  --ccl-t3: var(--pane-t3);
+  --ccl-t4: var(--pane-t4);
 }
 
 html[data-style="glass"] .ccn {
@@ -7178,6 +7297,13 @@ html[data-style="glass"] .kb {
   --kb-t4: var(--pane-t4);
 }
 
+html[data-style="glass"] .knt {
+  --knt-t1: var(--pane-t1);
+  --knt-t2: var(--pane-t2);
+  --knt-t3: var(--pane-t3);
+  --knt-t4: var(--pane-t4);
+}
+
 html[data-style="glass"] .lau {
   --lau-t1: var(--pane-t1);
   --lau-t2: var(--pane-t2);
@@ -7526,6 +7652,12 @@ html[data-style="glass"] .rvg {
   --rvg-t2: var(--pane-t2);
   --rvg-t3: var(--pane-t3);
   --rvg-t4: var(--pane-t4);
+}
+
+html[data-style="glass"] .sbt {
+  --sbt-t1: var(--pane-t1);
+  --sbt-t2: var(--pane-t2);
+  --sbt-t3: var(--pane-t3);
 }
 
 html[data-style="glass"] .sbu {

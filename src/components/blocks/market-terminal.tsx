@@ -2087,7 +2087,7 @@ const CSS = `
   width: 100%;
   max-width: 1080px;
   color: var(--mt-t1);
-  font-family: var(--mt-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  font-family: var(--mt-font, var(--pane-font, Inter, InterVariable, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -.01em;

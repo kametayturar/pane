@@ -1,28 +1,5 @@
 "use client"
 
-/**
- * Slide Comparison Table – a consulting deck page with a designed table: rows of options, channels or risks;
- * columns of text and 0–4 rating dots; one highlighted row; an optional strip of guardrail figures under it.
- *
- * Built on the Pane slide system: a fixed 1920×1080 canvas scaled to its container, with the shared chrome
- * (pill-tab section tracker, action title, takeaway bar, footer with source and page number).
- *
- * The table is a real `<table>` with column headers, so screen readers read it as one. Ratings are drawn as
- * four dots, filled up to the score and hollow after it, with an accessible label ("Margin: 3 of 4"). Rows are
- * divided by hairlines only; the highlighted row sits on the pale tint with its name in the accent. Rows rise in
- * once, one after another, the first time the slide appears.
- *
- * ```tsx
- * <SlideTable
- *   columns={[{ label: "Channel" }, { label: "Job" }, { label: "Margin", kind: "rating" }]}
- *   rows={[["Big-box stores", "Show whole rooms", 3]]}
- *   highlightRow={0}
- * />
- * ```
- *
- * All words and numbers are plain data (`DEFAULT_SLIDE_TABLE`).
- */
-
 import * as React from "react"
 
 /* -------------------------------------------------------------------------- */
@@ -50,7 +27,8 @@ export type SlideTableProps = {
   sections?: string[]
   title?: string
   titleKey?: string
-  takeaway?: string
+  /** One sentence; as `{ text, accent }` the accent phrase is set in the accent (same as `takeawayKey`). */
+  takeaway?: string | { text: string; accent?: string }
   takeawayKey?: string
   source?: string
   page?: number | string
@@ -280,7 +258,12 @@ function isActive(label: string, section?: string) {
   return l === s || l.split(/\s+/)[0] === s
 }
 
-type Chrome = Pick<SlideTableProps, "section" | "sections" | "title" | "titleKey" | "takeaway" | "takeawayKey" | "source" | "page">
+/** A takeaway given as a plain string or as `{ text, accent }`. */
+type Takeaway = string | { text: string; accent?: string }
+const takeawayText = (t?: Takeaway) => (typeof t === "string" ? t : t?.text)
+const takeawayAccent = (t?: Takeaway) => (typeof t === "string" ? undefined : t?.accent)
+
+type Chrome = Omit<Pick<SlideTableProps, "section" | "sections" | "title" | "titleKey" | "takeaway" | "takeawayKey" | "source" | "page">, "takeaway"> & { takeaway?: string }
 
 function Slide({ chrome, animate, className, children }: { chrome: Chrome; animate: boolean; className?: string; children: React.ReactNode }) {
   const fitRef = React.useRef<HTMLDivElement>(null)
@@ -335,6 +318,28 @@ function Rating({ value, label }: { value: number; label: string }) {
   )
 }
 
+/**
+ * Slide Comparison Table – a consulting deck page with a designed table: rows of options, channels or risks;
+ * columns of text and 0–4 rating dots; one highlighted row; an optional strip of guardrail figures under it.
+ *
+ * Built on the Pane slide system: a fixed 1920×1080 canvas scaled to its container, with the shared chrome
+ * (pill-tab section tracker, action title, takeaway bar, footer with source and page number).
+ *
+ * The table is a real `<table>` with column headers, so screen readers read it as one. Ratings are drawn as
+ * four dots, filled up to the score and hollow after it, with an accessible label ("Margin: 3 of 4"). Rows are
+ * divided by hairlines only; the highlighted row sits on the pale tint with its name in the accent. Rows rise in
+ * once, one after another, the first time the slide appears.
+ *
+ * ```tsx
+ * <SlideTable
+ *   columns={[{ label: "Channel" }, { label: "Job" }, { label: "Margin", kind: "rating" }]}
+ *   rows={[["Big-box stores", "Show whole rooms", 3]]}
+ *   highlightRow={0}
+ * />
+ * ```
+ *
+ * All words and numbers are plain data (`DEFAULT_SLIDE_TABLE`).
+ */
 export function SlideTable(props: SlideTableProps) {
   const d = DEFAULT_SLIDE_TABLE
   const {
@@ -353,8 +358,8 @@ export function SlideTable(props: SlideTableProps) {
     sections: props.sections ?? d.sections,
     title: props.title ?? d.title,
     titleKey: props.titleKey ?? (props.title ? undefined : d.titleKey),
-    takeaway: props.takeaway ?? d.takeaway,
-    takeawayKey: props.takeawayKey ?? (props.takeaway ? undefined : d.takeawayKey),
+    takeaway: takeawayText(props.takeaway ?? d.takeaway),
+    takeawayKey: props.takeawayKey ?? (props.takeaway ? takeawayAccent(props.takeaway) : d.takeawayKey),
     source: props.source ?? d.source,
     page: props.page ?? d.page,
   }
