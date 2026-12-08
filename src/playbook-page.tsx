@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowUpRight, Check, Copy } from "lucide-react"
 const SITE = "https://paneui.vercel.app"
 const MCP_LINE = `claude mcp add --transport http pane ${SITE}/api/mcp`
 const PROMPT = `Before you design or build anything, read the Pane playbook and follow it over your own defaults.
-- If the Pane MCP server is connected, call get_guide with topic "playbook" for the index, then get_guide with the topic for this job (landing, presentations, explainers, sound, video, spreadsheets, prototypes, icons, agentic-work, look, build, glass or hand-drawn).
+- If the Pane MCP server is connected, call get_guide with topic "playbook" for the index, then get_guide with the topic for this job (landing, presentations, explainers, sound, video, spreadsheets, prototypes, icons, agent-ui, agentic-work, look, build, glass or hand-drawn).
 - Otherwise fetch ${SITE}/skills/pane/playbook.md and the guide it points to (${SITE}/skills/pane/<topic>.md). The piece catalog is ${SITE}/llms.txt.
 Use a Pane piece wherever one fits, use invented example content rather than real brands, and before you hand over, take screenshots in light and dark at desktop width and 390px, read them and fix what looks unfinished.`
 
@@ -25,6 +25,7 @@ const TOPICS: Topic[] = [
   { id: "spreadsheets", title: "Spreadsheets and models", file: "/skills/pane/spreadsheets.md", line: "Inputs to outputs, one scenario switch, checks." },
   { id: "prototypes", title: "Prototypes", file: "/skills/pane/prototypes.md", line: "Clickable mock-ups and numbered design options." },
   { id: "icons", title: "Icons", file: "/skills/pane/icons.md", line: "Options in code, judged at 16 px first." },
+  { id: "agent-ui", title: "Agent UI", file: "/skills/pane/agent-ui.md", line: "A piece and a rule for each moment of an agent run." },
   { id: "agentic-work", title: "Agentic work", file: "/skills/pane/agentic-work.md", line: "Splitting a job, worker briefs, checking results." },
   { id: "look", title: "Look", file: "/skills/pane/look.md", line: "Tokens, type, one easing, art." },
   { id: "build", title: "Build", file: "/skills/pane/build.md", line: "How a piece is made; the done-checklist." },
@@ -78,11 +79,13 @@ const CRAFTS: Craft[] = [
       piece("slide-deck", "Slide deck"),
       piece("slide-cover", "Cover"),
       piece("slide-exec-summary", "Executive summary"),
+      piece("slide-process", "Process"),
       piece("slide-waterfall", "Waterfall"),
       piece("slide-matrix", "Matrix"),
       piece("slide-table", "Table"),
       piece("slide-issue-tree", "Issue tree"),
       piece("slide-options", "Options"),
+      piece("slide-before-after", "Before and after"),
       piece("slide-roadmap", "Roadmap"),
       piece("slide-workplan", "Work plan"),
       piece("slide-scorecard", "Scorecard"),
@@ -166,6 +169,26 @@ const CRAFTS: Craft[] = [
     ],
     pieces: [],
     guides: ["icons"],
+  },
+  {
+    id: "agent-ui",
+    title: "Agent UI",
+    purpose: "The screens of an agent product: one piece for each moment of a run, in one status vocabulary.",
+    rules: [
+      "Show the action before you ask for approval, and keep stop reachable from the first token to the last.",
+      "Never hide cost: a live counter while the run goes, a receipt at the end.",
+      "Six status words everywhere: queued, running, waiting, done, failed, cancelled. Colour only for failed.",
+    ],
+    pieces: [
+      piece("agent-plan", "Plan"),
+      piece("tool-call-card", "Tool call"),
+      piece("approval-card", "Approval"),
+      piece("progress-tracker", "Progress"),
+      piece("usage-meter", "Usage meter"),
+      piece("diff-review", "Diff review"),
+      { label: "Agent Run", href: "#/browse/Screens" },
+    ],
+    guides: ["agent-ui"],
   },
   {
     id: "agentic-work",

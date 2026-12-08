@@ -35,9 +35,9 @@ Two jobs use this skill. Pick the one in front of you.
 4. **Wire real content**: pass the project's data and copy through each piece's exported props (read its types); set the
    brand on each piece's tokens (`--<prefix>-accent`, `--<prefix>-font`; override with `html .<prefix>, html.dark .<prefix> {…}`
    so your rule beats the piece's own dark rule). Pieces follow a `.dark` class or `data-theme="dark"` on an ancestor.
-   For Mono or Glass outside paneui.vercel.app: each piece's line in llms.txt says `Mono/Glass: built in` (it brings
-   `pane-tokens`: Glass tokens merged into your CSS and `components/glass-defs.tsx`) or `on paneui.vercel.app only`
-   (Classic elsewhere); glass.md lists both. Render `<GlassDefs />` once next to your app, then set `data-style="glass"`
+   Mono and Glass work outside paneui.vercel.app: every piece carries its own Mono and Glass rules and brings
+   `pane-tokens` (Glass tokens merged into your CSS and `components/glass-defs.tsx`). Render `<GlassDefs />` once
+   next to your app, then set `data-style="glass"`
    or `"mono"` on `<html>`. Glass needs colour behind it: `<GlassBackdrop fixed />` (the `glass-backdrop` piece). Pieces
    marked `draws its own glass surface` go bare on the page, never inside a glass panel of yours; style your own
    surfaces with the recipe in glass.md. `--pane-font` on `:root` sets the type of every piece. Done when no demo
@@ -67,5 +67,6 @@ done when every checklist line in build.md holds and the screenshots look finish
 - [references/spreadsheets.md](https://paneui.vercel.app/skills/pane/spreadsheets.md): Excel growth models and work plans behind a deck (inputs to outputs, scenario switch, checks against the deck, Gantt, openpyxl).
 - [references/prototypes.md](https://paneui.vercel.app/skills/pane/prototypes.md): clickable mock-ups and design-options pages (one HTML file or a Pane app, labelled sample data, scripted states, numbered options).
 - [references/icons.md](https://paneui.vercel.app/skills/pane/icons.md): app icons, tab icons and marks (options drawn in code, judged at 16 px first, small and full cuts, the whole file set).
+- [references/agent-ui.md](https://paneui.vercel.app/skills/pane/agent-ui.md): the UI of an agent product (which piece shows each moment of a run, the six shared status words, composing a full agent screen).
 - [references/agentic-work.md](https://paneui.vercel.app/skills/pane/agentic-work.md): how the owner runs agents (splitting a job, worker briefs, checking results, verification passes, versions, the handoff, git rules).
 - [references/catalog.md](https://paneui.vercel.app/skills/pane/catalog.md): the full catalog snapshot with recipes per page type.

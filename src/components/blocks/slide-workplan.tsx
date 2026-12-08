@@ -121,7 +121,7 @@ export const DEFAULT_SLIDE_WORKPLAN = {
 /* -------------------------------------------------------------------------- */
 
 const CSS = `
-.swp-fit {
+.swk-fit {
   --sl-ink: #0f1419; --sl-paper: #fff; --sl-accent: var(--pane-accent, #0060e2); --sl-accent-on-ink: #6aa5ff;
   --sl-warm: #a8742c; --sl-g1: #4a5260; --sl-g2: #8a919c; --sl-g3: #e4e7eb; --sl-tint: #eef3fb;
   --sl-bar: #c4c9d1; --sl-card: #f5f6f8; --sl-r: 20px; --sl-banner: #0f1419; --sl-on-banner: #fff; --sl-warm-on-ink: #d6aa68;
@@ -131,89 +131,89 @@ const CSS = `
   background: var(--sl-paper); box-shadow: 0 0 0 1px color-mix(in oklab, var(--sl-ink) 9%, transparent);
   container-type: inline-size;
 }
-:is(.dark, [data-theme="dark"]) .swp-fit {
+:is(.dark, [data-theme="dark"]) .swk-fit {
   --sl-ink: #f2f4f7; --sl-paper: #15181d; --sl-accent: var(--pane-accent, #4d8dff); --sl-accent-on-ink: #6aa5ff;
   --sl-warm: #d2a35e; --sl-g1: #b8bec8; --sl-g2: #868d98; --sl-g3: #2a2f37; --sl-tint: #1a2433;
   --sl-bar: #474d57; --sl-card: #1c2026; --sl-banner: #262b33; --sl-on-banner: #f2f4f7;
 }
-html[data-style="mono"] .swp-fit { --sl-accent: var(--sl-ink); --sl-accent-on-ink: var(--sl-on-banner); --sl-warm-on-ink: color-mix(in oklab, var(--sl-on-banner) 66%, transparent); --sl-warm: var(--sl-ink); --sl-tint: #f1f2f4; --sl-r: 6px; border-radius: 4px }
-html[data-style="mono"].dark .swp-fit { --sl-tint: #20242a }
-html[data-style="glass"] .swp-fit { border-radius: 18px; box-shadow: var(--pane-card, 0 0 0 1px rgb(0 0 0 / .08)) }
+html[data-style="mono"] .swk-fit { --sl-accent: var(--sl-ink); --sl-accent-on-ink: var(--sl-on-banner); --sl-warm-on-ink: color-mix(in oklab, var(--sl-on-banner) 66%, transparent); --sl-warm: var(--sl-ink); --sl-tint: #f1f2f4; --sl-r: 6px; border-radius: 4px }
+html[data-style="mono"].dark .swk-fit { --sl-tint: #20242a }
+html[data-style="glass"] .swk-fit { border-radius: 18px; box-shadow: var(--pane-card, 0 0 0 1px rgb(0 0 0 / .08)) }
 
-.swp {
+.swk {
   position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
-  transform: scale(var(--swp-s, .5)); display: flex; flex-direction: column; padding: 64px 96px 40px;
+  transform: scale(var(--swk-s, .5)); display: flex; flex-direction: column; padding: 64px 96px 40px;
   box-sizing: border-box; color: var(--sl-ink); font: 400 27px/1.4 var(--sl-font); font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased; text-align: left;
 }
-.swp *, .swp *::before, .swp *::after { box-sizing: border-box }
-:where(.swp) :is(h2, p, ol, ul, li) { margin: 0; padding: 0; list-style: none }
-.swp-tabs { display: flex; gap: 12px; margin-bottom: 40px }
-.swp-tab { height: 44px; padding: 0 22px; border-radius: 999px; display: inline-flex; align-items: center;
+.swk *, .swk *::before, .swk *::after { box-sizing: border-box }
+:where(.swk) :is(h2, p, ol, ul, li) { margin: 0; padding: 0; list-style: none }
+.swk-tabs { display: flex; gap: 12px; margin-bottom: 40px }
+.swk-tab { height: 44px; padding: 0 22px; border-radius: 999px; display: inline-flex; align-items: center;
   font-size: 20px; font-weight: 600; color: var(--sl-g2); box-shadow: inset 0 0 0 1.5px var(--sl-g3); white-space: nowrap }
-.swp-tab[aria-current] { background: var(--sl-ink); color: var(--sl-paper); box-shadow: none }
-.swp-title { font-size: 60px; line-height: 1.12; font-weight: 700; letter-spacing: -.022em; max-width: 1640px;
+.swk-tab[aria-current] { background: var(--sl-ink); color: var(--sl-paper); box-shadow: none }
+.swk-title { font-size: 60px; line-height: 1.12; font-weight: 700; letter-spacing: -.022em; max-width: 1640px;
   text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
-.swp-key { color: var(--sl-accent) }
-.swp-body { flex: 1; min-height: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: minmax(0, 1fr); gap: 32px }
-.swp-take { margin-top: 36px; background: var(--sl-g3); border-radius: 14px; padding: 20px 32px; font-size: 27px;
+.swk-key { color: var(--sl-accent) }
+.swk-body { flex: 1; min-height: 0; margin-top: 48px; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: minmax(0, 1fr); gap: 32px }
+.swk-take { margin-top: 36px; background: var(--sl-g3); border-radius: 14px; padding: 20px 32px; font-size: 27px;
   line-height: 1.35; font-weight: 500; color: var(--sl-ink) }
-.swp-take .swp-key { font-weight: 700 }
-.swp-foot { margin-top: 22px; display: flex; justify-content: space-between; gap: 48px; font-size: 18px; line-height: 1.3; color: var(--sl-g2) }
-.swp-foot span:last-child { font-variant-numeric: tabular-nums; flex: none }
-.swp-assume { font-size: 20px; font-weight: 500; color: var(--sl-warm); white-space: nowrap }
-@media (prefers-reduced-motion: reduce) { .swp *, .swp *::before, .swp *::after { animation: none !important } }
+.swk-take .swk-key { font-weight: 700 }
+.swk-foot { margin-top: 22px; display: flex; justify-content: space-between; gap: 48px; font-size: 18px; line-height: 1.3; color: var(--sl-g2) }
+.swk-foot span:last-child { font-variant-numeric: tabular-nums; flex: none }
+.swk-assume { font-size: 20px; font-weight: 500; color: var(--sl-warm); white-space: nowrap }
+@media (prefers-reduced-motion: reduce) { .swk *, .swk *::before, .swk *::after { animation: none !important } }
 
-.swp-main { grid-column: span 12; display: flex; flex-direction: column; min-height: 0 }
-.swp-cap { display: flex; align-items: baseline; gap: 14px; font-size: 24px; font-weight: 650; line-height: 1.25; margin-bottom: 14px }
-.swp-chart { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; --swp-lw: 420px; --swp-gap: 24px; --swp-hh: 72px }
-.swp-head { flex: none; height: var(--swp-hh); display: grid; grid-template-columns: var(--swp-lw) 1fr; column-gap: var(--swp-gap); border-bottom: 2px solid var(--sl-ink) }
-.swp-head-l { align-self: end; padding-bottom: 10px; font-size: 20px; font-weight: 600; color: var(--sl-g2) }
-.swp-cols { position: relative; display: grid; grid-template-rows: 1fr 1fr }
-.swp-groups, .swp-months { display: grid; grid-template-columns: repeat(var(--swp-n), 1fr) }
-.swp-groups span { font-size: 20px; font-weight: 650; color: var(--sl-warm); padding-left: 10px; align-self: center; white-space: nowrap }
-.swp-months span { font-size: 19px; color: var(--sl-g2); text-align: center; align-self: center }
-.swp-rows { position: relative; z-index: 1; flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr) }
-.swp-row { display: grid; grid-template-columns: var(--swp-lw) 1fr; column-gap: var(--swp-gap); align-items: center; border-bottom: 1.5px solid var(--sl-g3); min-height: 0 }
-.swp-name { font-size: 23px; line-height: 1.25; font-weight: 600; color: var(--sl-ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
-.swp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-.swp-lane { position: relative; height: 100% }
-.swp-bar { position: absolute; top: 50%; height: 38px; margin-top: -19px; border-radius: 8px; background: var(--sl-bar); color: var(--sl-ink);
+.swk-main { grid-column: span 12; display: flex; flex-direction: column; min-height: 0 }
+.swk-cap { display: flex; align-items: baseline; gap: 14px; font-size: 24px; font-weight: 650; line-height: 1.25; margin-bottom: 14px }
+.swk-chart { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; --swk-lw: 420px; --swk-gap: 24px; --swk-hh: 72px }
+.swk-head { flex: none; height: var(--swk-hh); display: grid; grid-template-columns: var(--swk-lw) 1fr; column-gap: var(--swk-gap); border-bottom: 2px solid var(--sl-ink) }
+.swk-head-l { align-self: end; padding-bottom: 10px; font-size: 20px; font-weight: 600; color: var(--sl-g2) }
+.swk-cols { position: relative; display: grid; grid-template-rows: 1fr 1fr }
+.swk-groups, .swk-months { display: grid; grid-template-columns: repeat(var(--swk-n), 1fr) }
+.swk-groups span { font-size: 20px; font-weight: 650; color: var(--sl-warm); padding-left: 10px; align-self: center; white-space: nowrap }
+.swk-months span { font-size: 19px; color: var(--sl-g2); text-align: center; align-self: center }
+.swk-rows { position: relative; z-index: 1; flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr) }
+.swk-row { display: grid; grid-template-columns: var(--swk-lw) 1fr; column-gap: var(--swk-gap); align-items: center; border-bottom: 1.5px solid var(--sl-g3); min-height: 0 }
+.swk-name { font-size: 23px; line-height: 1.25; font-weight: 600; color: var(--sl-ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.swk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.swk-lane { position: relative; height: 100% }
+.swk-bar { position: absolute; top: 50%; height: 38px; margin-top: -19px; border-radius: 8px; background: var(--sl-bar); color: var(--sl-ink);
   display: flex; align-items: center; padding-left: 12px; font-size: 19px; font-weight: 650; letter-spacing: .02em; overflow: hidden; white-space: nowrap; transform-origin: 0 50% }
-html[data-style="mono"] .swp-bar { border-radius: 3px }
-.swp-bar[data-crit] { background: var(--sl-accent); color: var(--sl-paper) }
-.swp-ms { position: absolute; top: 50%; width: 0; height: 0 }
-.swp-dia { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; transform: rotate(45deg) scale(.8); border-radius: 3px; background: var(--sl-ink); box-shadow: 0 0 0 4px var(--sl-paper) }
-.swp-ms[data-crit] .swp-dia { background: var(--sl-accent) }
-.swp-ms-l { position: absolute; top: -13px; left: 22px; font-size: 19px; line-height: 26px; font-weight: 600; color: var(--sl-g1); white-space: nowrap }
-.swp-ms[data-side="left"] .swp-ms-l { left: auto; right: 22px }
-.swp-grid, .swp-over { position: absolute; top: 0; bottom: 0; left: calc(var(--swp-lw) + var(--swp-gap)); right: 0; pointer-events: none }
-.swp-grid { z-index: 0 }
-.swp-over { z-index: 2 }
-.swp-gl { position: absolute; top: 0; bottom: 0; width: 1.5px; margin-left: -.75px; background: var(--sl-g3) }
-.swp-path { position: absolute; left: 0; right: 0; top: var(--swp-hh); bottom: 0; width: 100%; height: calc(100% - var(--swp-hh)); overflow: visible }
-.swp-today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--sl-ink); transform-origin: 50% 0 }
-.swp-today-l { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); padding: 0 10px; background: var(--sl-paper); font-size: 19px; line-height: 28px; font-weight: 700; color: var(--sl-ink); white-space: nowrap }
-.swp-legrow { flex: none; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 40px; font-size: 19px; line-height: 1.3; color: var(--sl-g1) }
-.swp-legend, .swp-owners { display: flex; align-items: center; gap: 28px; white-space: nowrap }
-.swp-legend > span { display: inline-flex; align-items: center; gap: 10px }
-.swp-owners { gap: 22px; color: var(--sl-g2) }
-.swp-owners b { color: var(--sl-ink); font-weight: 650; margin-right: 6px }
-.swp-sw-line { width: 28px; height: 4px; border-radius: 2px; background: var(--sl-accent) }
-.swp-sw-dia { width: 14px; height: 14px; border-radius: 2px; transform: rotate(45deg); background: var(--sl-ink) }
-.swp-sw-today { width: 2px; height: 22px; background: var(--sl-ink) }
+html[data-style="mono"] .swk-bar { border-radius: 3px }
+.swk-bar[data-crit] { background: var(--sl-accent); color: var(--sl-paper) }
+.swk-ms { position: absolute; top: 50%; width: 0; height: 0 }
+.swk-dia { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; transform: rotate(45deg) scale(.8); border-radius: 3px; background: var(--sl-ink); box-shadow: 0 0 0 4px var(--sl-paper) }
+.swk-ms[data-crit] .swk-dia { background: var(--sl-accent) }
+.swk-ms-l { position: absolute; top: -13px; left: 22px; font-size: 19px; line-height: 26px; font-weight: 600; color: var(--sl-g1); white-space: nowrap }
+.swk-ms[data-side="left"] .swk-ms-l { left: auto; right: 22px }
+.swk-grid, .swk-over { position: absolute; top: 0; bottom: 0; left: calc(var(--swk-lw) + var(--swk-gap)); right: 0; pointer-events: none }
+.swk-grid { z-index: 0 }
+.swk-over { z-index: 2 }
+.swk-gl { position: absolute; top: 0; bottom: 0; width: 1.5px; margin-left: -.75px; background: var(--sl-g3) }
+.swk-path { position: absolute; left: 0; right: 0; top: var(--swk-hh); bottom: 0; width: 100%; height: calc(100% - var(--swk-hh)); overflow: visible }
+.swk-today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--sl-ink); transform-origin: 50% 0 }
+.swk-today-l { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); padding: 0 10px; background: var(--sl-paper); font-size: 19px; line-height: 28px; font-weight: 700; color: var(--sl-ink); white-space: nowrap }
+.swk-legrow { flex: none; margin-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 40px; font-size: 19px; line-height: 1.3; color: var(--sl-g1) }
+.swk-legend, .swk-owners { display: flex; align-items: center; gap: 28px; white-space: nowrap }
+.swk-legend > span { display: inline-flex; align-items: center; gap: 10px }
+.swk-owners { gap: 22px; color: var(--sl-g2) }
+.swk-owners b { color: var(--sl-ink); font-weight: 650; margin-right: 6px }
+.swk-sw-line { width: 28px; height: 4px; border-radius: 2px; background: var(--sl-accent) }
+.swk-sw-dia { width: 14px; height: 14px; border-radius: 2px; transform: rotate(45deg); background: var(--sl-ink) }
+.swk-sw-today { width: 2px; height: 22px; background: var(--sl-ink) }
 
-.swp[data-build="wait"] .swp-bar { transform: scaleX(0) }
-.swp[data-build="wait"] :is(.swp-ms, .swp-path, .swp-today-l) { opacity: 0 }
-.swp[data-build="wait"] .swp-today { transform: scaleY(0) }
-.swp[data-build="play"] .swp-bar { animation: swp-x .8s var(--sl-ease) backwards; animation-delay: calc(var(--i, 0) * 90ms + 120ms) }
-.swp[data-build="play"] .swp-ms { animation: swp-fade .45s var(--sl-ease) backwards; animation-delay: calc(var(--i, 0) * 90ms + 700ms) }
-.swp[data-build="play"] .swp-path { animation: swp-fade .5s var(--sl-ease) backwards; animation-delay: 900ms }
-.swp[data-build="play"] .swp-today { animation: swp-y .7s var(--sl-ease) backwards; animation-delay: 1000ms }
-.swp[data-build="play"] .swp-today-l { animation: swp-fade .4s var(--sl-ease) backwards; animation-delay: 1250ms }
-@keyframes swp-x { from { transform: scaleX(0) } }
-@keyframes swp-y { from { transform: scaleY(0) } }
-@keyframes swp-fade { from { opacity: 0 } }
+.swk[data-build="wait"] .swk-bar { transform: scaleX(0) }
+.swk[data-build="wait"] :is(.swk-ms, .swk-path, .swk-today-l) { opacity: 0 }
+.swk[data-build="wait"] .swk-today { transform: scaleY(0) }
+.swk[data-build="play"] .swk-bar { animation: swk-x .8s var(--sl-ease) backwards; animation-delay: calc(var(--i, 0) * 90ms + 120ms) }
+.swk[data-build="play"] .swk-ms { animation: swk-fade .45s var(--sl-ease) backwards; animation-delay: calc(var(--i, 0) * 90ms + 700ms) }
+.swk[data-build="play"] .swk-path { animation: swk-fade .5s var(--sl-ease) backwards; animation-delay: 900ms }
+.swk[data-build="play"] .swk-today { animation: swk-y .7s var(--sl-ease) backwards; animation-delay: 1000ms }
+.swk[data-build="play"] .swk-today-l { animation: swk-fade .4s var(--sl-ease) backwards; animation-delay: 1250ms }
+@keyframes swk-x { from { transform: scaleX(0) } }
+@keyframes swk-y { from { transform: scaleY(0) } }
+@keyframes swk-fade { from { opacity: 0 } }
 `
 
 /* -------------------------------------------------------------------------- */
@@ -267,7 +267,7 @@ function Mark({ text, mark }: { text: string; mark?: string }) {
   return (
     <>
       {text.slice(0, i)}
-      <span className="swp-key">{mark}</span>
+      <span className="swk-key">{mark}</span>
       {text.slice(i + mark.length)}
     </>
   )
@@ -294,29 +294,29 @@ function Slide({ chrome, animate, className, children }: { chrome: Chrome; anima
   const phase = useBuild(fitRef, animate)
   const { section, sections = [], title = "", titleKey, takeaway, takeawayKey, source, page } = chrome
   return (
-    <div ref={fitRef} className={["swp-fit", className].filter(Boolean).join(" ")} style={{ "--swp-s": s || undefined } as React.CSSProperties}>
+    <div ref={fitRef} className={["swk-fit", className].filter(Boolean).join(" ")} style={{ "--swk-s": s || undefined } as React.CSSProperties}>
       <style href="slide-workplan" precedence="default">{CSS}</style>
-      <section className="swp" data-build={phase} aria-roledescription="slide" aria-label={title} style={{ visibility: s ? undefined : "hidden" }}>
+      <section className="swk" data-build={phase} aria-roledescription="slide" aria-label={title} style={{ visibility: s ? undefined : "hidden" }}>
         {sections.length > 0 && (
-          <ol className="swp-tabs" aria-label="Sections">
+          <ol className="swk-tabs" aria-label="Sections">
             {sections.map((name) => (
-              <li key={name} className="swp-tab" aria-current={isActive(name, section) ? "step" : undefined}>
+              <li key={name} className="swk-tab" aria-current={isActive(name, section) ? "step" : undefined}>
                 {name}
               </li>
             ))}
           </ol>
         )}
-        <h2 className="swp-title">
+        <h2 className="swk-title">
           <Mark text={title} mark={titleKey} />
         </h2>
-        <div className="swp-body">{children}</div>
+        <div className="swk-body">{children}</div>
         {takeaway ? (
-          <p className="swp-take">
+          <p className="swk-take">
             <Mark text={takeaway} mark={takeawayKey} />
           </p>
         ) : null}
         {(source || page != null) && (
-          <div className="swp-foot">
+          <div className="swk-foot">
             <span>{source}</span>
             <span>{page}</span>
           </div>
@@ -414,36 +414,36 @@ export function SlideWorkplan(props: SlideWorkplanProps) {
 
   return (
     <Slide chrome={chrome} animate={animate} className={className}>
-      <div className="swp-main">
+      <div className="swk-main">
         {caption && (
-          <p className="swp-cap">
+          <p className="swk-cap">
             {caption}
-            {assumption && <span className="swp-assume">assumption</span>}
+            {assumption && <span className="swk-assume">assumption</span>}
           </p>
         )}
-        <div className="swp-chart" style={{ "--swp-n": n } as React.CSSProperties}>
-          <div className="swp-grid" aria-hidden="true">
+        <div className="swk-chart" style={{ "--swk-n": n } as React.CSSProperties}>
+          <div className="swk-grid" aria-hidden="true">
             {lines.map((x) => (
-              <span key={x} className="swp-gl" style={{ left: pct(x, n) }} />
+              <span key={x} className="swk-gl" style={{ left: pct(x, n) }} />
             ))}
             {path && (
-              <svg className="swp-path" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+              <svg className="swk-path" viewBox="0 0 1000 1000" preserveAspectRatio="none">
                 <path d={path} fill="none" stroke="var(--sl-accent)" strokeWidth={3} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
               </svg>
             )}
           </div>
 
-          <div className="swp-head" aria-hidden="true">
-            <span className="swp-head-l">{rowsLabel}</span>
-            <div className="swp-cols">
-              <div className="swp-groups">
+          <div className="swk-head" aria-hidden="true">
+            <span className="swk-head-l">{rowsLabel}</span>
+            <div className="swk-cols">
+              <div className="swk-groups">
                 {groups.map((g, i) => (
                   <span key={i} style={{ gridColumn: `span ${Math.max(1, g.span)}` }}>
                     {g.label}
                   </span>
                 ))}
               </div>
-              <div className="swp-months">
+              <div className="swk-months">
                 {cols.map((c, i) => (
                   <span key={i}>{c}</span>
                 ))}
@@ -451,7 +451,7 @@ export function SlideWorkplan(props: SlideWorkplanProps) {
             </div>
           </div>
 
-          <ol className="swp-rows" aria-label={caption || rowsLabel}>
+          <ol className="swk-rows" aria-label={caption || rowsLabel}>
             {rs.map((r, i) => {
               const s = Math.max(0, Math.min(n, r.start))
               const e = Math.max(s, Math.min(n, r.end))
@@ -464,22 +464,22 @@ export function SlideWorkplan(props: SlideWorkplanProps) {
                 .filter(Boolean)
                 .join(", ")
               return (
-                <li key={i} className="swp-row" data-crit={r.critical ? "" : undefined} style={{ "--i": i } as React.CSSProperties}>
-                  <span className="swp-name">
+                <li key={i} className="swk-row" data-crit={r.critical ? "" : undefined} style={{ "--i": i } as React.CSSProperties}>
+                  <span className="swk-name">
                     {r.name}
-                    <span className="swp-sr">, {detail}</span>
+                    <span className="swk-sr">, {detail}</span>
                   </span>
-                  <div className="swp-lane" aria-hidden="true">
-                    <span className="swp-bar" data-crit={r.critical ? "" : undefined} style={{ left: `calc(${pct(s, n)} + 3px)`, width: `calc(${pct(e - s, n)} - 6px)` }}>
+                  <div className="swk-lane" aria-hidden="true">
+                    <span className="swk-bar" data-crit={r.critical ? "" : undefined} style={{ left: `calc(${pct(s, n)} + 3px)`, width: `calc(${pct(e - s, n)} - 6px)` }}>
                       {r.owner}
                     </span>
                     {(r.milestones ?? []).map((ms, k) => {
                       const room = ((n - ms.at) / n) * 1300
                       const need = (ms.label?.length ?? 0) * 10.5 + 30
                       return (
-                        <span key={k} className="swp-ms" data-crit={r.critical ? "" : undefined} data-side={room < need ? "left" : undefined} style={{ left: pct(ms.at, n) }}>
-                          <i className="swp-dia" />
-                          {ms.label && <span className="swp-ms-l">{ms.label}</span>}
+                        <span key={k} className="swk-ms" data-crit={r.critical ? "" : undefined} data-side={room < need ? "left" : undefined} style={{ left: pct(ms.at, n) }}>
+                          <i className="swk-dia" />
+                          {ms.label && <span className="swk-ms-l">{ms.label}</span>}
                         </span>
                       )
                     })}
@@ -490,38 +490,38 @@ export function SlideWorkplan(props: SlideWorkplanProps) {
           </ol>
 
           {showToday && (
-            <div className="swp-over" aria-hidden="true">
-              <span className="swp-today" style={{ left: pct(today, n) }}>
-                <span className="swp-today-l">{todayLabel}</span>
+            <div className="swk-over" aria-hidden="true">
+              <span className="swk-today" style={{ left: pct(today, n) }}>
+                <span className="swk-today-l">{todayLabel}</span>
               </span>
             </div>
           )}
         </div>
 
         {(hasCrit || hasMs || showToday || owners.length > 0) && (
-          <div className="swp-legrow">
-            <div className="swp-legend">
+          <div className="swk-legrow">
+            <div className="swk-legend">
               {hasCrit && (
                 <span>
-                  <i className="swp-sw-line" aria-hidden="true" />
+                  <i className="swk-sw-line" aria-hidden="true" />
                   {legend.critical}
                 </span>
               )}
               {hasMs && (
                 <span>
-                  <i className="swp-sw-dia" aria-hidden="true" />
+                  <i className="swk-sw-dia" aria-hidden="true" />
                   {legend.milestone}
                 </span>
               )}
               {showToday && (
                 <span>
-                  <i className="swp-sw-today" aria-hidden="true" />
+                  <i className="swk-sw-today" aria-hidden="true" />
                   {legend.today}
                 </span>
               )}
             </div>
             {owners.length > 0 && (
-              <div className="swp-owners" aria-label="Owners">
+              <div className="swk-owners" aria-label="Owners">
                 {owners.map((o) => (
                   <span key={o.initials}>
                     <b>{o.initials}</b>

@@ -468,10 +468,10 @@ function Dither({ value, w = 36, h = 8 }: { value: number; w?: number; h?: numbe
 function Crops() {
   return (
     <>
-      <i className="itt-crop tl" />
-      <i className="itt-crop tr" />
-      <i className="itt-crop bl" />
-      <i className="itt-crop br" />
+      <i className="itt-crop itt-crop--tl" />
+      <i className="itt-crop itt-crop--tr" />
+      <i className="itt-crop itt-crop--bl" />
+      <i className="itt-crop itt-crop--br" />
     </>
   )
 }
@@ -809,7 +809,7 @@ const CSS = `
 .itt-burn .ideal { stroke: var(--itt-t3); stroke-width: 1; stroke-dasharray: 3 3; fill: none }
 .itt-burn .actual { stroke: var(--itt-ink); stroke-width: 1.5; fill: none; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: itt-trace 1s var(--itt-ease-trace) backwards .15s }
 .itt-burn .area { fill: var(--itt-ink); opacity: .05; animation: itt-fade .6s var(--itt-ease) backwards .9s }
-.itt-burn .pt { fill: var(--itt-ink); animation: itt-fade .3s var(--itt-ease) backwards 1s }
+.itt-burn .itt-pt { fill: var(--itt-ink); animation: itt-fade .3s var(--itt-ease) backwards 1s }
 .itt-burn .note { position: absolute; font: italic 400 13px/14px var(--itt-serif); color: var(--itt-t2); white-space: nowrap; padding-left: 6px; border-left: 1px solid var(--itt-t4); animation: itt-fade .5s var(--itt-ease) backwards 1.1s }
 .itt-rul { position: relative; display: grid; grid-template-columns: repeat(14, 1fr); border-top: 1px solid var(--itt-rule) }
 .itt-rul > span { position: relative; height: 24px; padding: 6px 0 0 3px; font: 9.5px/12px var(--itt-mono); color: var(--itt-t3); letter-spacing: .02em; border-left: 1px solid var(--itt-t4); background: linear-gradient(90deg, var(--itt-t4) 0 1px, transparent 1px) 0 0 / 25% 3px repeat-x; white-space: nowrap; overflow: hidden }
@@ -963,10 +963,10 @@ const CSS = `
 .itt-lhead button:hover, .itt-lhead button.on { color: var(--itt-ink) }
 .itt-lhead .nosort { font: 10.5px/14px var(--itt-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--itt-t3) }
 .itt-lgroup { margin-top: 16px }
-.itt-lgroup > .gh { display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 8px; border-bottom: 1px solid var(--itt-rule); font-weight: 500; color: var(--itt-ink) }
-.itt-lgroup > .gh svg.chev { color: var(--itt-t3); transition: transform .2s var(--itt-ease) }
-.itt-lgroup > .gh[aria-expanded="true"] svg.chev { transform: rotate(90deg) }
-.itt-lgroup > .gh .grow { flex: 1 }
+.itt-lgroup > .itt-gh { display: flex; align-items: center; gap: 8px; width: 100%; height: 32px; padding: 0 8px; border-bottom: 1px solid var(--itt-rule); font-weight: 500; color: var(--itt-ink) }
+.itt-lgroup > .itt-gh svg.chev { color: var(--itt-t3); transition: transform .2s var(--itt-ease) }
+.itt-lgroup > .itt-gh[aria-expanded="true"] svg.chev { transform: rotate(90deg) }
+.itt-lgroup > .itt-gh .grow { flex: 1 }
 .itt-lrow { position: relative; height: 38px; border-bottom: 1px solid var(--itt-rule-2); cursor: pointer; transition: background-color .2s var(--itt-ease); animation: itt-settle .28s var(--itt-ease) backwards; animation-delay: calc(var(--k, 0) * 14ms) }
 .itt-lrow:hover { background: var(--itt-rule-2) }
 .itt-lrow.sel { background: var(--itt-signal-soft) }
@@ -978,9 +978,9 @@ const CSS = `
 .itt-lrow .name > button:focus-visible { outline-offset: 3px }
 .itt-lrow.done .name > button { color: var(--itt-t2); font-weight: 400 }
 .itt-lrow .name .chips { display: flex; gap: 4px; flex: none }
-.itt-lrow .st { display: inline-flex; align-items: center; gap: 7px; height: 26px; margin-left: -6px; padding: 0 6px; border-radius: 2px; color: var(--itt-t1); white-space: nowrap; transition: background-color .2s, box-shadow .2s }
-.itt-lrow .st:hover, .itt-lrow .st[aria-expanded="true"] { background: var(--itt-rule-2); box-shadow: 0 0 0 1px var(--itt-rule) }
-.itt-lrow .st svg.cv { color: var(--itt-t3) }
+.itt-lrow .itt-st { display: inline-flex; align-items: center; gap: 7px; height: 26px; margin-left: -6px; padding: 0 6px; border-radius: 2px; color: var(--itt-t1); white-space: nowrap; transition: background-color .2s, box-shadow .2s }
+.itt-lrow .itt-st:hover, .itt-lrow .itt-st[aria-expanded="true"] { background: var(--itt-rule-2); box-shadow: 0 0 0 1px var(--itt-rule) }
+.itt-lrow .itt-st svg.cv { color: var(--itt-t3) }
 .itt-lrow .asg { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--itt-t2) }
 .itt-lrow .asg span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .itt-lrow .est { font: 11px/14px var(--itt-mono); color: var(--itt-t2); font-variant-numeric: tabular-nums }
@@ -993,8 +993,8 @@ const CSS = `
 @container ittl (max-width: 520px) {
   .itt-lhead, .itt-lrow { --cols: 54px minmax(0, 1fr) 28px 28px }
   .itt-c-pri { display: none }
-  .itt-lrow .st span, .itt-lrow .st svg.cv { display: none }
-  .itt-lrow .st { margin-left: 0 }
+  .itt-lrow .itt-st span, .itt-lrow .itt-st svg.cv { display: none }
+  .itt-lrow .itt-st { margin-left: 0 }
   .itt-lhead .c-st { visibility: hidden }
 }
 
@@ -1048,10 +1048,10 @@ const CSS = `
 .itt-dp { flex: none; width: 436px; min-height: 0; padding: 14px 14px 14px 12px; display: flex; animation: itt-slide .32s var(--itt-ease) backwards }
 .itt-dp-sheet { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--itt-sheet); box-shadow: 0 0 0 1px var(--itt-rule); min-height: 0 }
 .itt-crop { position: absolute; width: 8px; height: 8px; pointer-events: none; border: 0 solid var(--itt-t4) }
-.itt-crop.tl { left: -10px; top: -10px; border-right-width: 1px; border-bottom-width: 1px }
-.itt-crop.tr { right: -10px; top: -10px; border-left-width: 1px; border-bottom-width: 1px }
-.itt-crop.bl { left: -10px; bottom: -10px; border-right-width: 1px; border-top-width: 1px }
-.itt-crop.br { right: -10px; bottom: -10px; border-left-width: 1px; border-top-width: 1px }
+.itt-crop.itt-crop--tl { left: -10px; top: -10px; border-right-width: 1px; border-bottom-width: 1px }
+.itt-crop.itt-crop--tr { right: -10px; top: -10px; border-left-width: 1px; border-bottom-width: 1px }
+.itt-crop.itt-crop--bl { left: -10px; bottom: -10px; border-right-width: 1px; border-top-width: 1px }
+.itt-crop.itt-crop--br { right: -10px; bottom: -10px; border-left-width: 1px; border-top-width: 1px }
 .itt-dp-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 38px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--itt-rule); background: linear-gradient(var(--itt-rule), var(--itt-rule)) 0 100% / 100% 1px no-repeat }
 .itt-dp-head .id { display: flex; align-items: center; gap: 8px }
 .itt-dp-head .id b { font-weight: 500; color: var(--itt-ink) }
@@ -1100,7 +1100,7 @@ const CSS = `
 .itt-log .ln time { color: var(--itt-t3); letter-spacing: .02em; font-variant-numeric: tabular-nums }
 .itt-log .ln b { font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--itt-ink); font-size: 10.5px }
 .itt-log .note { margin: 3px 0 0; padding-left: 10px; border-left: 1px solid var(--itt-t4); font: italic 400 15px/19px var(--itt-serif); color: var(--itt-t1) }
-.itt-log .cm { margin: 3px 0 0; font: 400 13px/19px var(--itt-sans); color: var(--itt-t1); padding: 6px 9px; background: var(--itt-paper); box-shadow: 0 0 0 1px var(--itt-rule); border-radius: 2px; text-wrap: pretty }
+.itt-log .itt-cm { margin: 3px 0 0; font: 400 13px/19px var(--itt-sans); color: var(--itt-t1); padding: 6px 9px; background: var(--itt-paper); box-shadow: 0 0 0 1px var(--itt-rule); border-radius: 2px; text-wrap: pretty }
 .itt-compose { flex: none; border-top: 1px solid var(--itt-rule); padding: 10px 16px 12px; background: var(--itt-sheet) }
 .itt-compose textarea { display: block; width: 100%; height: 56px; padding: 7px 9px; border: 0; border-radius: 2px; background: var(--itt-paper); box-shadow: 0 0 0 1px var(--itt-rule); resize: none; outline: 0; transition: box-shadow .2s var(--itt-ease) }
 .itt-compose textarea:focus { box-shadow: 0 0 0 1px var(--itt-ink) }
@@ -1170,6 +1170,38 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) {
   .itt *, .itt *::before, .itt *::after { animation: none !important; transition: none !important }
 }
+/* pane:looks – generated by scripts/build-styles.py, do not edit */
+html[data-style="mono"] .itt { --itt-ink: #000; --itt-surface: #fff; --itt-accent: #111; --itt-ease: cubic-bezier(.2, .9, .1, 1); --itt-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace }
+html[data-style="mono"] .itt { --itt-paper: #fff; --itt-sheet: #fff; --itt-signal: #111 }
+html[data-style="mono"].dark .itt { --itt-ink: #fff; --itt-surface: #0a0a0a; --itt-accent: #f2f2f2; --itt-ease: cubic-bezier(.2, .9, .1, 1); --itt-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace }
+html[data-style="mono"].dark .itt { --itt-paper: #000; --itt-sheet: #0a0a0a; --itt-signal: #f2f2f2 }
+html[data-style="glass"] .itt { --itt-ink: var(--pane-ink); --itt-surface: var(--pane-solid); --itt-accent: var(--pane-accent); --itt-ease: var(--pane-ease); --itt-font: var(--pane-font) }
+html[data-style="glass"] .itt { --itt-t1: var(--pane-t1); --itt-t2: var(--pane-t2); --itt-t3: var(--pane-t3); --itt-t4: var(--pane-t4) }
+html[data-style="glass"] .itt { --itt-paper: transparent; --itt-sheet: var(--pane-solid); --itt-signal: var(--pane-accent) }
+html[data-style="glass"] .itt-btn.ink { color: var(--pane-solid) }
+html[data-style="glass"] .itt-cb.on { color: var(--pane-solid) }
+html[data-style="glass"] .itt-star { stroke: var(--pane-solid) }
+html[data-style="glass"] .itt-user .av { color: var(--pane-solid) }
+html[data-style="glass"] :is(.itt-card, .itt-dp-sheet) { background-color: var(--pane-tint); background-image: var(--pane-sheen); box-shadow: var(--pane-card) }
+html[data-style="glass"] :is(.itt-menu, .itt-pop, .itt-tl-bar) { background-color: var(--pane-tint-float); background-image: var(--pane-sheen); box-shadow: var(--pane-pop) }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  html[data-style="glass"] :is(.itt-card, .itt-dp-sheet) { -webkit-backdrop-filter: blur(16px) saturate(1.8); backdrop-filter: blur(16px) saturate(1.8) }
+  html[data-style="glass"] :is(.itt-menu, .itt-pop, .itt-tl-bar) { -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8) }
+  html[data-style="glass"].dark :is(.itt-card, .itt-dp-sheet) { -webkit-backdrop-filter: blur(16px) saturate(1.7); backdrop-filter: blur(16px) saturate(1.7) }
+  html[data-style="glass"].dark :is(.itt-menu, .itt-pop, .itt-tl-bar) { -webkit-backdrop-filter: blur(18px) saturate(1.7); backdrop-filter: blur(18px) saturate(1.7) }
+}
+html[data-style="glass"][data-refract] :is(.itt-menu, .itt-pop) { -webkit-backdrop-filter: url(#pane-glass-menu-l) saturate(1.8) brightness(1.06); backdrop-filter: url(#pane-glass-menu-l) saturate(1.8) brightness(1.06) }
+html[data-style="glass"][data-refract] :is(.itt-card, .itt-dp-sheet) { -webkit-backdrop-filter: url(#pane-glass-card-l) saturate(1.8) brightness(1.06); backdrop-filter: url(#pane-glass-card-l) saturate(1.8) brightness(1.06) }
+html[data-style="glass"][data-refract] .itt-tl-bar { -webkit-backdrop-filter: url(#pane-glass-pill-l) saturate(1.8) brightness(1.06); backdrop-filter: url(#pane-glass-pill-l) saturate(1.8) brightness(1.06) }
+html[data-style="glass"].dark[data-refract] :is(.itt-menu, .itt-pop) { -webkit-backdrop-filter: url(#pane-glass-menu-d) saturate(1.6) brightness(.8); backdrop-filter: url(#pane-glass-menu-d) saturate(1.6) brightness(.8) }
+html[data-style="glass"].dark[data-refract] :is(.itt-card, .itt-dp-sheet) { -webkit-backdrop-filter: url(#pane-glass-card-d) saturate(1.6) brightness(.8); backdrop-filter: url(#pane-glass-card-d) saturate(1.6) brightness(.8) }
+html[data-style="glass"].dark[data-refract] .itt-tl-bar { -webkit-backdrop-filter: url(#pane-glass-pill-d) saturate(1.6) brightness(.8); backdrop-filter: url(#pane-glass-pill-d) saturate(1.6) brightness(.8) }
+html[data-style="glass"] :is(.itt-card, .itt-dp-sheet, .itt-menu, .itt-pop, .itt-tl-bar) :is(.itt-card, .itt-dp-sheet, .itt-menu, .itt-pop, .itt-tl-bar) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: var(--pane-tint-nested) }
+html[data-style="glass"] :is(.itt-card, .itt-dp-sheet, .itt-menu, .itt-pop, .itt-tl-bar) :is(.itt-menu, .itt-pop, .itt-tl-bar) { background-color: var(--pane-tint-over) }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  html[data-style="glass"] :is(.itt-card, .itt-dp-sheet, .itt-menu, .itt-pop, .itt-tl-bar) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-image: none !important }
+}
+/* /pane:looks */
 `
 
 /* -------------------------------------------------------------------------- */
@@ -1222,7 +1254,7 @@ function Burn({ remaining, reduced }: { remaining: number; reduced: boolean }) {
         <path className="area" d={area} />
         <path className="ideal" d={`M0 ${Y(hist[0]).toFixed(1)} L${w} ${Y(0).toFixed(1)}`} />
         <path className="actual" pathLength={1} d={line} />
-        <rect className="pt" x={nowX - 2.5} y={Y(remaining) - 2.5} width="5" height="5" />
+        <rect className="itt-pt" x={nowX - 2.5} y={Y(remaining) - 2.5} width="5" height="5" />
       </svg>
       <span className="note" style={{ left: X(SCOPE_NOTE_DAY + 0.9), top: 0 }}>+3 scope, Wednesday</span>
     </div>
@@ -2086,7 +2118,7 @@ function ListView({
         if (!items.length && tasks.length !== all.length) return null
         return (
           <div className="itt-lgroup" key={s.id} role="rowgroup">
-            <button type="button" className="gh" aria-expanded={open} onClick={() => setShut((p) => (p.includes(s.id) ? p.filter((x) => x !== s.id) : [...p, s.id]))}>
+            <button type="button" className="itt-gh" aria-expanded={open} onClick={() => setShut((p) => (p.includes(s.id) ? p.filter((x) => x !== s.id) : [...p, s.id]))}>
               <ChevronRight size={14} strokeWidth={1.5} className="chev" />
               <StatusIcon s={s.id} />
               <span>{s.label}</span>
@@ -2119,7 +2151,7 @@ function ListView({
                       <Pop
                         width={176}
                         trigger={(p) => (
-                          <button type="button" className="st" aria-label={`Status: ${STATUS_LABEL[t.status]}. Change status`} {...p}>
+                          <button type="button" className="itt-st" aria-label={`Status: ${STATUS_LABEL[t.status]}. Change status`} {...p}>
                             <StatusIcon s={t.status} />
                             <span>{STATUS_LABEL[t.status]}</span>
                             <ChevronDown size={12} strokeWidth={1.5} className="cv" />
@@ -2617,7 +2649,7 @@ function Detail({
                       {l.kind === "reply" ? <span>replied</span> : null}
                     </div>
                     {l.kind === "note" ? <p className="note">{l.text}</p> : null}
-                    {l.kind === "comment" ? <p className="cm">{l.text}</p> : null}
+                    {l.kind === "comment" ? <p className="itt-cm">{l.text}</p> : null}
                     {l.kind === "reply" ? (
                       <p className="note">
                         <TypedText text={l.text} fresh={l.fresh} />

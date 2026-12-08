@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { AgentTasks, sampleModels, sampleRepositories, type AgentTask } from "@/components/blocks/agent-tasks"
+import { AgentTasks, DEFAULT_AGENT_TASKS_MODELS, DEFAULT_AGENT_TASKS_REPOSITORIES, type AgentTask } from "@/components/blocks/agent-tasks"
 
 const MIN = 60_000
 const T0 = Date.now()
@@ -51,8 +51,8 @@ export default function Demo() {
         <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Controlled: you pass tasks, it calls back</span>
         <AgentTasks
           tasks={tasks}
-          repositories={sampleRepositories}
-          models={sampleModels}
+          repositories={DEFAULT_AGENT_TASKS_REPOSITORIES}
+          models={DEFAULT_AGENT_TASKS_MODELS}
           defaultFilter="all"
           onStart={({ prompt, repo, branch }) => {
             setLog(`onStart: "${prompt}" on ${repo}@${branch}`)

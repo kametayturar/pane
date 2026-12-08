@@ -46,15 +46,97 @@
       ],
       "linesLabel": "What the next pages show",
       "lines": [
-        { "text": "Growth has halved in four years", "page": 2 },
-        { "text": "Four levers add $0.8B", "page": 3 },
-        { "text": "Six metros fit a compact store", "page": 4 },
-        { "text": "Each channel gets one job", "page": 5 },
-        { "text": "A 90-day pilot comes first", "page": 6 }
+        { "text": "Growth has halved in four years", "page": 3 },
+        { "text": "Four levers add $0.8B", "page": 5 },
+        { "text": "Six metros fit a compact store", "page": 6 },
+        { "text": "Each channel gets one job", "page": 7 },
+        { "text": "A 90-day pilot comes first", "page": 10 }
       ],
       "takeaway": { "text": "Start with the store refits, test the compact format in two metros, and move new marketing spend into the app.", "accent": "test the compact format in two metros" },
       "source": "Source: Northwind plan model; team analysis. Invented example; figures marked assumption are illustrative.",
       "page": 1
+    },
+    {
+      "type": "issue-tree",
+      "notes": "Ninety seconds. Read the key question, then walk the four branches top to bottom. Stop on the highlighted one: compact-store payback is open, and it is what the pilot tests. Status is team judgement, so say so.",
+      "section": "A",
+      "title": "Four questions decide whether Northwind reaches $2.0B, and compact-store payback is the one to test",
+      "titleKey": "compact-store payback is the one to test",
+      "takeaway": "The open question that matters most, compact-store payback, is exactly what the 90-day pilot tests.",
+      "takeawayKey": "what the 90-day pilot tests",
+      "source": "Source: team hypotheses and first analysis. Status is team judgement. Invented example.",
+      "page": 2,
+      "questionLabel": "Key question",
+      "question": "How can Northwind grow from $1.2B to $2.0B by FY31 while holding operating margin?",
+      "branches": [
+        {
+          "question": "Can the 140 big-box stores grow again?",
+          "hypotheses": [
+            {
+              "text": "Refitted stores sell more per visit",
+              "status": "supported"
+            },
+            {
+              "text": "Longer opening hours add sales",
+              "status": "rejected"
+            },
+            {
+              "text": "Closing the weakest ten stores frees cash",
+              "status": "open"
+            }
+          ]
+        },
+        {
+          "question": "Where should Northwind open next?",
+          "hypotheses": [
+            {
+              "text": "Six metros fit a compact store",
+              "status": "supported"
+            },
+            {
+              "text": "A compact store pays back in under 24 months",
+              "status": "open"
+            },
+            {
+              "text": "Franchise partners can open abroad",
+              "status": "rejected"
+            }
+          ]
+        },
+        {
+          "question": "How does Northwind keep customers between visits?",
+          "hypotheses": [
+            {
+              "text": "The app can carry 25% of marketing spend",
+              "status": "supported"
+            },
+            {
+              "text": "Marketplace buyers come back on their own",
+              "status": "rejected"
+            }
+          ]
+        },
+        {
+          "question": "Who else could buy from Northwind?",
+          "hypotheses": [
+            {
+              "text": "Hotels and offices want one supplier",
+              "status": "supported"
+            },
+            {
+              "text": "A trade desk adds $0.10B by FY31",
+              "status": "supported",
+              "assumption": true
+            }
+          ]
+        }
+      ],
+      "highlightBranch": 1,
+      "statusLabels": {
+        "supported": "Supported",
+        "open": "Open",
+        "rejected": "Rejected"
+      }
     },
     {
       "type": "chart",
@@ -65,7 +147,7 @@
       "takeaway": "The stores still earn well, but on their own they cannot take Northwind to $2.0B.",
       "takeawayKey": "cannot take Northwind to $2.0B",
       "source": "Source: Northwind annual reports FY22–FY26; team analysis. Invented example.",
-      "page": 2,
+      "page": 3,
       "kind": "column",
       "chartTitle": "Revenue growth by year, %",
       "data": [
@@ -91,6 +173,33 @@
       ]
     },
     {
+      "type": "process",
+      "notes": "One minute. Walk the five steps left to right, then stop on the outlined one: four of the nine days are spent in the regional DC. Read the callout, then say the fix is a separate lane for customer orders, not a new building.",
+      "section": "A",
+      "title": "Large items take nine days to reach a customer, and four of those days are lost at the regional DC",
+      "titleKey": "four of those days are lost at the regional DC",
+      "takeaway": "Give customer orders their own lane in the DC first; it saves three days before any new store opens.",
+      "takeawayKey": "their own lane in the DC",
+      "source": "Source: Northwind order data FY26, 12-week sample; team analysis. Invented example.",
+      "page": 4,
+      "caption": "Order to doorstep for large items, FY26 average",
+      "assumption": true,
+      "steps": [
+        { "name": "Take the order", "owner": "Digital", "metric": "38k", "metricLabel": "orders a week", "duration": "1 day", "pain": "Delivery slots appear only after payment" },
+        { "name": "Allocate stock", "owner": "Merchandising", "metric": "91%", "metricLabel": "in stock at order", "duration": "1 day", "pain": "Stock shown online is often still in transit" },
+        { "name": "Pick and pack at the regional DC", "owner": "Supply chain", "metric": "62%", "metricLabel": "picked on time", "duration": "4 days", "pain": "Oversize items picked by hand, one shift a day" },
+        { "name": "Line-haul to the store hub", "owner": "Logistics partners", "metric": "96%", "metricLabel": "loads on time", "duration": "2 days", "pain": "Trucks leave half full, twice a week" },
+        { "name": "Deliver to the home", "owner": "Store operations", "metric": "1 in 8", "metricLabel": "deliveries rebooked", "duration": "1 day", "pain": "Customers phone the store to move a slot" }
+      ],
+      "bottleneck": 2,
+      "bottleneckLabel": "Bottleneck",
+      "durationLabel": "time in step",
+      "painLabel": "Pain points",
+      "calloutTitle": "Why the DC stalls",
+      "callout": "It picks in nightly store waves, so a single sofa waits for a full wave, then for a hand pick.",
+      "calloutKey": "waits for a full wave"
+    },
+    {
       "type": "agenda",
       "notes": "Ten seconds. Divider: the agenda again with B lit. Say \"so where does the $0.8B come from\" and move on.",
       "heading": "Agenda",
@@ -113,7 +222,7 @@
       "takeaway": "Refits pay back fastest, so they go first and help fund the compact format.",
       "takeawayKey": "go first",
       "source": "Source: Northwind plan model; team analysis. Invented example.",
-      "page": 3,
+      "page": 5,
       "chartTitle": "Revenue bridge FY26 to FY31, $B",
       "start": { "label": "FY26", "value": 1.2 },
       "levers": [
@@ -146,7 +255,7 @@
       "takeaway": "Open compact stores only where online demand is proven, and deliver everywhere else from regional hubs.",
       "takeawayKey": "online demand is proven",
       "source": "Source: Northwind online orders by metro; commercial space listings; team scoring. Invented example.",
-      "page": 4,
+      "page": 6,
       "chartTitle": "Metro scoring, 0–100",
       "xAxis": { "label": "Mid-size retail space available", "low": "Scarce", "high": "Plenty" },
       "yAxis": { "label": "Online orders per household", "low": "Low", "high": "High" },
@@ -188,7 +297,7 @@
       "takeaway": "The app takes the extra marketing money; marketplaces stay for first-time buyers only.",
       "takeawayKey": "first-time buyers only",
       "source": "Source: Northwind channel results FY26; team analysis. Ratings are team judgement. Invented example.",
-      "page": 5,
+      "page": 7,
       "columns": [
         { "label": "Channel", "width": 1.5 },
         { "label": "Its job", "width": 2.1 },
@@ -217,6 +326,95 @@
       ]
     },
     {
+      "type": "options",
+      "notes": "Two minutes. Three ways to grow, rated on the same four criteria. Do not read the dots. Say the recommendation, then read the banner: the pilot caps the downside at two stores.",
+      "section": "D",
+      "title": "Of three ways to grow, only refitting and expanding reaches $2.0B by FY31 while holding margin",
+      "titleKey": "only refitting and expanding",
+      "takeaway": "",
+      "takeawayKey": "",
+      "source": "Source: Northwind plan model; team analysis. Ratings are team judgement. Invented example.",
+      "page": 8,
+      "caption": "Three ways to grow, rated against what the board asked for",
+      "assumption": true,
+      "criteria": [
+        "Revenue upside",
+        "Margin held",
+        "Speed to first results",
+        "Ease of execution"
+      ],
+      "options": [
+        {
+          "name": "Defend the core",
+          "description": "Refit the big-box stores and stop there: no new formats, no new channels.",
+          "ratings": [
+            1,
+            3,
+            3,
+            4
+          ],
+          "cost": "$0.10B",
+          "impact": "$1.7B"
+        },
+        {
+          "name": "Refit and expand",
+          "description": "Refit the stores, open compact stores in six metros, grow the app and a trade desk.",
+          "ratings": [
+            4,
+            3,
+            3,
+            2
+          ],
+          "cost": "$0.24B",
+          "impact": "$2.0B"
+        },
+        {
+          "name": "Go online-first",
+          "description": "Move spend from stores to the app and marketplaces, and close the weakest 30 stores.",
+          "ratings": [
+            2,
+            1,
+            4,
+            3
+          ],
+          "cost": "$0.09B",
+          "impact": "$1.8B"
+        }
+      ],
+      "recommended": 1,
+      "recommendedLabel": "Recommended",
+      "costLabel": "Investment, five years",
+      "impactLabel": "Revenue in FY31",
+      "bannerTitle": "Why refit and expand",
+      "banner": "It is the only option that reaches $2.0B at today's margin, and the 90-day pilot caps the downside at two stores.",
+      "bannerKey": "caps the downside at two stores"
+    },
+    {
+      "type": "before-after",
+      "notes": "One minute. Read the highlighted row first: five days instead of nine is what customers will feel. Then run down the change column without reading every cell. The FY28 column is a target; say so once.",
+      "section": "D",
+      "title": "By FY28 large items arrive in five days instead of nine, and stores and the app share one stock view",
+      "titleKey": "five days instead of nine",
+      "takeaway": "The delivery promise is the change customers will notice first, so it leads the FY28 launch plan.",
+      "takeawayKey": "it leads the FY28 launch plan",
+      "source": "Source: Northwind operations data FY26; plan model. FY28 values are targets. Invented example.",
+      "page": 9,
+      "caption": "How Northwind works today and after the first two years of the plan",
+      "assumption": true,
+      "dimensionLabel": "What changes",
+      "todayLabel": "Today",
+      "futureLabel": "In FY28",
+      "changeLabel": "Change",
+      "rows": [
+        { "dimension": "Delivery of large items", "today": "9 days, slot booked by phone after payment", "future": "5 days, slot chosen at checkout", "delta": "−4 days" },
+        { "dimension": "Stock view", "today": "Stores and online keep separate counts", "future": "One live count across stores, DCs and the app", "delta": "2 → 1 systems" },
+        { "dimension": "Store estate", "today": "140 big-box stores, none refitted since FY14", "future": "60 refitted big-box stores and 8 compact stores", "delta": "+8 compact" },
+        { "dimension": "Sales in the app", "today": "14% of sales, mostly browsing", "future": "26% of sales, with saved rooms and reorders", "delta": "+12 pts" },
+        { "dimension": "Trade buyers", "today": "Served ad hoc by store staff", "future": "A trade desk with its own account managers", "delta": "0 → 1 desk" }
+      ],
+      "highlightRow": 0
+    },
+    {
       "type": "roadmap",
       "notes": "Two minutes. End on the two decisions. Say them, then stop and let the room answer.",
       "section": "D",
@@ -225,7 +423,7 @@
       "takeaway": "Every wave waits for the last one's payback, so the board funds results rather than plans.",
       "takeawayKey": "funds results",
       "source": "Source: Northwind plan model; team analysis. Invented example.",
-      "page": 6,
+      "page": 10,
       "phases": [
         { "period": "Days 1–90", "name": "Pilot", "items": ["Compact stores in Boise and Richmond", "App relaunch with saved rooms", "Trade desk, first three hires"] },
         { "period": "FY27", "name": "Refit", "items": ["First 20 big-box refits", "Data platform live"] },
@@ -245,6 +443,263 @@
       "decisionsTitle": "Decisions for the board today",
       "decisions": ["Fund the 90-day pilot in Boise and Richmond", "Approve the margin and discount guardrails"],
       "decisionKeys": ["90-day pilot", "guardrails"]
+    },
+    {
+      "type": "workplan",
+      "notes": "One minute. Six workstreams, one critical path. Point at the month 3 diamond: the pilot readout gates the first refit wave. Everything left of the Today line is already moving.",
+      "section": "D",
+      "title": "The first year runs in six workstreams, and the pilot readout in month 3 gates the first refit wave",
+      "titleKey": "the pilot readout in month 3",
+      "takeaway": "If the pilot slips, every refit slips with it, so the pilot gets the first hires and the first budget.",
+      "takeawayKey": "the pilot gets the first hires",
+      "source": "Source: Northwind plan model; team analysis. Dates are planning assumptions. Invented example.",
+      "page": 11,
+      "caption": "First-year work plan, months of FY27",
+      "assumption": true,
+      "rowsLabel": "Workstream",
+      "columns": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "groups": [
+        {
+          "label": "Q1",
+          "span": 3
+        },
+        {
+          "label": "Q2",
+          "span": 3
+        },
+        {
+          "label": "Q3",
+          "span": 3
+        },
+        {
+          "label": "Q4",
+          "span": 3
+        }
+      ],
+      "rows": [
+        {
+          "name": "Compact-store pilot in Boise and Richmond",
+          "owner": "AK",
+          "start": 0,
+          "end": 3,
+          "critical": true,
+          "milestones": [
+            {
+              "at": 3,
+              "label": "Readout"
+            }
+          ]
+        },
+        {
+          "name": "Refit wave 1, 20 big-box stores",
+          "owner": "MR",
+          "start": 3,
+          "end": 10,
+          "critical": true,
+          "milestones": [
+            {
+              "at": 10,
+              "label": "20 stores done"
+            }
+          ]
+        },
+        {
+          "name": "App relaunch with saved rooms",
+          "owner": "SN",
+          "start": 0,
+          "end": 4,
+          "milestones": [
+            {
+              "at": 4,
+              "label": "Live"
+            }
+          ]
+        },
+        {
+          "name": "Trade desk, first three hires",
+          "owner": "TB",
+          "start": 1,
+          "end": 5
+        },
+        {
+          "name": "Data platform",
+          "owner": "LP",
+          "start": 2,
+          "end": 9,
+          "milestones": [
+            {
+              "at": 9,
+              "label": "Live"
+            }
+          ]
+        },
+        {
+          "name": "Sites for FY28 compact stores",
+          "owner": "JM",
+          "start": 7.5,
+          "end": 12
+        }
+      ],
+      "today": 1.4,
+      "todayLabel": "Today",
+      "owners": [
+        {
+          "initials": "AK",
+          "role": "Store operations"
+        },
+        {
+          "initials": "MR",
+          "role": "Property"
+        },
+        {
+          "initials": "SN",
+          "role": "Digital"
+        },
+        {
+          "initials": "TB",
+          "role": "Trade sales"
+        },
+        {
+          "initials": "LP",
+          "role": "Data"
+        },
+        {
+          "initials": "JM",
+          "role": "Real estate"
+        }
+      ],
+      "legend": {
+        "critical": "Critical path",
+        "milestone": "Milestone",
+        "today": "Today"
+      }
+    },
+    {
+      "type": "scorecard",
+      "notes": "One minute. Five numbers every two weeks. Name the off-track one first (discounted sales) and what is changing, then the two at risk. Ask the steering committee to confirm the board rule in the takeaway.",
+      "section": "D",
+      "title": "Every two weeks the steering committee sees five pilot numbers against target, and each miss comes with a response",
+      "titleKey": "each miss comes with a response",
+      "takeaway": "A number that is off track in two reports running goes to the board, not just the steering committee.",
+      "takeawayKey": "goes to the board",
+      "source": "Source: pilot plan; values are illustrative. Invented example.",
+      "page": 12,
+      "caption": "Pilot scorecard, week 6 of 13",
+      "assumption": true,
+      "metrics": [
+        {
+          "name": "Sales per sq ft",
+          "note": "Compact stores, a year's rate",
+          "value": "$410",
+          "target": "$450",
+          "trend": [
+            300,
+            340,
+            365,
+            380,
+            400,
+            410
+          ],
+          "targetValue": 450,
+          "status": "at-risk",
+          "action": "Add the bestseller wall in both stores by week 8"
+        },
+        {
+          "name": "App repeat rate",
+          "note": "Buyers who order again in 60 days",
+          "value": "31%",
+          "target": "30%",
+          "trend": [
+            22,
+            24,
+            26,
+            28,
+            30,
+            31
+          ],
+          "targetValue": 30,
+          "status": "on-track",
+          "action": "Keep the saved-rooms reminders as they are"
+        },
+        {
+          "name": "Sales made at a discount",
+          "note": "Both pilot stores",
+          "value": "12%",
+          "target": "≤ 10%",
+          "trend": [
+            8,
+            9,
+            9,
+            10,
+            11,
+            12
+          ],
+          "targetValue": 10,
+          "status": "off-track",
+          "action": "Stop the weekend promotions in Richmond from week 7"
+        },
+        {
+          "name": "Gross margin",
+          "note": "Both pilot stores",
+          "value": "41%",
+          "target": "≥ 40%",
+          "trend": [
+            42,
+            41,
+            41,
+            40,
+            41,
+            41
+          ],
+          "targetValue": 40,
+          "status": "on-track",
+          "action": "No change"
+        },
+        {
+          "name": "Trade desk pipeline",
+          "note": "Signed and likely contracts",
+          "value": "$6M",
+          "target": "$8M",
+          "trend": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "targetValue": 8,
+          "status": "at-risk",
+          "action": "The second hire starts in week 7 and works hotels only"
+        }
+      ],
+      "columns": {
+        "metric": "Metric",
+        "value": "Now",
+        "target": "Target",
+        "trend": "Last six reports",
+        "status": "Status",
+        "action": "What we are doing about it"
+      },
+      "statusLabels": {
+        "on-track": "On track",
+        "at-risk": "At risk",
+        "off-track": "Off track"
+      },
+      "showCounts": true
     },
     {
       "type": "closing",

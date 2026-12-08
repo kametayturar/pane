@@ -5,6 +5,8 @@ Run: python3 scripts/build-llms.py   (also the first step of `npm run build`, so
 """
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 SITE = "https://paneui.vercel.app"
@@ -45,6 +47,7 @@ PLAYBOOK = [
     ("spreadsheets", "Excel growth models and work plans behind a deck: inputs to outputs, scenario switch, checks, Gantt"),
     ("prototypes", "clickable mock-ups and design-options pages: one HTML file or a Pane app, labelled sample data, scripted states"),
     ("icons", "app icons, tab icons and marks: options drawn in code, judged at 16 px first, the whole file set"),
+    ("agent-ui", "the interface of an agent product: a piece and a rule for each moment of a run, one status vocabulary, composing a full agent screen"),
     ("agentic-work", "how the owner runs agents: splitting a job, worker briefs, checking results, the handoff, git rules"),
     ("catalog", "every piece with tags and install commands, plus recipes per page type"),
 ]
@@ -52,11 +55,12 @@ PLAYBOOK = [
 REG_ITEMS = json.loads(Path("registry.json").read_text())["items"]
 registry = {i["name"] for i in REG_ITEMS}
 
-# Which pieces bring Mono and Glass with them outside the Pane site. A piece whose registry item depends on pane-tokens
-# (sync-registry.py adds it to every piece whose CSS reads the --pane-* Glass tokens) or that writes its own
-# html[data-style] rules carries the styles itself; a piece with a backdrop-filter and no style rules is glass by design in
-# every style; the rest get Mono and Glass only from the site's generated styles.css. Of the ones with their own Glass, those
-# that put a backdrop-filter on a surface under Glass draw their own glass card: never wrap them in another glass panel.
+# Which pieces bring Mono and Glass with them outside the Pane site. scripts/build-styles.py writes every piece's Mono and
+# Glass rules into its own CSS (the pane:looks block) and sync-registry.py gives each piece that reads the --pane-* Glass
+# tokens `pane-tokens`, so a piece with html[data-style] rules carries the styles itself. A piece with a backdrop-filter of its
+# own outside any style rule is glass by design in every style. Of the ones with their own Glass, those that put a
+# backdrop-filter on a surface under Glass draw their own glass card: never wrap them in another glass panel. A piece with
+# no style rules at all has no tokens to restyle and looks the same in every style.
 TOKENS_URL = f"{SITE}/r/pane-tokens.json"
 _SRC = {"ui": "src/components/ui", "ill": "src/components/illustrations", "mo": "src/components/motion", "bl": "src/components/blocks"}
 _deps = {i["name"]: i.get("registryDependencies", []) for i in REG_ITEMS}
@@ -67,29 +71,35 @@ ALWAYS_GLASS: set[str] = set()  # glass in every style, by design
 for kind_, path_ in _SRC.items():
     for f in Path(path_).glob("*.tsx"):
         css = re.sub(r"/\*.*?\*/", "", f.read_text(), flags=re.S)
+        rules = [(m.group(1), m.group(2)) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css)]
         tokens = TOKENS_URL in _deps.get(f.stem, [])
         if tokens or 'data-style="mono"' in css or ':not([data-style="glass"])' in css:
             MONO_OWN.add(f.stem)
         if tokens or 'data-style="glass"' in css:
             GLASS_OWN.add(f.stem)
-            if any('data-style="glass"' in m.group(1) and re.search(r"backdrop-filter:\s*(blur|url)", m.group(2)) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css)):
+            if any('data-style="glass"' in sel and re.search(r"backdrop-filter:\s*(blur|url)", body) for sel, body in rules):
                 OWN_GLASS.add(f.stem)
-        elif "backdrop-filter" in css:
+        # glass by design: a backdrop-filter in every style, and no Glass rule of its own written by hand (outside pane:looks)
+        hand = re.sub(r"/\*.*?\*/", "", re.sub(r"/\* pane:looks – generated.*?/\* /pane:looks \*/", "", f.read_text(), flags=re.S), flags=re.S)
+        hand_rules = [(m.group(1), m.group(2)) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", hand)]
+        if any("data-style" not in sel and re.search(r"backdrop-filter:\s*(blur|url)", body) for sel, body in rules) and not any(
+            'data-style="glass"' in sel and re.search(r"backdrop-filter:\s*(blur|url)", body) for sel, body in hand_rules
+        ):
             ALWAYS_GLASS.add(f.stem)
 
 
 def styles_note(slug: str) -> str:
     mono, glass = slug in MONO_OWN, slug in GLASS_OWN
     tail = "; draws its own glass surface in Glass (do not wrap it in another glass panel)" if slug in OWN_GLASS else ""
+    if slug in ALWAYS_GLASS:
+        return "Glass by design in every style" + ("; Mono: built in." if mono else ".")
     if mono and glass:
         return f"Mono/Glass: built in{tail}."
-    if slug in ALWAYS_GLASS:
-        return "Glass by design in every style; Mono on paneui.vercel.app only."
     if glass:
-        return f"Glass: built in{tail}; Mono: on paneui.vercel.app only."
+        return f"Glass: built in{tail}; Mono: no changes."
     if mono:
-        return "Mono: built in; Glass: on paneui.vercel.app only."
-    return "Mono/Glass: on paneui.vercel.app only (Classic elsewhere)."
+        return "Mono: built in; Glass: no changes."
+    return "Same in every style (no tokens to restyle)."
 
 
 count = 0
@@ -116,8 +126,8 @@ lines = [
     "  otherwise ask). The template already points `@/` at `src/` in vite.config.ts and tsconfig.",
     "- Glass outside the Pane site: `add.mjs` writes the Glass tokens to `pane-tokens.css` (import it once) and `components/glass-defs.tsx`",
     "  for any piece that needs them; render `<GlassDefs />` once and set `data-style=\"glass\"` on `<html>`.",
-    "  Each piece below says `Mono/Glass: built in` (it carries its own Mono and Glass rules) or `on paneui.vercel.app only`",
-    "  (outside the site it stays Classic in every style). `draws its own glass surface` means: place it bare on the page, never inside a",
+    "  Each piece carries its own Mono and Glass rules, so they work outside the site too; its line says `Mono/Glass: built in`,",
+    "  `Glass by design` (glass in every style) or `Same in every style`. `draws its own glass surface` means: place it bare on the page, never inside a",
     f"  glass panel of yours (no glass on glass). Put colour behind Glass with `glass-backdrop`; the recipe for your own surfaces: {SITE}/skills/pane/glass.md",
     f"- By hand: fetch `{SITE}/r/<slug>.json` and write `files[0].content` to `<src>/` + `files[0].target`.",
     "",
@@ -257,11 +267,13 @@ if _start in _g and _end in _g:
     _fmt = lambda xs: ", ".join(f"`{x}`" for x in sorted(xs) if x in _names)
     _block = (
         f"{_start}\n"
-        f"- **Draw their own glass surface** (place them bare; never inside a glass panel of yours): {_fmt(OWN_GLASS)}.\n"
-        f"- **Carry Mono and Glass, no glass surface of their own** (put them on your glass panel if you want one): {_fmt((MONO_OWN & GLASS_OWN) - OWN_GLASS)}.\n"
-        f"- **Glass by design, in every style** (they are the glass; Mono only on the site): {_fmt(ALWAYS_GLASS)}.\n"
-        + (f"- **Partly**: {_fmt(MONO_OWN ^ GLASS_OWN)} (llms.txt says which half).\n" if _fmt(MONO_OWN ^ GLASS_OWN) else "")
-        + f"- Every other piece, and every screen, gets Mono and Glass only on paneui.vercel.app; elsewhere it stays Classic.\n"
+        f"- **Draw their own glass surface** (place them bare; never inside a glass panel of yours): {_fmt(OWN_GLASS - ALWAYS_GLASS)}.\n"
+        f"- **Carry Mono and Glass, no glass surface of their own** (put them on your glass panel if you want one): {_fmt((MONO_OWN & GLASS_OWN) - OWN_GLASS - ALWAYS_GLASS)}.\n"
+        f"- **Glass by design, in every style** (they are the glass): {_fmt(ALWAYS_GLASS)}.\n"
+        + (f"- **Partly**: {_fmt((MONO_OWN ^ GLASS_OWN) - ALWAYS_GLASS)} (llms.txt says which half).\n" if _fmt((MONO_OWN ^ GLASS_OWN) - ALWAYS_GLASS) else "")
+        + (f"- **Same in every style** (no tokens of their own to restyle): {_fmt(set(_names) - MONO_OWN - GLASS_OWN - ALWAYS_GLASS)}.\n"
+           if _fmt(set(_names) - MONO_OWN - GLASS_OWN - ALWAYS_GLASS) else "")
+        + "- Screens carry their Mono and Glass rules the same way.\n"
         f"{_end}"
     )
     GLASS_MD.write_text(_g[: _g.index(_start)] + _block + _g[_g.index(_end) + len(_end):])
@@ -283,6 +295,9 @@ if missing or table != mcp or table != listed or table != site:
         f"playbook topics disagree: no file for {missing}; table only {sorted(table - mcp)} / MCP only {sorted(mcp - table)}; "
         f"table vs llms.txt list {sorted(table ^ listed)}; table vs #/playbook page {sorted(table ^ site)}"
     )
+# Sample data has one name everywhere: DEFAULT_<PIECE>. A piece that exports sample data under another name fails the build.
+if subprocess.run([sys.executable, str(Path(__file__).with_name("check-sample-names.py"))]).returncode:
+    raise SystemExit("sample data must be exported as DEFAULT_<PIECE> (see scripts/check-sample-names.py)")
 print(
     f"wrote public/llms.txt ({count} pieces + {len(screens)} screens = {count + len(screens)}, the README's number), "
     "skills/pane/references/catalog.md and public/skills/pane*"

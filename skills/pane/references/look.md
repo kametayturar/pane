@@ -20,7 +20,9 @@ Every piece owns a class prefix (`.xx`) and these custom properties on its root:
   --xx-shadow: 0 0 0 .5px rgb(255 255 255 / .1), 0 1px 2px 0 rgb(0 0 0 / .4); }
 ```
 Colour comes from **alpha of ink**, never from a grey palette – so one variable flips the whole piece to dark, and
-the three styles (Classic, Mono, Glass) only override tokens.
+the three styles (Classic, Mono, Glass) only override tokens. `scripts/build-styles.py` writes those overrides into each
+piece's own CSS string between `/* pane:looks … */` and `/* /pane:looks */`, so they travel with the piece; never edit
+that block by hand, rerun the script.
 
 ### Type and space
 - 13px/20px body, 12–12.5px meta, 14–15px titles (500), big numbers 19–24px with `tabular-nums`.

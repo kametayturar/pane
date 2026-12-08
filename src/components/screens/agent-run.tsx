@@ -101,7 +101,7 @@ export type AgentRunProps = {
 /*                                Default data                                */
 /* -------------------------------------------------------------------------- */
 
-export const defaultRunSteps: RunStep[] = [
+export const DEFAULT_AGENT_RUN_STEPS: RunStep[] = [
   {
     id: "payouts",
     title: "Pull September payouts",
@@ -210,7 +210,7 @@ export const defaultRunSteps: RunStep[] = [
   },
 ]
 
-export const defaultRunDraft: RunDraft = {
+export const DEFAULT_AGENT_RUN_DRAFT: RunDraft = {
   label: "Month-end summary – Sep · Revenue",
   original:
     "Revenue came in at $612k in September, roughly in line with August. Refunds were higher than usual, and three payouts are still unmatched so the numbers may change.",
@@ -516,6 +516,13 @@ const CSS = `
 @keyframes ar-tl-out { to { opacity: 0; filter: blur(3px); transform: translateY(-70%) } }
 @keyframes ar-pop-in { from { opacity: 0; transform: translateX(-50%) translateY(3px) scale(.96) } }
 @keyframes ar-flash { from { background: color-mix(in oklab, var(--as-accent) 16%, transparent) } }
+
+/* Focus and reduced motion: a visible ring on every control; with reduced motion every change lands at once
+   (durations go to ~0 rather than none, so exits that end hidden with fill-mode forwards still end hidden) */
+.ar :focus-visible { outline: 2px solid color-mix(in oklab, var(--as-accent) 55%, transparent); outline-offset: 1px }
+@media (prefers-reduced-motion: reduce) {
+  .ar *, .ar *::before, .ar *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important }
+}
 `
 
 /* -------------------------------------------------------------------------- */
@@ -1177,8 +1184,8 @@ const PILL: Record<RunStatus, { tone: string; text: string }> = {
 
 export function AgentRun({
   title = "Close the September books",
-  steps = defaultRunSteps,
-  draft = defaultRunDraft,
+  steps = DEFAULT_AGENT_RUN_STEPS,
+  draft = DEFAULT_AGENT_RUN_DRAFT,
   agent = "Finance ops",
   autoRun = true,
   step: stepProp = 0,
@@ -1427,3 +1434,9 @@ export function AgentRun({
     </AppShell>
   )
 }
+
+/* Old names, kept so existing imports keep working. */
+/** @deprecated Use `DEFAULT_AGENT_RUN_STEPS`. */
+export const defaultRunSteps = DEFAULT_AGENT_RUN_STEPS
+/** @deprecated Use `DEFAULT_AGENT_RUN_DRAFT`. */
+export const defaultRunDraft = DEFAULT_AGENT_RUN_DRAFT

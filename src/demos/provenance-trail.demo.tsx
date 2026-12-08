@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { PROVENANCE_EXAMPLE, ProvenanceTrail, type ProvenanceSource } from "@/components/ui/provenance-trail"
+import { DEFAULT_PROVENANCE_TRAIL, ProvenanceTrail, type ProvenanceSource } from "@/components/ui/provenance-trail"
 
 export default function Demo() {
   const [run, setRun] = React.useState(0)
@@ -30,7 +30,7 @@ export default function Demo() {
 
         <ProvenanceTrail
           key={run}
-          {...PROVENANCE_EXAMPLE}
+          {...DEFAULT_PROVENANCE_TRAIL}
           label="Answer · Nova 2 · 7 steps"
           confidence={0.86}
           autoPlay

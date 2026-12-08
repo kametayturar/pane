@@ -25,5 +25,5 @@ npm run build
 ```
 
 Then register it: add a catalog entry in `src/App.tsx`, tags in `src/data/tags.json`, and run
-`python3 scripts/sync-registry.py && npx shadcn@latest build && python3 scripts/build-llms.py && python3 scripts/build-readme.py`.
+`python3 scripts/build-styles.py && python3 scripts/sync-registry.py && npx shadcn@latest build && python3 scripts/build-llms.py && python3 scripts/build-readme.py`.
 Include screenshots (light, dark, 390px) in the pull request.

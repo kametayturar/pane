@@ -7,7 +7,8 @@ their text; only their registryDependencies are normalised:
     default instead, which installs a different `cn` package.
   - a piece whose source reads the html-level Glass tokens (`var(--pane-…)`) or the refraction filters (`#pane-glass-…`)
     depends on `pane-tokens` (those tokens as CSS plus <GlassDefs />), so Glass works outside the Pane site.
-Run: python3 scripts/sync-registry.py && python3 scripts/build-styles.py && npx shadcn@latest build
+Every piece's Mono and Glass rules (written into its CSS by build-styles.py) read those tokens, so run build-styles first.
+Run: python3 scripts/build-styles.py && python3 scripts/sync-registry.py && npx shadcn@latest build
 """
 import json
 import re

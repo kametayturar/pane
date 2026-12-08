@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { ChangeTree, CHANGE_TREE_SAMPLE, type ChangeTreeFile } from "@/components/ui/change-tree"
+import { ChangeTree, DEFAULT_CHANGE_TREE, type ChangeTreeFile } from "@/components/ui/change-tree"
 
 /** How many hunks each file's diff has, as a product would know from the diff itself. */
 const HUNKS: Record<string, number> = {
@@ -21,12 +21,12 @@ const line = (f: ChangeTreeFile) => {
 }
 
 export default function Demo() {
-  const first = CHANGE_TREE_SAMPLE[0]
+  const first = DEFAULT_CHANGE_TREE[0]
   const [note, setNote] = React.useState(line(first))
 
   return (
     <div className="mx-auto flex w-full flex-col items-start gap-3" style={{ maxWidth: 420 }}>
-      <ChangeTree agent="Atlas" caption="Cache user lookups" files={CHANGE_TREE_SAMPLE} defaultSelected={first.path} onSelect={(f) => setNote(line(f))} />
+      <ChangeTree agent="Atlas" caption="Cache user lookups" files={DEFAULT_CHANGE_TREE} defaultSelected={first.path} onSelect={(f) => setNote(line(f))} />
       <p aria-live="polite" className="px-1 text-[12.5px] text-neutral-700 tabular-nums dark:text-neutral-300">
         {note}
       </p>

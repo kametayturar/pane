@@ -100,7 +100,7 @@ npm run dev
 ```
 
 Checks: `npx tsc --noEmit -p tsconfig.app.json`, `npx oxlint src`, `npm run build`. After adding a piece:
-`python3 scripts/sync-registry.py && npx shadcn@latest build && python3 scripts/build-llms.py && python3 scripts/build-readme.py`.
+`python3 scripts/build-styles.py && python3 scripts/sync-registry.py && npx shadcn@latest build && python3 scripts/build-llms.py && python3 scripts/build-readme.py`.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits

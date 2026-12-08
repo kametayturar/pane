@@ -30,6 +30,7 @@ How to read a guide:
 | `spreadsheets` | An Excel growth model or work plan behind a deck: inputs to outputs, scenario switch, checks, Gantt. |
 | `prototypes` | A clickable mock-up or a design-options page: one HTML file or a Pane app, labelled sample data, scripted states. |
 | `icons` | An app icon, tab icon or mark: options drawn in code, judged at 16 px first, two cuts, the whole file set. |
+| `agent-ui` | The interface of an agent product: which piece shows each moment of a run, one status vocabulary, composing a full agent screen. |
 | `agentic-work` | Before you split a job across workers: briefs, checking results, verification passes, versions, the handoff, git rules. |
 | `catalog` | Every piece with tags and install commands, plus recipes per page type. |
 

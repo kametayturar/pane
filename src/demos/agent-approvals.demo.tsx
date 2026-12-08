@@ -1,13 +1,13 @@
 import * as React from "react"
 
-import { AgentApprovals, sampleRequests, type ApprovalDecision, type ApprovalRequest } from "@/components/blocks/agent-approvals"
+import { AgentApprovals, DEFAULT_AGENT_APPROVALS_REQUESTS, type ApprovalDecision, type ApprovalRequest } from "@/components/blocks/agent-approvals"
 
 /* Controlled example: the first call fails once, so you can see the retry path. */
 const MIN = 60_000
 const T0 = Date.now()
 const QUEUE: ApprovalRequest[] = [
   {
-    ...sampleRequests[1],
+    ...DEFAULT_AGENT_APPROVALS_REQUESTS[1],
     id: "ctl-1",
     summary: "Email Hana Ito about the contract",
     title: "Send an email with Mail",
@@ -19,7 +19,7 @@ const QUEUE: ApprovalRequest[] = [
     requestedAt: new Date(T0 - 3 * MIN).toISOString(),
   },
   {
-    ...sampleRequests[3],
+    ...DEFAULT_AGENT_APPROVALS_REQUESTS[3],
     id: "ctl-2",
     summary: "Close 4 duplicates of WEB-510",
     title: "Close 4 duplicates of WEB-510",

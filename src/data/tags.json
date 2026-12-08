@@ -4788,6 +4788,38 @@
         "original"
       ]
     },
+    "slide-before-after": {
+      "tags": [
+        "presentation",
+        "comparison",
+        "table"
+      ],
+      "keywords": [
+        "before and after",
+        "current state",
+        "future state",
+        "today vs future",
+        "delta",
+        "consulting deck",
+        "original"
+      ]
+    },
+    "slide-process": {
+      "tags": [
+        "presentation",
+        "flow",
+        "diagram"
+      ],
+      "keywords": [
+        "process",
+        "value chain",
+        "chevrons",
+        "bottleneck",
+        "pain points",
+        "consulting deck",
+        "original"
+      ]
+    },
     "slide-options": {
       "tags": [
         "presentation",
@@ -4933,6 +4965,46 @@
         "wallpaper",
         "page background",
         "original"
+      ]
+    },
+    "browser-agent": {
+      "tags": [
+        "agent",
+        "approval",
+        "tool-call",
+        "progress",
+        "pointer-follow",
+        "realtime"
+      ],
+      "keywords": [
+        "computer use",
+        "browser use",
+        "operator",
+        "live view",
+        "web agent",
+        "cursor",
+        "take over",
+        "automation"
+      ]
+    },
+    "checkpoint-rail": {
+      "tags": [
+        "agent",
+        "timeline",
+        "keyboard",
+        "feedback",
+        "comparison"
+      ],
+      "keywords": [
+        "checkpoint",
+        "rewind",
+        "restore",
+        "fork",
+        "undo",
+        "snapshot",
+        "time travel",
+        "branch",
+        "rollback"
       ]
     }
   }

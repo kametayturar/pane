@@ -1,11 +1,11 @@
 import * as React from "react"
 
-import { DiffReview, DIFF_REVIEW_SAMPLE, type DiffReviewDecisions } from "@/components/ui/diff-review"
+import { DiffReview, DEFAULT_DIFF_REVIEW, type DiffReviewDecisions } from "@/components/ui/diff-review"
 
 const tally = (d: DiffReviewDecisions) => {
   const a = Object.values(d).filter((x) => x === "accept").length
   const r = Object.values(d).filter((x) => x === "reject").length
-  return `${a} accepted, ${r} rejected, ${DIFF_REVIEW_SAMPLE.length - a - r} to go`
+  return `${a} accepted, ${r} rejected, ${DEFAULT_DIFF_REVIEW.length - a - r} to go`
 }
 
 export default function Demo() {
@@ -18,7 +18,7 @@ export default function Demo() {
       <DiffReview
         key={run}
         agent="Atlas"
-        hunks={DIFF_REVIEW_SAMPLE}
+        hunks={DEFAULT_DIFF_REVIEW}
         intro
         onDecide={(id, decision, all) => setLog(`${id}: ${decision ?? "undecided"} · ${tally(all)}`)}
         onApply={(accepted) => setLog(`Applied ${accepted.map((h) => h.id).join(", ") || "nothing"}`)}

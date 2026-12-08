@@ -340,6 +340,14 @@ const CSS = `
 
 @keyframes as-word { from { opacity: 0; filter: blur(3px) } }
 @keyframes ac-tile { from { opacity: 0; transform: translateY(6px) scale(.96) } }
+
+/* Focus and reduced motion: a visible ring on every control; with reduced motion every change lands at once */
+.ac :focus-visible { outline: 2px solid color-mix(in oklab, var(--as-accent) 55%, transparent); outline-offset: 1px }
+.ac .ac-field:focus-visible { outline: none }
+@media (prefers-reduced-motion: reduce) {
+  .ac *, .ac *::before, .ac *::after { animation: none !important; transition: none !important }
+  .ac-thread { scroll-behavior: auto }
+}
 `
 
 /* -------------------------------------------------------------------------- */
@@ -353,6 +361,10 @@ function useReveal(paragraphs: string[], enabled: boolean, wps = 38) {
   React.useEffect(() => {
     if (!enabled) return
     let raf = 0
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      raf = requestAnimationFrame(() => setCount(total))
+      return () => cancelAnimationFrame(raf)
+    }
     const start = performance.now()
     const tick = (t: number) => {
       const n = Math.min(total, Math.floor(((t - start) / 1000) * wps))

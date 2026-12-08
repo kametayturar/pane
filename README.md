@@ -1,6 +1,6 @@
 # Pane
 
-**219 pieces of UI for AI products, made with taste.** Components, full screens, illustrations and motion – streamed
+**223 pieces of UI for AI products, made with taste.** Components, full screens, illustrations and motion – streamed
 answers with sources, agents you can approve and steer, tactile controls, real glass, and animated scenes for your
 landing page. One file each, calm motion, dark mode built in. Open source (MIT).
 
@@ -128,10 +128,12 @@ and descriptions, tolerates typos, and every piece page links its tags and relat
 | [**Slide Issue Tree**](https://paneui.vercel.app/#/slide-issue-tree) · [source](src/components/blocks/slide-issue-tree.tsx) | The key question in a dark block, split into sub-questions and their hypotheses; status is a shape and a word, and one branch carries the accent. | `presentation` `hierarchy` `diagram` |
 | [**Slide Executive Summary**](https://paneui.vercel.app/#/slide-exec-summary) · [source](src/components/blocks/slide-exec-summary.tsx) | The page a senior reader keeps: the governing thought in a dark banner, situation, complication and question, three big numbers and key lines. | `presentation` `kpi` `card` |
 | [**Slide Chart**](https://paneui.vercel.app/#/slide-chart) · [source](src/components/blocks/slide-chart.tsx) | A data page: column or bar chart drawn to scale with one highlighted bar, direct labels and one callout, beside tiles or one big stat. | `presentation` `chart` `ranking` |
+| [**Slide Process**](https://paneui.vercel.app/#/slide-process) · [source](src/components/blocks/slide-process.tsx) | A process or value chain as chevrons with owner, metric and time in each step; one bottleneck in the accent and a callout that points at it says why. | `presentation` `flow` `diagram` |
 | [**Slide Waterfall**](https://paneui.vercel.app/#/slide-waterfall) · [source](src/components/blocks/slide-waterfall.tsx) | Consulting deck page: a revenue bridge through four levers with the biggest highlighted, plus a current-path/target/upside scenario chart. | `presentation` `chart` `finance` `forecast` |
 | [**Slide Matrix**](https://paneui.vercel.app/#/slide-matrix) · [source](src/components/blocks/slide-matrix.tsx) | A 2×2 page: labelled axes, four named quadrants with one highlighted, dots placed by score with labels that avoid each other, and takeaways. | `presentation` `chart` `diagram` |
 | [**Slide Table**](https://paneui.vercel.app/#/slide-table) · [source](src/components/blocks/slide-table.tsx) | A designed comparison table: options as rows, text and 0–4 rating dots as columns, one highlighted row and an optional strip of guardrails. | `presentation` `table` `ranking` `comparison` |
 | [**Slide Options**](https://paneui.vercel.app/#/slide-options) · [source](src/components/blocks/slide-options.tsx) | Three strategic options side by side, rated with dots on the same criteria, cost and impact below, the recommended one ringed and a banner saying why. | `presentation` `comparison` `ranking` |
+| [**Slide Before After**](https://paneui.vercel.app/#/slide-before-after) · [source](src/components/blocks/slide-before-after.tsx) | Today against the future state, row by row: the old way in grey, the new way in ink, a bold delta for each change and one highlighted row. | `presentation` `comparison` `table` |
 | [**Slide Roadmap**](https://paneui.vercel.app/#/slide-roadmap) · [source](src/components/blocks/slide-roadmap.tsx) | Three or four phases on a timeline that draws once, an investment card that splits the total in a thin bar, and the decisions needed now. | `presentation` `timeline` `progress` `finance` |
 | [**Slide Work Plan**](https://paneui.vercel.app/#/slide-workplan) · [source](src/components/blocks/slide-workplan.tsx) | A Gantt of workstreams with owner initials in the bars, diamond milestones, a today line and one critical path in the accent. | `presentation` `timeline` `progress` |
 | [**Slide Closing**](https://paneui.vercel.app/#/slide-closing) · [source](src/components/blocks/slide-closing.tsx) | The last page: Thank you and Questions in large type, a contact line, and the cover's ringed graphic cropped at the edge, so the talk ends where it began. | `presentation` `marketing` |
@@ -191,6 +193,8 @@ and descriptions, tolerates typos, and every piece page links its tags and relat
 | [**Smart Recommendation**](https://paneui.vercel.app/#/smart-recommendation) · [source](src/components/ui/smart-recommendation.tsx) | A suggestion from the assistant with its reason and one-click apply. | `agent` `button` `card` `chat` |
 | [**Tips Panel**](https://paneui.vercel.app/#/tips-panel) · [source](src/components/ui/tips-panel.tsx) | Rotating tips and how-tos in a small dismissible panel. | `agent` `button` `card` `feedback` |
 | [**Memory Panel**](https://paneui.vercel.app/#/memory-panel) · [source](src/components/ui/memory-panel.tsx) | What the assistant remembers – grouped, searchable, editable, with pause and undo. | `agent` `card` `context` `memory` |
+| [**Browser Agent**](https://paneui.vercel.app/#/browser-agent) · [source](src/components/ui/browser-agent.tsx) | A computer-use live view: the agent's cursor glides to each target on the page and clicks, a step log says what it did, and it stops to ask before a risky step. | `agent` `approval` `tool-call` `progress` |
+| [**Checkpoint Rail**](https://paneui.vercel.app/#/checkpoint-rail) · [source](src/components/ui/checkpoint-rail.tsx) | Rewind or fork an agent run: a rail of checkpoints with the files each changed; picking one shows what restoring it would discard. | `agent` `timeline` `keyboard` `feedback` |
 
 ### AI blocks
 
@@ -386,7 +390,7 @@ npm run dev
 ```
 
 Checks: `npx tsc --noEmit -p tsconfig.app.json`, `npx oxlint src`, `npm run build`. After adding a piece:
-`python3 scripts/sync-registry.py && npx shadcn@latest build && python3 scripts/build-llms.py && python3 scripts/build-readme.py`.
+`python3 scripts/build-styles.py && python3 scripts/sync-registry.py && npx shadcn@latest build && python3 scripts/build-llms.py && python3 scripts/build-readme.py`.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits

@@ -1,7 +1,7 @@
 import * as React from "react"
 
 import { SegmentedControl } from "@/components/ui/segmented-control"
-import { NowPlaying, NowPlayingLevels, nowPlayingSampleTracks } from "@/components/ui/now-playing"
+import { NowPlaying, NowPlayingLevels, DEFAULT_NOW_PLAYING } from "@/components/ui/now-playing"
 
 export const notes = [
   "The mini bar and the full player are one element, not two. The artwork, the play button and the next button are absolutely positioned and their `left`, `top`, `width`, `height` and `border-radius` are CSS transitions between two sets of values, so each piece physically travels instead of cross-fading. Positions use `calc(100% - 50px)` and `calc(50% + 54px)`, which interpolate fine, so it works at any width.",
@@ -15,7 +15,7 @@ export default function Demo() {
   const [playing, setPlaying] = React.useState(false)
   const [index, setIndex] = React.useState(0)
   const [expanded, setExpanded] = React.useState(false)
-  const t = nowPlayingSampleTracks[index]
+  const t = DEFAULT_NOW_PLAYING[index]
   return (
     <div className="flex w-full max-w-[560px] flex-col items-center gap-6">
       <div className="flex w-full items-center justify-center rounded-3xl bg-black/[.03] px-4 py-10 dark:bg-white/[.04]" style={{ minHeight: 560 }}>

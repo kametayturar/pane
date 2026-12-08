@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { ConfidenceDither, EXAMPLE_OPTIONS, EXAMPLE_TOKENS, type DitherOption, type DitherToken } from "@/components/ui/confidence-dither"
+import { ConfidenceDither, DEFAULT_CONFIDENCE_DITHER_OPTIONS, DEFAULT_CONFIDENCE_DITHER_TOKENS, type DitherOption, type DitherToken } from "@/components/ui/confidence-dither"
 
 /* Small seeded random so "Resample" is repeatable and render stays pure. */
 function rng(seed: number) {
@@ -14,15 +14,15 @@ function rng(seed: number) {
 }
 
 function sample(seed: number): { value: number; tolerance: number; options: DitherOption[]; tokens: DitherToken[] } {
-  if (seed === 0) return { value: 0.86, tolerance: 0.06, options: EXAMPLE_OPTIONS, tokens: EXAMPLE_TOKENS }
+  if (seed === 0) return { value: 0.86, tolerance: 0.06, options: DEFAULT_CONFIDENCE_DITHER_OPTIONS, tokens: DEFAULT_CONFIDENCE_DITHER_TOKENS }
   const r = rng(seed)
-  const weights = EXAMPLE_OPTIONS.map(() => 0.05 + Math.pow(r(), 2.2))
+  const weights = DEFAULT_CONFIDENCE_DITHER_OPTIONS.map(() => 0.05 + Math.pow(r(), 2.2))
   const sum = weights.reduce((a, b) => a + b, 0)
   return {
     value: 0.22 + r() * 0.75,
     tolerance: 0.03 + r() * 0.12,
-    options: EXAMPLE_OPTIONS.map((o, i) => ({ label: o.label, p: weights[i] / sum })),
-    tokens: EXAMPLE_TOKENS.map((t) => {
+    options: DEFAULT_CONFIDENCE_DITHER_OPTIONS.map((o, i) => ({ label: o.label, p: weights[i] / sum })),
+    tokens: DEFAULT_CONFIDENCE_DITHER_TOKENS.map((t) => {
       const confidence = Math.min(0.99, Math.max(0.18, t.confidence + (r() - 0.5) * 0.55))
       const rest = 1 - confidence
       return { ...t, confidence, alternatives: (t.alternatives ?? []).map((a, i) => ({ ...a, p: rest * (i === 0 ? 0.6 : 0.3) })) }

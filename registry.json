@@ -10,7 +10,8 @@
       "description": "Streamed answer with source cards, citation chips that preview their source, copy, regenerate, stop, feedback and follow-ups. Words are released at a steady pace and fade in out of a light blur.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -26,7 +27,8 @@
       "title": "Thinking State",
       "description": "AI working panel with a live timer, searched sources and thinking steps that appear one by one.",
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -45,7 +47,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -64,7 +67,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -88,7 +92,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -112,7 +117,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -131,7 +137,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -150,7 +157,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -169,7 +177,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -188,7 +197,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -205,7 +215,8 @@
       "description": "The agent's plan as steps that tick through, with sub-steps and edits.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -240,7 +251,8 @@
       "description": "Variants, sizes, icons and a loading state.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -257,7 +269,8 @@
       "description": "What an agent changed, summarised with counts and details.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -274,7 +287,8 @@
       "description": "Searchable select with keyboard navigation and multi-select.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -293,7 +307,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -310,7 +325,8 @@
       "description": "A threaded discussion with replies, mentions and resolve.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -327,7 +343,8 @@
       "description": "Decisions the agents need from you, one at a time.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -344,7 +361,8 @@
       "description": "Drag-and-drop upload with per-file progress, errors and remove.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -361,7 +379,8 @@
       "description": "An AI-drafted email you can review, tweak and send.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -378,7 +397,8 @@
       "description": "Add, edit and clear filters from one menu.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -395,7 +415,8 @@
       "description": "Copy, retry, feedback and share under an assistant message.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -412,7 +433,8 @@
       "description": "A stack of notifications that fans out, groups and clears.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -429,7 +451,8 @@
       "description": "One-time code boxes with paste, auto-advance and a verify state.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -446,7 +469,8 @@
       "description": "An app asks for access – scopes, once or always, and a clear deny.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -463,7 +487,8 @@
       "description": "Account menu with workspace switcher, theme and sign out.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -480,7 +505,8 @@
       "description": "A long task's progress with steps, ETA and live updates.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -497,7 +523,8 @@
       "description": "Emoji reactions that pop, count up and show who reacted.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -514,7 +541,8 @@
       "description": "Options in a row with a thumb that glides to the selection.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -531,7 +559,8 @@
       "description": "A suggestion from the assistant with its reason and one-click apply.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -548,7 +577,8 @@
       "description": "Rotating tips and how-tos in a small dismissible panel.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -565,7 +595,8 @@
       "description": "Stacked toasts that expand on hover, swipe away and track promises.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -582,7 +613,8 @@
       "description": "One tool call with its arguments, a live status and the result folded in.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -599,7 +631,8 @@
       "description": "Credits and limits as meters that fill, with a reset date.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -615,7 +648,9 @@
       "title": "Logo Marquee",
       "description": "The endless 'Trusted by' strip that eases to a stop on hover and scrubs with inertia.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/logo-marquee.tsx",
@@ -630,7 +665,9 @@
       "title": "Testimonial Wall",
       "description": "Columns of testimonials scrolling at different speeds.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/testimonial-wall.tsx",
@@ -647,7 +684,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/agent-team.tsx",
@@ -662,7 +701,9 @@
       "title": "Empty Calendar",
       "description": "Calendar cards marked empty that fan out – an empty state.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/empty-calendar.tsx",
@@ -679,7 +720,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/ghosted-chat.tsx",
@@ -694,7 +737,9 @@
       "title": "Glow Cloud",
       "description": "A cloud mascot that floats, looks around, blinks and winks when clicked.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/glow-cloud.tsx",
@@ -709,7 +754,9 @@
       "title": "Glow Keyboard",
       "description": "A chat input types itself over a glass keyboard on a glowing floor.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/glow-keyboard.tsx",
@@ -726,7 +773,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/integration-beam.tsx",
@@ -743,7 +792,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/integration-grid.tsx",
@@ -760,7 +811,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/lead-sourcing.tsx",
@@ -777,7 +830,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/logo-cluster.tsx",
@@ -795,7 +850,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -811,7 +867,9 @@
       "title": "Project Flow",
       "description": "A client task branching into subtasks, notes and roles.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/project-flow.tsx",
@@ -829,7 +887,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -845,7 +904,9 @@
       "title": "Tab Overload",
       "description": "Overlapping browser windows where the highlight follows the tab.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/tab-overload.tsx",
@@ -860,7 +921,9 @@
       "title": "Team Invite",
       "description": "A cursor drags a new teammate into the empty slot and they go online.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/team-invite.tsx",
@@ -875,7 +938,9 @@
       "title": "Voice Orb",
       "description": "A sphere of dots that breathes, listens, thinks and speaks.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/voice-orb.tsx",
@@ -890,7 +955,9 @@
       "title": "Backdrop",
       "description": "The stage an illustration sits on: plain, dots, halftone, grid, drift, floor or aurora, with accent, speed and pause.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/motion/backdrop.tsx",
@@ -905,7 +972,9 @@
       "title": "Blur Crossfade",
       "description": "Swap content through a soft blur while the box glides to its new size.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/motion/blur-crossfade.tsx",
@@ -920,7 +989,9 @@
       "title": "Gradient Floor",
       "description": "A blurred colour gradient that glows up from the bottom.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/motion/gradient-floor.tsx",
@@ -935,7 +1006,9 @@
       "title": "Gradient Text",
       "description": "Letters cut from a liquid, ever-flowing gradient.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/motion/gradient-text.tsx",
@@ -950,7 +1023,9 @@
       "title": "Grid Background",
       "description": "A fine line grid that drifts slowly behind your content.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/motion/grid-background.tsx",
@@ -965,7 +1040,9 @@
       "title": "Number Ticker",
       "description": "Odometer numbers – every digit rolls to its new value.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/motion/number-ticker.tsx",
@@ -980,7 +1057,9 @@
       "title": "Shimmer Loader",
       "description": "Skeleton blocks sharing one soft light sweep, then the content.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/motion/shimmer-loader.tsx",
@@ -995,7 +1074,9 @@
       "title": "Text Reveal",
       "description": "Text that arrives word by word, each fading out of a soft blur.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/motion/text-reveal.tsx",
@@ -1010,7 +1091,9 @@
       "title": "Dot Matrix Number",
       "description": "Numbers drawn in dots that morph between values, with a glass vitals card.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/ui/dot-matrix-number.tsx",
@@ -1027,7 +1110,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/dither-cards.tsx",
@@ -1042,7 +1127,9 @@
       "title": "Neural Panels",
       "description": "Dithered terrain and a particle brain in calm editorial cards, with a typing log.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/neural-panels.tsx",
@@ -1057,7 +1144,9 @@
       "title": "Telemetry Board",
       "description": "Dithered art bleeding past editorial panels, ticking telemetry and a glass vitals card.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/telemetry-board.tsx",
@@ -1072,7 +1161,9 @@
       "title": "Dither Field",
       "description": "A flowing noise field drawn as ordered-dither dots – a living background.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/motion/dither-field.tsx",
@@ -1087,7 +1178,9 @@
       "title": "Dither Image",
       "description": "Turn any image into ordered-dither dot art that assembles and drifts.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/motion/dither-image.tsx",
@@ -1123,7 +1216,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/agent-memory.tsx",
@@ -1140,7 +1235,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/agent-orchestrator.tsx",
@@ -1157,7 +1254,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/agent-routines.tsx",
@@ -1174,7 +1273,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/agent-tasks.tsx",
@@ -1191,7 +1292,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/ai-chat.tsx",
@@ -1208,7 +1311,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/ai-composer.tsx",
@@ -1225,7 +1330,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/ai-side-panel.tsx",
@@ -1242,7 +1349,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/document-extract.tsx",
@@ -1259,7 +1368,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/eval-suite.tsx",
@@ -1276,7 +1387,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/knowledge-base.tsx",
@@ -1293,7 +1406,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/market-terminal.tsx",
@@ -1310,7 +1425,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/mcp-servers.tsx",
@@ -1327,7 +1444,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/model-arena.tsx",
@@ -1344,7 +1463,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/prompt-studio.tsx",
@@ -1359,7 +1480,9 @@
       "title": "Usage Forecast",
       "description": "A billing period usage chart with a forecast cone and a draggable budget that dates the crossing.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/usage-forecast.tsx",
@@ -1375,7 +1498,8 @@
       "description": "A floating button that springs into a quick-action menu, then an inline composer, and folds back with a check.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1392,7 +1516,8 @@
       "description": "Daily goals as tick rings that sweep, count up and trace a second lap past 100%, with a week picker.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1410,7 +1535,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/ui/control-center.tsx",
@@ -1428,7 +1555,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1445,7 +1573,8 @@
       "description": "iOS-style 3D wheel picker for day and time: curved drums, momentum, rubber-band ends, a glass lens and quick picks.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1462,7 +1591,8 @@
       "description": "Magnifying dock: tiles swell with pointer distance on springs, a gliding label, running dots, badges, launch bounce and keyboard.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1479,7 +1609,8 @@
       "description": "A conversion funnel as one smooth tapered band with drop-off at every step, a device split and dots streaming through.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1495,7 +1626,9 @@
       "title": "Glass Card",
       "description": "Photo card with a glass info panel: pointer-following rim highlight, tilt, and a tap that morphs the panel into a detail sheet.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/ui/glass-card.tsx",
@@ -1510,7 +1643,9 @@
       "title": "Glass Menu",
       "description": "Frosted action menu: the trigger morphs into the panel on a spring, a highlight pill glides between rows, one in-place submenu.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/ui/glass-menu.tsx",
@@ -1525,7 +1660,9 @@
       "title": "Glass Segmented",
       "description": "Glass segmented control with a liquid drop that stretches between segments and can be dragged and flung.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/ui/glass-segmented.tsx",
@@ -1540,7 +1677,9 @@
       "title": "Glass Tab Bar",
       "description": "Floating liquid-glass tab bar that refracts the feed behind it, with a draggable lens, a search bubble and a compact state on scroll.",
       "dependencies": [],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/ui/glass-tabbar.tsx",
@@ -1556,7 +1695,8 @@
       "description": "A member card that leans toward the pointer with holographic foil, glitter and glare, and flips to its back.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1575,7 +1715,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1594,7 +1735,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1613,7 +1755,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1630,7 +1773,8 @@
       "description": "Press a round button and its actions swirl out in an arc; drag to an action and release, or tap to keep it open.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1649,7 +1793,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1666,7 +1811,8 @@
       "description": "Two or three profiles on one web: shapes morph when you swap a profile, and a sweep across the axes compares values in place.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1683,7 +1829,8 @@
       "description": "A live latency feed on a canvas: it scrolls at the display rate, holds still on hover to read, and pops a marker on every anomaly.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1700,7 +1847,8 @@
       "description": "Overlapping distributions, one ridge per group: hover lifts a ridge and reads its quartiles, switching datasets morphs every curve.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1717,7 +1865,8 @@
       "description": "Flows between stages as ribbons with drifting particles; hover any node or ribbon to pour its share through the whole journey.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1734,7 +1883,8 @@
       "description": "A Share button that springs open into a panel with copy link, access level, channels and people to send to.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1751,7 +1901,8 @@
       "description": "Nested sheets that stack with depth, drag to dismiss, and become stacked dialogs on wide screens.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1785,7 +1936,8 @@
       "description": "Layered streams on a wiggle baseline that morph between ranges, with a layer you can isolate and read week by week.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1804,7 +1956,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1823,7 +1976,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1840,7 +1994,8 @@
       "description": "A squarified treemap: click a tile and the view zooms into it, with a breadcrumb back and a measure switch that morphs every tile.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1859,7 +2014,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -1877,7 +2033,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/cohort-retention.tsx",
@@ -1894,7 +2052,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/journey-flow.tsx",
@@ -1911,7 +2071,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/blocks/mrr-waterfall.tsx",
@@ -1928,7 +2090,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/agent-loop.tsx",
@@ -1945,7 +2109,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/agent-timeline.tsx",
@@ -1962,7 +2128,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/data-flow.tsx",
@@ -1979,7 +2147,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/mixture-of-experts.tsx",
@@ -1996,7 +2166,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/multi-region-failover.tsx",
@@ -2013,7 +2185,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/payment-flow.tsx",
@@ -2030,7 +2204,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/prompt-cache.tsx",
@@ -2047,7 +2223,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/reasoning-tree.tsx",
@@ -2064,7 +2242,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/speculative-decoding.tsx",
@@ -2081,7 +2261,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/illustrations/vector-search.tsx",
@@ -2097,7 +2279,8 @@
       "description": "Model uncertainty drawn as dither density: bars, option distributions and per-token confidence.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -2116,7 +2299,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -2135,7 +2319,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -2152,7 +2337,8 @@
       "description": "A strip of key numbers that settle when they change, with deltas, tolerances and sparklines.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -2171,7 +2357,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -2188,7 +2375,8 @@
       "description": "A precise data table: sorting, selection, dither score bars, sticky headers and a readout footer.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -2205,7 +2393,8 @@
       "description": "An oscilloscope for a live model stream: tokens per second, latency, stalls and tool calls.",
       "dependencies": [],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -2224,7 +2413,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -2243,7 +2433,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -2262,7 +2453,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://paneui.vercel.app/r/utils.json"
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
       ],
       "files": [
         {
@@ -2280,7 +2472,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/screens/accounting.tsx",
@@ -2297,7 +2491,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/screens/agent-workbench.tsx",
@@ -2314,7 +2510,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/screens/eval-lab.tsx",
@@ -2331,7 +2529,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/screens/finance.tsx",
@@ -2348,7 +2548,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/screens/mission-control.tsx",
@@ -2365,7 +2567,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/screens/ops-dashboard.tsx",
@@ -2382,7 +2586,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/screens/research-desk.tsx",
@@ -2399,7 +2605,9 @@
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
       "files": [
         {
           "path": "src/components/screens/task-tracker.tsx",
@@ -4026,6 +4234,76 @@
           "path": "src/components/ui/glass-backdrop.tsx",
           "type": "registry:ui",
           "target": "components/ui/glass-backdrop.tsx"
+        }
+      ]
+    },
+    {
+      "name": "browser-agent",
+      "type": "registry:ui",
+      "title": "Browser Agent",
+      "description": "A computer-use live view: the agent's cursor glides to each target on the page and clicks, a step log says what it did, and it stops to ask before a risky step.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/browser-agent.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/browser-agent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkpoint-rail",
+      "type": "registry:ui",
+      "title": "Checkpoint Rail",
+      "description": "Rewind or fork an agent run: a rail of checkpoints with the files each changed; picking one shows what restoring it would discard.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/utils.json",
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkpoint-rail.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkpoint-rail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-before-after",
+      "type": "registry:block",
+      "title": "Slide Before After",
+      "description": "Today against the future state, row by row: the old way in grey, the new way in ink, a bold delta for each change and one highlighted row.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-before-after.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-before-after.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slide-process",
+      "type": "registry:block",
+      "title": "Slide Process",
+      "description": "A process or value chain as chevrons with owner, metric and time in each step; one bottleneck in the accent and a callout that points at it says why.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://paneui.vercel.app/r/pane-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/slide-process.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/slide-process.tsx"
         }
       ]
     }

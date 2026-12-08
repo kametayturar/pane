@@ -21,7 +21,8 @@ The style comes from his own deck design system, built for a five-year growth st
 - **Cards only for separate objects**: hairline white cards, light grey cards, pale tint cards for sequences, one
   dark banner for the governing message. No gradients, no drop shadows, no stock images, no logos.
 - **Pieces**: `slide-cover`, `slide-agenda`, `slide-exec-summary`, `slide-issue-tree`, `slide-chart`, `slide-waterfall`,
-  `slide-matrix`, `slide-table`, `slide-options`, `slide-roadmap`, `slide-workplan`, `slide-scorecard`, `slide-closing`,
+  `slide-process`, `slide-matrix`, `slide-table`, `slide-options`, `slide-before-after`, `slide-roadmap`, `slide-workplan`,
+  `slide-scorecard`, `slide-closing`,
   presented by `slide-deck`. Each exports its props type and `DEFAULT_<NAME>`, takes all words as plain data, and
   accepts the shared chrome props below. Usage notes sit in the JSDoc above each exported component.
 
@@ -78,10 +79,12 @@ How to write one:
 | Issue tree | The key question split into 2–4 sub-questions and their hypotheses, each supported, open or rejected | `slide-issue-tree` |
 | Executive summary | The whole talk on one page, in SCQ form (below) | `slide-exec-summary` |
 | Status quo charts | Where the client stands: growth by year, concentration tiles, peers against the market | `slide-chart` |
+| Process | A process or value chain as 4–6 chevrons (owner, metric, time in step), one bottleneck with a callout saying why, optional pain points | `slide-process` |
 | Waterfall bridge | How today's number becomes the target, lever by lever; optional scenario lines | `slide-waterfall` |
 | 2×2 matrix | Choosing where to play (demand against supply, value against effort); dots plus one highlighted quadrant | `slide-matrix` |
 | Comparison table | Options or channels against criteria, with rating dots, one highlighted row, guardrails below | `slide-table` |
 | Options | Three strategic options side by side, rated on the same criteria, the recommended one ringed, a banner with why | `slide-options` |
+| Before and after | Today against the future state in 4–6 rows, a short delta per row ("−4 days", "2 → 1 systems"), at most one highlighted row | `slide-before-after` |
 | Roadmap | Phases with gates, the investment, and the decisions needed now in a dark block | `slide-roadmap` |
 | Work plan | A Gantt of 4–8 workstreams with owners, milestones, a today line and one critical path | `slide-workplan` |
 | Risks table | Risk, early-warning metric, response; a guardrail strip under it | `slide-table` |
@@ -93,10 +96,16 @@ with its key phrase in the accent; three cards set it up as Situation (the stabl
 or what threatens it) and Question (what the client must decide); three big numerals give today, the target and the
 growth a year; a short list of key lines points to the pages that prove each claim. Answer first, evidence after.
 
-**Issue tree, options, work plan, scorecard** (the working pages around the answer):
+**Issue tree, process, options, before and after, work plan, scorecard** (the working pages around the answer):
 - *Issue tree*: right after the agenda. The key question sits in the dark block; each sub-question gets at most three
   hypotheses, each with a status shown as a shape and a word (dot supported, ring open, cross rejected), never a
   coloured pill. Highlight the one branch the plan hinges on, and let the takeaway say how it will be settled.
+- *Process*: in the status quo, when the problem sits in how work flows. 4–6 steps in order, each with an owner,
+  one metric and the time spent in it; exactly one bottleneck (accent outline and the plain word), and the callout
+  under the chain says why it stalls there in one sentence. Pain points, one per step, only if they add evidence.
+- *Before and after*: after the options, to show what the recommendation changes. 4–6 dimensions, today in grey
+  and the future in ink, a short delta per row; highlight the one row the audience will feel first. Mark the
+  future column as an assumption.
 - *Options*: before the roadmap. Exactly three real options, the same 3–4 criteria in the same order (more dots is
   always better), cost and impact under each. Only the recommended card changes: an accent ring and the plain word
   "Recommended". The banner says why in one sentence.
@@ -164,9 +173,9 @@ node scripts/slides-to-pptx.mjs docs/examples/northwind-deck.json output/<round>
 
 - **Input** is JSON, because plain node cannot import the `DEFAULT_*` constants from `.tsx`:
   `{ deck: { title, author, company, sections, accent? }, slides: [{ type, notes, ...props }] }`. `type` is the piece
-  name without `slide-` (`cover`, `agenda`, `exec-summary`, `chart`, `waterfall`, `matrix`, `table`, `roadmap`,
-  `closing`); the other fields are that piece's props, unchanged. The issue tree, options, work plan and scorecard
-  slides are not in the script yet: build those pages by hand in PowerPoint or ship them in the web deck. An agenda with `active` is a divider;
+  name without `slide-` (`cover`, `agenda`, `exec-summary`, `issue-tree`, `chart`, `waterfall`, `matrix`, `table`,
+  `options`, `before-after`, `process`, `roadmap`, `workplan`, `scorecard`, `closing`); the other fields are that piece's props, unchanged
+  (the four consulting pages, issue tree, options, before-after, process, work plan and scorecard, take their `DEFAULT_*` shape). An agenda with `active` is a divider;
   `deck.sections` feeds every pill tracker; `page: "auto"` uses PowerPoint's slide-number field. Copy
   `docs/examples/northwind-deck.json` (the whole Northwind talk) and change the words and numbers.
 - **Output**: 13.33 × 7.5 in, one to one with the 1920 canvas (144 px per inch, so a Pane size in px is half of it
@@ -178,6 +187,12 @@ node scripts/slides-to-pptx.mjs docs/examples/northwind-deck.json output/<round>
   largest-lever and lever series; scenarios as a line chart; the 2×2 as a scatter with one series per group and
   per-point label sides chosen to avoid collisions; the investment split as a one-row stacked bar; the comparison as
   a real table with rating dots as `●` runs in the accent, ink or pale grey.
+  The before-and-after page is a real table (dimension, today, arrow, future, change; the highlighted row tinted).
+  The scorecard is a real table too (value, target and status words are cell text; the status shapes and sparklines
+  are shapes laid over the cells, so keep the row height when you edit). The issue tree (boxes, elbow connectors,
+  status shapes), the options page (cards, rating dots, banner), the process page (chevrons, bottleneck outline, notched callout) and the work plan (bars, milestone diamonds, critical-path
+  elbows, today line) are text boxes, shapes and lines placed from the same numbers: change a bar or a score by
+  editing the JSON and rerunning, or move the shapes by hand.
 - **Placed from the same numbers, not linked**: waterfall value labels and connectors, scenario end labels and
   chart callouts are text boxes and lines (PowerPoint cannot put stacked-bar labels past the bar end; `outEnd`
   corrupts the file). After Edit Data, move them by hand or rerun the script. Cover and closing art are shapes.

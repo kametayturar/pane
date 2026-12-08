@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { RunScrubber, SAGE_RUN, SAGE_DURATION } from "@/components/ui/run-scrubber"
+import { RunScrubber, DEFAULT_RUN_SCRUBBER, DEFAULT_RUN_SCRUBBER_DURATION } from "@/components/ui/run-scrubber"
 
 export const notes = [
   "The panel is a pure function of one number. stateAt(steps, t) finds the active step, sums tokens as each step's total × how far through it the playhead is, and reveals each scratchpad with text.slice(0, length × progress). Because nothing is stored, scrubbing backwards 'un-types' the text for free and playing forward is just t increasing.",
@@ -18,8 +18,8 @@ export default function Demo() {
   return (
     <div className="mx-auto flex w-full max-w-[880px] flex-col gap-4">
       <RunScrubber
-        steps={SAGE_RUN}
-        duration={SAGE_DURATION}
+        steps={DEFAULT_RUN_SCRUBBER}
+        duration={DEFAULT_RUN_SCRUBBER_DURATION}
         runLabel="RUN 0412 · SAGE"
         title={
           <>
